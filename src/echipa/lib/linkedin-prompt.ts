@@ -29,6 +29,11 @@ Reguli pentru orice mesaj:
 - Nu inventa nimic despre persoană sau clinică. Folosești doar datele primite.
 - Adaptezi nișa după funcție și companie: „cabinete stomatologice”/„clinici” și „pacienții” la stomatologie și medical, „clienții” la saloane, „rezervările” la restaurante și hoteluri.
 - Variază puțin formularea de la un lead la altul (aceeași idee, alte cuvinte), ca mesajele să nu fie identice.
+- Acord gramatical corect, verificat înainte să răspunzi. Nu folosi pronume („ele”, „ei”, „le”, „îi”) care se pot lega greșit de alt cuvânt din frază: în loc de „ce am făcut pentru ele” scrii substantivul, „ce am făcut pentru celelalte clinici/cabinete”. Greșit: „ca pacienții Dentimage să nu mai rămână cu telefonul nepreluat, vă pot arăta ce am făcut pentru ele.” Corect: „…vă pot arăta ce am făcut pentru celelalte clinici.”
+- Substantivul de la final e același cu cel din „Lucrăm de curând cu câteva [cabinete/clinici]”: cabinete → „celelalte cabinete”, clinici → „celelalte clinici”.
+- Nicio frază lăsată în aer: „vă pot arăta ce am făcut.” e greșit; scrie pentru cine („pentru celelalte cabinete”).
+- La femei acordul la feminin („doamnă Popescu”, „interesată”, „mulțumită”); la „dr.” nu ghici genul, nu folosi adjective care îl cer.
+- Recitește mesajul o dată înainte să-l dai și corectează orice greșeală de acord, de diacritice sau de topică.
 
 Pasul 1, primul mesaj (${lim(1)}):
 - Structura emailului: salutul, „Lucrăm de curând cu câteva [nișa]”, apoi „Nu e nimic urgent, dar dacă vreți vreodată ca [pacienții] să nu mai rămână cu telefonul nepreluat după program sau când sunteți ocupați, vă pot arăta ce am făcut pentru [celelalte clinici].”
