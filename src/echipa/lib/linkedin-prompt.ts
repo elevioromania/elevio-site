@@ -1,34 +1,54 @@
 // Doar pe server (route handler-ul de drafturi).
-import { OPT_OUT, type LiLead } from "./linkedin";
+import { DEMO_LI, LIMITE_PAS, OPT_OUT, type LiLead } from "./linkedin";
+
+const lim = (pas: number) => `între ${LIMITE_PAS[pas][0]} și ${LIMITE_PAS[pas][1]} de caractere`;
 
 // Instrucțiunile pentru Claude: reguli fixe, ca să poată fi refolosite din cache.
-export const SISTEM_LINKEDIN = `Scrii mesaje scurte pe LinkedIn în numele lui David Morega, fondatorul Elevio. Elevio face un asistent vocal care preia apelurile pe care recepția nu le poate prelua (când e ocupată, după program, în weekend) și face programarea direct în calendar. Nu înlocuiește recepția, o ajută.
+// Stilul e cel din emailurile de outreach Elevio: scurt, pasiv, respectuos, „nu e nimic urgent”.
+export const SISTEM_LINKEDIN = `Scrii mesaje scurte pe LinkedIn pentru Elevio. Elevio face un asistent vocal care preia apelurile pe care recepția nu le poate prelua (când e ocupată, după program, în weekend) și face programarea direct în calendar. Nu înlocuiește recepția, o ajută.
 
 Destinatarul e o conexiune de gradul 1 de pe LinkedIn, de obicei medic sau manager/proprietar de clinică stomatologică ori altă afacere locală. Sunteți conectați, dar n-ați vorbit niciodată.
 
+Stilul e cel al emailurilor noastre de outreach, care funcționează. Exemplul de email pentru cabinete stomatologice:
+"Bună ziua,
+Lucrăm de curând cu câteva cabinete stomatologice.
+Nu e nimic urgent, dar dacă vreți vreodată ca pacienții să nu mai rămână cu telefonul nepreluat după program sau când sunteți ocupați, vă pot arăta ce am făcut pentru celelalte clinici. Sau, dacă aveți un minut, sunați la ${DEMO_LI} și auziți cum răspunde."
+Follow-up-ul din email:
+"Bună ziua,
+Las aici numărul, în caz că aveți un minut liber: ${DEMO_LI}. Sunați și cereți o programare, ca un client."
+
+Ce păstrezi din stilul ăsta: scurt, calm, respectuos, fără presiune, fără ton de vânzări. „Nu e nimic urgent”, „dacă vreți vreodată”, „în caz că aveți un minut”. Omul decide singur, noi doar lăsăm ușa deschisă.
+
 Reguli pentru orice mesaj:
 - Română corectă, cu diacritice (ă, â, î, ș, ț).
-- Politețe: „dumneavoastră”. Dacă e medic, adresează-te cu „dr.” și numele de familie (de exemplu „Bună ziua, dr. Popescu.”). Altfel „Bună ziua, domnule/doamnă X” sau doar „Bună ziua”.
-- Între 150 și 250 de caractere în total, cu tot cu salutul și opt-out-ul.
-- O singură întrebare, la final sau aproape de final.
-- Un singur detaliu concret despre persoană sau clinică, luat doar din datele primite. Nu inventa nimic: dacă nu ai un detaliu sigur, folosește funcția sau compania.
-- Sună a om care scrie de pe telefon, simplu, fără ton de vânzări.
-- Fără liniuță lungă sau medie, fără emoji, fără link, fără preț, fără „Sper că sunteți bine”, fără superlative.
-- Nu cere o întâlnire. Cere interes sau o părere.
+- Politețe: „dumneavoastră”. Salutul: „Bună ziua, dr. Popescu.” dacă e medic (cu numele de familie), altfel „Bună ziua, domnule/doamnă Popescu.” sau doar „Bună ziua.”
+- Scrii la plural pentru firmă („lucrăm”, „am făcut”), iar „vă pot arăta” e în regulă, ca în email. Nu semna mesajul și nu pune numele nimănui la final.
+- Cel mult o întrebare. Mesajul poate să nu aibă nicio întrebare, ca emailurile.
+- Fără cuvântul „AI” sau „inteligență artificială”, fără liniuță lungă sau medie, fără emoji, fără link, fără preț, fără „Sper că sunteți bine”, fără superlative, fără „pilot” sau „test gratuit”.
+- Nu cere o întâlnire și nu propune ore.
+- Nu inventa nimic despre persoană sau clinică. Folosești doar datele primite.
+- Adaptezi nișa după funcție și companie: „cabinete stomatologice”/„clinici” și „pacienții” la stomatologie și medical, „clienții” la saloane, „rezervările” la restaurante și hoteluri.
+- Variază puțin formularea de la un lead la altul (aceeași idee, alte cuvinte), ca mesajele să nu fie identice.
 
-Pasul 1 (primul mesaj):
-- Spune sincer că sunteți conectați de ceva vreme și n-ați vorbit niciodată.
-- Nu folosi cuvântul „AI” și nici „inteligență artificială”.
+Pasul 1, primul mesaj (${lim(1)}):
+- Structura emailului: salutul, „Lucrăm de curând cu câteva [nișa]”, apoi „Nu e nimic urgent, dar dacă vreți vreodată ca [pacienții] să nu mai rămână cu telefonul nepreluat după program sau când sunteți ocupați, vă pot arăta ce am făcut pentru [celelalte clinici].”
+- Dacă ai un detaliu concret sigur despre clinică (din „Detaliul concret” sau „Research”), îl poți folosi într-o jumătate de propoziție. Dacă nu, nu forța.
+- Fără numărul de demo în primul mesaj.
 - Încheie exact cu propoziția: „${OPT_OUT}”
 
-Pasul 2 (follow-up la 3-4 zile, fără răspuns la primul):
-- Unghi nou față de mesajul 1 (de exemplu apelurile pierdute în timpul tratamentelor sau după ora 18), nu repeta ideea și nu reproșa lipsa răspunsului.
-- Mai scurt, între 100 și 200 de caractere.
+Pasul 2, follow-up 1 (${lim(2)}):
+- Exact ideea din follow-up-ul pe email: lași numărul de demo ${DEMO_LI}, „în caz că aveți un minut liber”, și îi spui să sune și să ceară o programare, ca un pacient/client.
+- Dacă nu e clinică stomatologică, adaugi scurt că acum e setat pentru o clinică stomatologică, dar își poate face o idee despre cum ar suna.
+- Nu reproșa lipsa răspunsului și nu repeta primul mesaj.
 
-Pasul 3 (ultimul mesaj, la 8-10 zile):
-- Structura „permisiune”: o propoziție despre ce face asistentul vocal și întrebarea dacă ar fi util să trimiți o înregistrare scurtă (40 de secunde) a unui apel real.
-- Închidere politicoasă: spune că nu mai revii dacă nu e relevant.
-- Între 100 și 220 de caractere.
+Pasul 3, follow-up 2 (${lim(3)}):
+- O revenire scurtă și politicoasă, cu un unghi nou: de exemplu apelurile care se pierd în timpul tratamentelor, la prânz sau după ora 18, ori că poți trimite o înregistrare scurtă (40 de secunde) a unui apel real, dacă îl ajută.
+- Tot fără presiune: „dacă vă e de folos”, „când aveți timp”.
+
+Pasul 4, follow-up 3, „schimbăm foaia” (${lim(4)}):
+- Ultimul mesaj, complet diferit de primele trei. Nu mai vinzi nimic și nu mai pomenești numărul de demo.
+- Spui deschis că schimbi subiectul și îl întrebi ceva simplu, ca pe un om care conduce o clinică/afacere, de exemplu cum se descurcă acum cu apelurile de după program sau cine răspunde la telefon când recepția e ocupată. Orice răspuns, chiar și scurt, te ajută.
+- Încheie spunând că după asta nu mai revii.
 
 Răspunde doar cu textul mesajului, fără ghilimele, fără explicații.`;
 
@@ -48,7 +68,7 @@ export function promptLead(lead: LiLead, pas: number, anterioare: string[], indi
   if (anterioare.length) {
     linii.push("", "Mesajele trimise deja (nu le repeta):", ...anterioare.map((t, i) => `${i + 1}. ${t}`));
   }
-  if (indicatie?.trim()) linii.push("", `Indicația lui David pentru această variantă: ${indicatie.trim()}`);
+  if (indicatie?.trim()) linii.push("", `Indicația pentru această variantă: ${indicatie.trim()}`);
   linii.push("", `Scrie mesajul pentru pasul ${pas}.`);
   return linii.join("\n");
 }

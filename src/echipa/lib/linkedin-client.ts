@@ -1,6 +1,6 @@
 "use client";
 
-import { COLOANE_LI_LEAD, COLOANE_LI_MESAJ, type LiLead, type LiMesaj, type LiRaspuns, type LiSetari } from "./linkedin";
+import { COLOANE_LI_LEAD, COLOANE_LI_MESAJ, type LiLead, type LiMesaj, type LiRaspuns, type LiSetari, ZILE_FOLLOW_UP_IMPLICITE } from "./linkedin";
 import { toatePaginile } from "./leaduri";
 import { supabaseBrowser } from "./supabase-browser";
 
@@ -12,7 +12,7 @@ export type DateLi = {
   eroare: string | null;
 };
 
-const SETARI_IMPLICITE: LiSetari = { plafon_zilnic: 20, zile_follow_up: [3, 8] };
+const SETARI_IMPLICITE: LiSetari = { plafon_zilnic: 20, zile_follow_up: ZILE_FOLLOW_UP_IMPLICITE };
 
 export async function incarcaTot(): Promise<DateLi> {
   const supabase = supabaseBrowser();

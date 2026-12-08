@@ -52,7 +52,7 @@ export type LiLead = {
 export type LiMesaj = {
   id: string;
   lead_id: string;
-  pas: 1 | 2 | 3;
+  pas: 1 | 2 | 3 | 4;
   draft_text: string | null;
   final_text: string | null;
   prompt_version: string | null;
@@ -79,7 +79,17 @@ export const COLOANE_LI_MESAJ =
   "id, lead_id, pas, draft_text, final_text, prompt_version, status, programat_pentru, trimis_la, creat_la";
 
 export const OPT_OUT = "Dacă nu e relevant, spuneți-mi și nu revin.";
-export const PROMPT_VERSION = "v1";
+export const PROMPT_VERSION = "v2";
+export const DEMO_LI = "0373 816 111";
+// Pașii: primul mesaj + 3 follow-up-uri (ultimul „schimbă foaia”).
+export const PASI_LI = [1, 2, 3, 4] as const;
+export const LIMITE_PAS: Record<number, [number, number]> = {
+  1: [150, 300],
+  2: [60, 200],
+  3: [80, 220],
+  4: [100, 250],
+};
+export const ZILE_FOLLOW_UP_IMPLICITE = [3, 8, 21];
 
 export function numeLead(l: Pick<LiLead, "first_name" | "last_name">) {
   return `${l.first_name} ${l.last_name}`.trim() || "Fără nume";
@@ -253,19 +263,20 @@ export function scorInitial(r: { company?: string | null; position?: string | nu
 export function verificaMesaj(text: string, pas: number): string[] {
   const t = text.trim();
   const probleme: string[] = [];
-  const min = pas === 1 ? 150 : 80;
+  const [min, max] = LIMITE_PAS[pas] ?? [80, 250];
   if (t.length < min) probleme.push(`Prea scurt (${t.length} caractere, minim ${min}).`);
-  if (t.length > 250) probleme.push(`Prea lung (${t.length} caractere, maxim 250).`);
+  if (t.length > max) probleme.push(`Prea lung (${t.length} caractere, maxim ${max}).`);
   if (/[—–]/.test(t)) probleme.push("Conține liniuță lungă. Folosește virgulă sau punct.");
   if (/\p{Extended_Pictographic}/u.test(t)) probleme.push("Conține emoji.");
   if (/(https?:\/\/|www\.|\.ro\b|\.com\b)/i.test(t)) probleme.push("Conține un link.");
   if (/(€|\beur(o)?\b|\blei\b|\bron\b|\bpreț|\bcost[aă]?\b)/i.test(t)) probleme.push("Pomenește prețul.");
-  if (pas === 1 && /\bAI\b|inteligen[țt][ăa] artificial/i.test(t)) probleme.push("Primul mesaj nu pomenește „AI”.");
+  if (/\bAI\b|inteligen[țt][ăa] artificial/i.test(t)) probleme.push("Nu pomenim „AI”.");
   if (/sper că (sunte[țt]i|e[șs]ti) bine/i.test(t)) probleme.push("Fără „Sper că sunteți bine”.");
   const intrebari = (t.match(/\?/g) ?? []).length;
-  if (intrebari > 1) probleme.push(`Are ${intrebari} întrebări, trebuie una singură.`);
-  if (intrebari === 0) probleme.push("Nu are nicio întrebare.");
+  if (intrebari > 1) probleme.push(`Are ${intrebari} întrebări, cel mult una.`);
   if (pas === 1 && !t.includes(OPT_OUT)) probleme.push(`Lipsește opt-out-ul: „${OPT_OUT}”`);
+  if (pas === 2 && !t.replace(/\s/g, "").includes(DEMO_LI.replace(/\s/g, ""))) probleme.push(`Lipsește numărul de demo ${DEMO_LI}.`);
+  if (pas === 4 && t.replace(/\s/g, "").includes(DEMO_LI.replace(/\s/g, ""))) probleme.push("Ultimul mesaj nu mai pomenește numărul de demo.");
   if (/\btu\b|\bai fost\b|\beşti\b|\bești\b/i.test(t)) probleme.push("Tutuiește. Folosește „dumneavoastră”.");
   return probleme;
 }

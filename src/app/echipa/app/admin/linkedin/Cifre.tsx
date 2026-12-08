@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { Buton, Camp, Card, Mesaj } from "@/echipa/components/ui";
+import { ZILE_FOLLOW_UP_IMPLICITE } from "@/echipa/lib/linkedin";
 import { mesajEroareLi, type DateLi } from "@/echipa/lib/linkedin-client";
 import { supabaseBrowser } from "@/echipa/lib/supabase-browser";
 
@@ -106,21 +107,19 @@ export default function Cifre({ date, reincarca }: { date: DateLi; reincarca: ()
 
 function Setari({ date, reincarca }: { date: DateLi; reincarca: () => Promise<void> }) {
   const [plafon, setPlafon] = useState(String(date.setari.plafon_zilnic));
-  const [zi2, setZi2] = useState(String(date.setari.zile_follow_up[0] ?? 3));
-  const [zi3, setZi3] = useState(String(date.setari.zile_follow_up[1] ?? 8));
+  const [zile, setZile] = useState(ZILE_FOLLOW_UP_IMPLICITE.map((z, i) => String(date.setari.zile_follow_up[i] ?? z)));
   const [mesaj, setMesaj] = useState<{ tip: "eroare" | "succes"; text: string } | null>(null);
 
   async function salveaza() {
     const p = Number(plafon);
-    const a = Number(zi2);
-    const b = Number(zi3);
+    const z = zile.map(Number);
     if (!Number.isInteger(p) || p < 1 || p > 50) return setMesaj({ tip: "eroare", text: "Plafonul trebuie să fie între 1 și 50." });
-    if (!Number.isInteger(a) || !Number.isInteger(b) || a < 1 || b <= a || b > 30) {
-      return setMesaj({ tip: "eroare", text: "Zilele de follow-up: a doua mai mare decât prima, maxim 30." });
+    if (z.some((x, i) => !Number.isInteger(x) || x < 1 || x > 60 || (i > 0 && x <= z[i - 1]))) {
+      return setMesaj({ tip: "eroare", text: "Zilele de follow-up: fiecare mai mare decât cea dinainte, maxim 60." });
     }
     const { error } = await supabaseBrowser()
       .from("li_setari")
-      .update({ plafon_zilnic: p, zile_follow_up: [a, b], actualizat_la: new Date().toISOString() })
+      .update({ plafon_zilnic: p, zile_follow_up: z, actualizat_la: new Date().toISOString() })
       .eq("id", 1);
     if (error) return setMesaj({ tip: "eroare", text: mesajEroareLi(error) });
     setMesaj({ tip: "succes", text: "Setările au fost salvate." });
@@ -131,18 +130,25 @@ function Setari({ date, reincarca }: { date: DateLi; reincarca: () => Promise<vo
     <Card>
       <p className="font-semibold text-echipa-text">Setări</p>
       <p className="mt-1 text-sm text-echipa-muted">
-        Începe cu 20 de mesaje pe zi și crește încet, cu câte 5 pe săptămână, doar dacă nu apar avertismente.
+        Începe cu 20 de mesaje pe zi și crește încet, cu câte 5 pe săptămână, doar dacă nu apar avertismente. Zilele de follow-up se numără de la primul mesaj.
       </p>
-      <div className="mt-3 grid gap-3 sm:grid-cols-3">
+      <div className="mt-3 grid gap-3 sm:grid-cols-4">
         <Camp eticheta="Plafon zilnic" htmlFor="li-plafon">
           <input id="li-plafon" type="number" min={1} max={50} className="camp" value={plafon} onChange={(e) => setPlafon(e.target.value)} />
         </Camp>
-        <Camp eticheta="Follow-up 1 după (zile)" htmlFor="li-zi2">
-          <input id="li-zi2" type="number" min={1} max={30} className="camp" value={zi2} onChange={(e) => setZi2(e.target.value)} />
-        </Camp>
-        <Camp eticheta="Ultimul mesaj după (zile)" htmlFor="li-zi3">
-          <input id="li-zi3" type="number" min={2} max={30} className="camp" value={zi3} onChange={(e) => setZi3(e.target.value)} />
-        </Camp>
+        {["Follow-up 1 după (zile)", "Follow-up 2 după (zile)", "Follow-up 3, alt subiect, după (zile)"].map((eticheta, i) => (
+          <Camp key={eticheta} eticheta={eticheta} htmlFor={`li-zi${i + 2}`}>
+            <input
+              id={`li-zi${i + 2}`}
+              type="number"
+              min={1}
+              max={60}
+              className="camp"
+              value={zile[i]}
+              onChange={(e) => setZile(zile.map((v, j) => (j === i ? e.target.value : v)))}
+            />
+          </Camp>
+        ))}
       </div>
       {mesaj && (
         <div className="mt-3">

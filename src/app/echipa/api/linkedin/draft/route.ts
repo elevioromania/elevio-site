@@ -47,9 +47,8 @@ export async function POST(request: Request) {
 
   const existente = mesaje ?? [];
   const trimise = existente.filter((m) => m.status === "trimis");
-  let pas = typeof corp.pas === "number" ? corp.pas : trimise.length + 1;
-  if (![1, 2, 3].includes(pas)) return eroare("Pasul trebuie să fie 1, 2 sau 3.", 400);
-  pas = pas as 1 | 2 | 3;
+  const pas = typeof corp.pas === "number" ? corp.pas : trimise.length + 1;
+  if (![1, 2, 3, 4].includes(pas)) return eroare("Pasul trebuie să fie între 1 și 4.", 400);
   const actual = existente.find((m) => m.pas === pas);
   if (actual && (actual.status === "trimis" || actual.status === "anulat")) {
     return eroare(actual.status === "trimis" ? "Mesajul ăsta a fost deja trimis." : "Mesajul ăsta a fost anulat.", 409);

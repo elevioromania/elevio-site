@@ -33,7 +33,7 @@ create index li_leads_segment_idx on public.li_leads (segment);
 create table public.li_mesaje (
   id uuid primary key default gen_random_uuid(),
   lead_id uuid not null references public.li_leads (id) on delete cascade,
-  pas smallint not null check (pas between 1 and 3),
+  pas smallint not null check (pas between 1 and 4),
   draft_text text,
   final_text text,
   prompt_version text,
@@ -55,11 +55,12 @@ create table public.li_raspunsuri (
 );
 create index li_raspunsuri_lead_idx on public.li_raspunsuri (lead_id);
 
--- Un singur rând cu setările.
+-- Un singur rând cu setările. Secvența: primul mesaj + 3 follow-up-uri (ultimul schimbă subiectul),
+-- la zilele din zile_follow_up, numărate de la primul mesaj.
 create table public.li_setari (
   id smallint primary key default 1 check (id = 1),
   plafon_zilnic smallint not null default 20 check (plafon_zilnic between 1 and 50),
-  zile_follow_up smallint[] not null default '{3,8}' check (array_length(zile_follow_up, 1) = 2),
+  zile_follow_up smallint[] not null default '{3,8,21}' check (array_length(zile_follow_up, 1) = 3),
   actualizat_la timestamptz not null default now()
 );
 insert into public.li_setari (id) values (1) on conflict do nothing;
@@ -146,7 +147,7 @@ $$;
 -- ---------------------------------------------------------------------------
 
 -- Mesajul a fost trimis manual în LinkedIn: îl marchez și pregătesc pasul următor
--- (ziua 3 și ziua 8 după primul mesaj, din li_setari), dacă lead-ul n-a răspuns.
+-- (ziua 3, 8 și 21 după primul mesaj, din li_setari), dacă lead-ul n-a răspuns.
 create or replace function public.li_marcheaza_trimis(p_mesaj uuid)
 returns void
 language plpgsql
@@ -174,14 +175,14 @@ begin
   update public.li_leads set status = 'trimis'
     where id = m.lead_id and status not in ('a_raspuns', 'intalnire', 'neinteresat', 'nu_contacta');
 
-  if m.pas >= 3
+  if m.pas >= 4
      or exists (select 1 from public.li_raspunsuri where lead_id = m.lead_id)
      or exists (select 1 from public.li_leads where id = m.lead_id and do_not_contact) then
     return;
   end if;
 
   select zile_follow_up into zile from public.li_setari where id = 1;
-  zile := coalesce(zile, '{3,8}');
+  zile := coalesce(zile, '{3,8,21}');
   select (trimis_la at time zone 'Europe/Bucharest')::date into baza
     from public.li_mesaje where lead_id = m.lead_id and pas = 1;
   baza := coalesce(baza, azi);

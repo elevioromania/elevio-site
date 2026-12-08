@@ -2,14 +2,15 @@
 
 import { useMemo, useState } from "react";
 import { Buton, Card, Gol, Mesaj } from "@/echipa/components/ui";
-import { aziRo, numeLead, verificaMesaj, ziLucratoare, type LiLead, type LiMesaj } from "@/echipa/lib/linkedin";
+import { aziRo, LIMITE_PAS, numeLead, verificaMesaj, ziLucratoare, type LiLead, type LiMesaj } from "@/echipa/lib/linkedin";
 import { genereazaDraft, mesajEroareLi, type DateLi } from "@/echipa/lib/linkedin-client";
 import { supabaseBrowser } from "@/echipa/lib/supabase-browser";
 
 export const ETICHETA_PAS: Record<number, string> = {
   1: "Primul mesaj",
-  2: "Follow-up (ziua 3-4)",
-  3: "Ultimul mesaj (ziua 8-10)",
+  2: "Follow-up 1: numărul de demo",
+  3: "Follow-up 2: revenire scurtă",
+  4: "Follow-up 3: alt subiect, ultimul",
 };
 
 export default function Drafturi({ date, reincarca }: { date: DateLi; reincarca: () => Promise<void> }) {
@@ -150,7 +151,7 @@ function CardDraft({ mesaj, lead, reincarca }: { mesaj: LiMesaj; lead: LiLead; r
           placeholder="Încă nu e scris. Apasă „Scrie cu Claude” sau scrie-l tu."
         />
       </label>
-      <p className={`mt-1 text-xs ${text.length > 250 ? "text-red-300" : "text-echipa-muted"}`}>{text.trim().length} caractere</p>
+      <p className={`mt-1 text-xs ${text.trim().length > (LIMITE_PAS[mesaj.pas]?.[1] ?? 250) ? "text-red-300" : "text-echipa-muted"}`}>{text.trim().length} caractere</p>
       {probleme.length > 0 && (
         <ul className="mt-2 list-disc space-y-0.5 pl-5 text-xs text-amber-200">
           {probleme.map((p) => (
