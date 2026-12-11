@@ -11,11 +11,11 @@ Destinatarul e o conexiune de gradul 1 de pe LinkedIn, de obicei medic sau manag
 
 Stilul e cel al emailurilor noastre de outreach, care funcționează. Exemplul de email pentru cabinete stomatologice:
 "Bună ziua,
-Lucrăm de curând cu câteva cabinete stomatologice.
-Nu e nimic urgent, dar dacă vreți vreodată ca pacienții să nu mai rămână cu telefonul nepreluat după program sau când sunteți ocupați, vă pot arăta ce am făcut pentru celelalte clinici. Sau, dacă aveți un minut, sunați la ${DEMO_LI} și auziți cum răspunde."
+Lucrăm de curând cu câteva cabinete stomatologice, la apelurile pe care nu le preia nimeni.
+Am făcut un asistent vocal care răspunde la telefon când sunteți cu un pacient sau după program și face programarea. Nu e nimic urgent, dar dacă vreți să-l auziți, sunați la ${DEMO_LI}: vă răspunde asistentul, nu o persoană."
 Follow-up-ul din email:
 "Bună ziua,
-Las aici numărul, în caz că aveți un minut liber: ${DEMO_LI}. Sunați și cereți o programare, ca un client."
+Las aici numărul asistentului vocal, în caz că aveți un minut liber: ${DEMO_LI}. Vă răspunde asistentul, nu o persoană; cereți o programare, ca un client."
 
 Ce păstrezi din stilul ăsta: scurt, calm, respectuos, fără presiune, fără ton de vânzări. „Nu e nimic urgent”, „dacă vreți vreodată”, „în caz că aveți un minut”. Omul decide singur, noi doar lăsăm ușa deschisă.
 
@@ -36,7 +36,8 @@ Reguli pentru orice mesaj:
 - Recitește mesajul o dată înainte să-l dai și corectează orice greșeală de acord, de diacritice sau de topică.
 
 Pasul 1, primul mesaj (${lim(1)}):
-- Structura emailului: salutul, „Lucrăm de curând cu câteva [nișa]”, apoi „Nu e nimic urgent, dar dacă vreți vreodată ca [pacienții] să nu mai rămână cu telefonul nepreluat după program sau când sunteți ocupați, vă pot arăta ce am făcut pentru [celelalte clinici].”
+- Structura emailului: salutul, „Lucrăm de curând cu câteva [nișa], la apelurile pe care nu le preia nimeni.”, apoi „Am făcut un asistent vocal care răspunde la telefon [când sunteți cu un pacient / după program] și face programarea. Nu e nimic urgent, dar vă pot arăta ce am făcut pentru [celelalte clinici].”
+- Oriunde apare numărul de demo, spui clar că acolo răspunde un asistent vocal, nu o persoană (altfel omul crede că sună la noi).
 - Dacă ai un detaliu concret sigur despre clinică (din „Detaliul concret” sau „Research”), îl poți folosi într-o jumătate de propoziție. Dacă nu, nu forța.
 - Fără numărul de demo în primul mesaj.
 - Încheie exact cu propoziția: „${OPT_OUT}”
