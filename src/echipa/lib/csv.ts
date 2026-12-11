@@ -28,6 +28,16 @@ export function citesteCsv(fisier: File): Promise<{ coloane: string[]; randuri: 
   });
 }
 
+// Citește un CSV deja încărcat ca text (de exemplu după ce am sărit peste rândurile de dinainte de capul de tabel).
+export function citesteCsvText(text: string): { coloane: string[]; randuri: Record<string, string>[] } {
+  const r = Papa.parse<Record<string, string>>(text, {
+    header: true,
+    skipEmptyLines: "greedy",
+    transformHeader: (h) => h.replace(/^\uFEFF/, "").trim(),
+  });
+  return { coloane: r.meta.fields ?? [], randuri: r.data };
+}
+
 // Citește un CSV sau un Excel (.xlsx): prima linie e capul de tabel.
 export async function citesteFisier(fisier: File): Promise<{ coloane: string[]; randuri: Record<string, string>[] }> {
   if (/\.xlsx$/i.test(fisier.name)) {
