@@ -1,57 +1,45 @@
+import Link from "next/link";
+import type { CSSProperties } from "react";
+import { IMPLEMENTATION_FEE } from "@/lib/pricing";
+
 const STEPS = [
-  {
-    number: "1",
-    title: "Clientul sună pe numărul tău existent",
-    text: "Nu schimbi nimic: păstrezi numărul de telefon, iar Elevio răspunde instant, la orice oră, inclusiv după program sau când nu poate răspunde nimeni.",
-  },
-  {
-    number: "2",
-    title: "Elevio înțelege cererea și se adaptează",
-    text: "Preia comanda sau rezervarea, verifică disponibilitatea reală când e cazul, și propune alternative dacă varianta cerută nu e posibilă.",
-  },
-  {
-    number: "3",
-    title: "Comanda ajunge notată, gata de procesat",
-    text: "Clientul primește confirmare imediat, iar rezervarea sau comanda apare completă, pregătită pentru tine.",
-  },
+  { title: "Discutăm la un demo", text: "Ne spui cine sună la tine, când și ce vrea." },
+  { title: "Configurăm asistentul", text: "Programul, serviciile, întrebările frecvente și calendarul tău." },
+  { title: "Îl conectăm la numărul tău", text: "Cel pe care îl ai deja. Clienții sună exact ca până acum." },
+  { title: "Urmărim și ajustăm", text: "Verificăm apelurile și corectăm răspunsurile din timp." },
 ];
 
 export default function HowItWorks() {
   return (
-    <section className="bg-white/50 py-20">
+    <section className="section-y !pt-0">
       <div className="container-elevio">
-        <div className="max-w-2xl">
-          <span className="text-xs font-bold uppercase tracking-wide text-elevio-primary">
-            Cum funcționează
-          </span>
-          <h2 className="mt-3 text-balance text-3xl font-extrabold tracking-tight text-elevio-dark sm:text-4xl">
-            Trei pași. Zero bătăi de cap.
-          </h2>
-          <p className="mt-4 text-elevio-dark/70">
-            Configurarea o facem noi, de la început până la sfârșit. Pentru
-            tine și pentru clienții tăi, totul rămâne la fel, doar că
-            telefonul nu mai sună în gol.
+        <div className="mx-auto max-w-3xl text-center">
+          <h2 className="t-section">Configurarea o facem noi, cap-coadă.</h2>
+          <p className="t-lead mx-auto mt-4 max-w-xl !text-balance">
+            Agentul e activ în cel mult 7 zile, pe numărul tău existent.
           </p>
         </div>
 
-        <div className="mt-12 grid gap-8 md:grid-cols-3">
-          {STEPS.map((step) => (
-            <div
-              key={step.number}
-              className="group rounded-2xl border border-elevio-border bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-elevio-accent/10"
-            >
-              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-elevio-primary text-sm font-bold text-white transition-transform duration-300 group-hover:scale-110 group-hover:bg-elevio-accent group-hover:text-elevio-dark">
-                {step.number}
+        <ol data-r="" className="track relative mt-12 grid gap-y-9 sm:mt-16 sm:max-lg:mx-auto sm:max-lg:w-fit lg:grid-cols-4 lg:gap-x-8">
+          {STEPS.map((step, i) => (
+            <li key={step.title} style={{ "--i": i } as CSSProperties} className="relative grid grid-cols-[3.5rem_1fr] gap-x-4 lg:block">
+              <span className="track-dot relative z-10 flex h-14 w-14 items-center justify-center rounded-2xl bg-elevio-primary text-2xl font-semibold tracking-[-0.03em] text-white">
+                {i + 1}
+              </span>
+              <div className="lg:mt-6">
+                <h3 className="t-card">{step.title}</h3>
+                <p className="t-muted mt-2 max-w-xs">{step.text}</p>
               </div>
-              <h3 className="mt-4 text-lg font-semibold text-elevio-dark">
-                {step.title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-elevio-dark/70">
-                {step.text}
-              </p>
-            </div>
+            </li>
           ))}
-        </div>
+        </ol>
+
+        <p className="t-muted mt-12 text-center">
+          Taxa de implementare e {IMPLEMENTATION_FEE} + TVA, o singură dată.{" "}
+          <Link href="/preturi" className="t-link whitespace-nowrap">
+            Vezi ce include
+          </Link>
+        </p>
       </div>
     </section>
   );

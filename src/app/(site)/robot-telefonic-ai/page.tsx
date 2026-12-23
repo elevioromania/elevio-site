@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import CardGrid from "@/components/landing/CardGrid";
 import AboutFounder from "@/components/landing/AboutFounder";
+import ScenariuApel from "@/components/industrii/ScenariuApel";
 import CompareTable from "@/components/landing/CompareTable";
 import DemoCta from "@/components/landing/DemoCta";
 import FaqBlock from "@/components/landing/FaqBlock";
@@ -12,11 +13,12 @@ import RelatedLinks from "@/components/landing/RelatedLinks";
 import Section from "@/components/landing/Section";
 import { breadcrumbSchema, pageMetadata, serviceSchema } from "@/components/landing/schema";
 import type { Crumb, FaqItem } from "@/components/landing/types";
+import type { Replica } from "@/lib/industrii";
 
 const PATH = "/robot-telefonic-ai";
 const TITLE = "Robot telefonic AI pentru programări, fără taste | Elevio AI";
 const DESCRIPTION =
-  "Robot telefonic AI care vorbește liber cu clienții în română, fără taste: face programări, trimite SMS și transferă apelul la tine. De la 150 €/lună + TVA.";
+  "Robot telefonic AI care vorbește liber cu clienții în română, fără taste: face programări și te anunță când clientul cere un om. De la 150 €/lună + TVA.";
 
 export const metadata: Metadata = pageMetadata({ path: PATH, title: TITLE, description: DESCRIPTION });
 
@@ -26,23 +28,23 @@ const CRUMBS: Crumb[] = [
 ];
 
 const DIFERENTE = [
-  ["Cum începe apelul", "„Pentru programări, apăsați tasta 1…”", "„Bună ziua, cu ce vă pot ajuta?”"],
+  ["Cum începe apelul", "„Pentru programări, apăsați tasta 1…”", "„Bună ziua, sunt asistentul virtual. Cu ce vă pot ajuta?”"],
   ["Cum răspunde clientul", "Apasă taste sau spune cuvinte fixe", "Vorbește normal, în română"],
   ["Programarea", "Te pune să aștepți un om sau să lași mesaj", "Verifică disponibilitatea și face programarea în calendar"],
-  ["Confirmarea pentru client", "De obicei, niciuna", "SMS de confirmare imediat după apel"],
+  ["Confirmarea pentru client", "De obicei, niciuna", "La telefon, înainte să închidă"],
   ["Ce afli tu", "Cel mult un mesaj vocal", "Transcript și rezumat pentru fiecare apel"],
-  ["Întrebări neprevăzute", "Nu le înțelege", "Dacă nu știe sigur, transferă apelul la tine în câteva secunde"],
+  ["Întrebări neprevăzute", "Nu le înțelege", "Dacă nu știe sigur, revine la tine pe loc, cu datele clientului"],
 ];
 
-const DIALOG = [
-  { cine: "Client", text: "Bună ziua, aș vrea o programare pentru revizie săptămâna asta." },
-  { cine: "Robot AI", text: "Bună ziua! Sigur. Ce zi v-ar conveni?" },
-  { cine: "Client", text: "Joi, dacă se poate dimineața." },
-  { cine: "Robot AI", text: "Joi am liber la 9:00 sau la 11:30. Care vă convine?" },
-  { cine: "Client", text: "La 9:00. Și mai am o întrebare despre garanție…" },
+const DIALOG: Replica[] = [
+  { cine: "client", text: "Bună ziua, aș vrea o programare pentru revizie săptămâna asta." },
+  { cine: "elevio", text: "Bună ziua, sunt asistentul virtual al service-ului. Sigur, ce zi v-ar conveni?" },
+  { cine: "client", text: "Joi, dacă se poate dimineața." },
+  { cine: "elevio", text: "Joi am liber la 9:00 sau la 11:30. Care vă convine?" },
+  { cine: "client", text: "La 9:00. Și mai am o întrebare despre garanție…" },
   {
-    cine: "Robot AI",
-    text: "V-am programat joi la 9:00 și primiți acum un SMS de confirmare. Pentru garanție, vă fac imediat legătura cu un coleg.",
+    cine: "elevio",
+    text: "V-am programat joi la 9:00. Pentru garanție, îi trimit mesaj unui coleg, ca să vă sune înapoi.",
   },
 ];
 
@@ -72,11 +74,11 @@ const FAQ: FaqItem[] = [
   },
   {
     q: "Care e diferența dintre un robot telefonic AI și un IVR?",
-    a: "IVR-ul (robotul clasic de centrală) redă un meniu fix și te pune să apeși taste. Robotul telefonic AI ascultă ce spui, înțelege cererea, verifică disponibilitatea în calendar, face programarea și trimite SMS de confirmare.",
+    a: "IVR-ul (robotul clasic de centrală) redă un meniu fix și te pune să apeși taste. Robotul telefonic AI ascultă ce spui, înțelege cererea, verifică disponibilitatea în calendar și face programarea.",
   },
   {
     q: "Poate face programări direct în calendarul meu?",
-    a: "Da. Elevio AI verifică disponibilitatea în timp real și face programarea în calendar (Cal.com, Calendly). Clientul primește SMS de confirmare.",
+    a: "Da. Elevio AI verifică disponibilitatea în timp real și face programarea în calendar (Cal.com, Calendly).",
   },
   {
     q: "Trebuie să schimb centrala sau numărul de telefon?",
@@ -84,19 +86,19 @@ const FAQ: FaqItem[] = [
   },
   {
     q: "Ce face robotul telefonic dacă nu înțelege ceva?",
-    a: "Nu improvizează. Dacă nu are un răspuns sigur, transferă apelul pe telefonul tău în câteva secunde.",
+    a: "Nu improvizează. Dacă nu are un răspuns sigur, revine la tine pe loc, cu datele clientului.",
   },
   {
     q: "Cât costă un robot telefonic AI pentru programări?",
-    a: "La Elevio AI, de la 150 €/lună (START), 300 €/lună (PRO) sau 600 €/lună (BUSINESS), toate + TVA, plus taxa de implementare. Programarea automată în calendar și confirmarea prin SMS sunt incluse de la planul PRO. Detalii pe pagina de [prețuri](/preturi).",
+    a: "La Elevio AI, 150 €/lună pentru 75 de apeluri, 250 € pentru 150, 350 € pentru 300 și 600 € pentru 750, toate + TVA, plus taxa de implementare de 200 €, plătită o singură dată. Programarea directă în calendar e inclusă în fiecare pachet. Detalii pe pagina de [prețuri](/preturi).",
   },
   {
     q: "Câte apeluri preia robotul în același timp?",
-    a: "2 apeluri simultane la START, 5 la PRO și 10 la BUSINESS, deci clienții nu mai așteaptă la coadă.",
+    a: "Mai multe în același timp, la orice pachet, deci clienții nu mai așteaptă la coadă.",
   },
   {
     q: "În ce limbi vorbește?",
-    a: "În română, la toate planurile. De la planul PRO vorbește și engleză.",
+    a: "În română și engleză, la toate pachetele.",
   },
   {
     q: "Pot păstra meniul IVR pe care îl am?",
@@ -105,7 +107,7 @@ const FAQ: FaqItem[] = [
 ];
 
 const linkClass =
-  "font-semibold text-elevio-primary underline decoration-elevio-accent decoration-2 underline-offset-4";
+  "font-medium text-elevio-primary underline decoration-elevio-primary/35 underline-offset-4 hover:decoration-elevio-primary";
 
 export default function RobotTelefonicAiPage() {
   return (
@@ -128,7 +130,7 @@ export default function RobotTelefonicAiPage() {
             Un robot telefonic AI este un asistent vocal care răspunde la apeluri și
             vorbește liber cu clientul, în română, în loc să-l pună să apese taste.
             Spre deosebire de robotul clasic de centrală (IVR), Elevio AI înțelege ce
-            vrea omul, face programarea în calendar și îi trimite confirmarea prin SMS.
+            vrea omul, face programarea în calendar și o confirmă pe loc.
           </p>
         }
         secondary={{ href: "/preturi", label: "Vezi prețurile" }}
@@ -149,6 +151,7 @@ export default function RobotTelefonicAiPage() {
       >
         <CompareTable
           head={["", "Robot clasic (IVR)", "Robot telefonic AI Elevio"]}
+          short={["", "IVR clasic", "Elevio AI"]}
           rows={DIFERENTE}
           highlight={2}
         />
@@ -169,26 +172,8 @@ export default function RobotTelefonicAiPage() {
           </p>
         }
       >
-        <div className="mx-auto max-w-2xl space-y-3 rounded-3xl border border-elevio-border bg-white p-6 shadow-sm">
-          {DIALOG.map((r, i) => (
-            <div
-              key={i}
-              className={`flex ${r.cine === "Robot AI" ? "justify-end" : "justify-start"}`}
-            >
-              <div
-                className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-snug ${
-                  r.cine === "Robot AI"
-                    ? "bg-[linear-gradient(135deg,var(--color-elevio-accent),#0ea5e9)] text-white"
-                    : "bg-elevio-secondary/40 text-elevio-dark"
-                }`}
-              >
-                <span className="block text-[11px] font-semibold uppercase tracking-wide opacity-70">
-                  {r.cine}
-                </span>
-                {r.text}
-              </div>
-            </div>
-          ))}
+        <div className="mx-auto max-w-2xl">
+          <ScenariuApel eticheta="Service auto" replici={DIALOG} />
         </div>
       </Section>
 
@@ -222,8 +207,7 @@ export default function RobotTelefonicAiPage() {
             <Link href="/agent-vocal-ai" className={linkClass}>
               agentul vocal AI
             </Link>{" "}
-            Elevio, în trei planuri. Programarea automată în calendar și confirmarea prin SMS sunt incluse de la
-            planul PRO.
+            Elevio, în patru pachete. Programarea directă în calendar e inclusă în fiecare.
           </p>
         }
       >

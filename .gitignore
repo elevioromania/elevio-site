@@ -48,3 +48,6 @@ next-env.d.ts
 .claude/settings.local.json
 .claude/scheduled_tasks.lock
 start-dev.cmd
+
+# capturi din browserul comun de pe server
+.playwright-mcp/

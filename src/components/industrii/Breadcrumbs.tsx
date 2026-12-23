@@ -6,20 +6,20 @@ export default function Breadcrumbs({
   items: { nume: string; cale?: string }[];
 }) {
   return (
-    <nav aria-label="Breadcrumb" className="text-xs text-elevio-dark/50">
-      <ol className="flex flex-wrap items-center gap-1.5">
+    <nav aria-label="Breadcrumb" className="text-sm text-(--site-muted)">
+      <ol className="flex items-center gap-1.5 sm:flex-wrap">
         {items.map((item, i) => (
-          <li key={item.nume} className="flex items-center gap-1.5">
+          <li key={item.nume} className={`flex items-center gap-1.5 ${item.cale ? "shrink-0" : "min-w-0"}`}>
             {i > 0 && <span aria-hidden="true">›</span>}
             {item.cale ? (
               <Link
                 href={item.cale}
-                className="font-medium hover:text-elevio-dark"
+                className="-my-3 py-3 hover:text-elevio-primary"
               >
                 {item.nume}
               </Link>
             ) : (
-              <span aria-current="page" className="font-semibold text-elevio-dark/80">
+              <span aria-current="page" className="truncate text-elevio-dark">
                 {item.nume}
               </span>
             )}

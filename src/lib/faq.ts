@@ -10,11 +10,11 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     q: "Cât de natural sună vocea?",
-    a: "Foarte natural. Vorbește română fluentă (și engleză, de la planul PRO), cu intonație firească, ton cald și profesionist. Cei mai mulți clienți nu își dau seama din prima că vorbesc cu un asistent AI.",
+    a: "Foarte natural. Vorbește română fluentă și engleză, cu intonație firească, ton cald și profesionist. Se prezintă de la început ca asistent virtual, apoi discută cu clientul ca într-o conversație obișnuită.",
   },
   {
     q: "Ce se întâmplă dacă Elevio nu poate răspunde la o întrebare?",
-    a: "Nu improvizează niciodată. Dacă nu are un răspuns sigur, transferă apelul direct pe telefonul tău, în câteva secunde. Dacă nu răspunzi, spune politicos că cineva va reveni cu un răspuns.",
+    a: "Nu improvizează niciodată. Dacă nu are un răspuns sigur, îi spune politicos clientului că îl sună cineva înapoi, iar tu primești imediat mesajul cu datele lui. La fel când clientul cere să vorbească cu un om.",
   },
   {
     q: "Se integrează cu calendarul meu?",

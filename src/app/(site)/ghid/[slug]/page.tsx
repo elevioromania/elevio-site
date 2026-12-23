@@ -74,8 +74,8 @@ export default async function GhidPage({ params }: PageProps<"/ghid/[slug]">) {
         }
         meta={
           <>
-            Actualizat: <time dateTime={ghid.dateModified}>{formatDataRo(ghid.dateModified)}</time> · Echipa
-            Elevio AI
+            Actualizat: <time dateTime={ghid.dateModified}>{formatDataRo(ghid.dateModified)}</time> ·{" "}
+            <span className="whitespace-nowrap">Echipa Elevio AI</span>
           </>
         }
         secondary={{ href: "/preturi", label: "Vezi prețurile Elevio AI" }}

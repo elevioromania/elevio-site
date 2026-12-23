@@ -19,7 +19,7 @@ import type { Crumb, FaqItem } from "@/components/landing/types";
 const PATH = "/agent-vocal-ai";
 const TITLE = "Agent vocal AI în română pentru firme, 24/7 | Elevio AI";
 const DESCRIPTION =
-  "Agent vocal AI care răspunde la telefon în română, 24/7, pe numărul tău: face programări, trimite SMS de confirmare și rezumatul apelului. De la 150 €/lună + TVA.";
+  "Agent vocal AI care răspunde la telefon în română, 24/7, pe numărul tău: face programări și îți trimite rezumatul apelului. De la 150 €/lună + TVA.";
 
 export const metadata: Metadata = pageMetadata({ path: PATH, title: TITLE, description: DESCRIPTION });
 
@@ -39,7 +39,7 @@ const STEPS = [
   },
   {
     title: "Primești totul gata de lucru",
-    text: "Clientul primește confirmarea prin SMS. Tu primești transcriptul și rezumatul apelului. Dacă agentul nu e sigur de un răspuns, îți transferă apelul în câteva secunde.",
+    text: "Clientul primește confirmarea la telefon. Tu primești transcriptul și rezumatul apelului. Dacă agentul nu e sigur de un răspuns, revine la tine pe loc, cu datele clientului.",
   },
 ];
 
@@ -61,12 +61,12 @@ const FEATURES = [
     text: "Verifică disponibilitatea în timp real și face programarea în calendarul tău (Cal.com, Calendly).",
   },
   {
-    title: "Confirmă prin SMS",
-    text: "Clientul primește un SMS de confirmare imediat după apel, deci știe exact când și unde vine.",
+    title: "Confirmă la telefon",
+    text: "Agentul repetă ziua și ora înainte să închidă, deci clientul știe exact când și unde vine.",
   },
   {
     title: "Nu improvizează",
-    text: "Când nu are un răspuns sigur, nu inventează: transferă apelul pe telefonul tău în câteva secunde. După fiecare apel ai transcript și rezumat.",
+    text: "Când nu are un răspuns sigur, nu inventează: revine la tine pe loc, cu datele clientului. După fiecare apel ai transcript și rezumat.",
   },
 ];
 
@@ -74,9 +74,9 @@ const IVR_ROWS = [
   ["Cum vorbește clientul", "Apasă tasta 1, 2 sau 3", "Spune liber ce vrea, în română"],
   ["Ce rezolvă singur", "Redirecționează sau redă un mesaj înregistrat", "Ia programarea, rezervarea sau comanda, cu toate detaliile"],
   ["Calendarul", "Nu știe de calendar", "Verifică disponibilitatea și programează în timp real"],
-  ["Confirmarea", "De obicei, niciuna", "SMS de confirmare către client"],
+  ["Confirmarea", "De obicei, niciuna", "La telefon, înainte să închidă"],
   ["Ce afli tu după apel", "Cel mult că a sunat cineva", "Transcript și rezumat pentru fiecare apel"],
-  ["Când nu știe", "Clientul rămâne în meniu sau închide", "Transferă apelul pe telefonul tău în câteva secunde"],
+  ["Când nu știe", "Clientul rămâne în meniu sau închide", "Revine la tine pe loc, cu datele clientului"],
 ];
 
 const FAQ: FaqItem[] = [
@@ -94,11 +94,11 @@ const FAQ: FaqItem[] = [
   },
   {
     q: "Ce se întâmplă dacă agentul nu știe răspunsul?",
-    a: "Nu improvizează. Dacă nu are un răspuns sigur, transferă apelul pe telefonul tău în câteva secunde. Ce s-a discutat găsești în transcriptul și rezumatul apelului.",
+    a: "Nu improvizează. Dacă nu are un răspuns sigur, revine la tine pe loc, cu datele clientului. Ce s-a discutat găsești în transcriptul și rezumatul apelului.",
   },
   {
     q: "Cât costă un agent vocal AI?",
-    a: "La Elevio AI, planurile pornesc de la 150 €/lună (START), 300 €/lună (PRO) și 600 €/lună (BUSINESS), toate + TVA, plus taxa de implementare. Vezi detaliile pe pagina de [prețuri](/preturi) și comparația cu alți furnizori din [ghidul agenților vocali AI din România](/ghid/cei-mai-buni-agenti-vocali-ai-romania-2027).",
+    a: "La Elevio AI, pachetele sunt 150 €/lună pentru 75 de apeluri, 250 € pentru 150, 350 € pentru 300 și 600 € pentru 750, toate + TVA, plus taxa de implementare de 200 €, plătită o singură dată. Vezi detaliile pe pagina de [prețuri](/preturi) și comparația cu alți furnizori din [ghidul agenților vocali AI din România](/ghid/cei-mai-buni-agenti-vocali-ai-romania-2027).",
   },
   {
     q: "Cât durează până pornește și există contract pe termen lung?",
@@ -106,7 +106,7 @@ const FAQ: FaqItem[] = [
   },
   {
     q: "Câte apeluri preia în același timp?",
-    a: "2 apeluri simultane la START, 5 la PRO și 10 la BUSINESS. Clienții nu mai primesc „ocupat” când sună mai mulți deodată.",
+    a: "Mai multe în același timp, la orice pachet. Clienții nu mai primesc „ocupat” când sună mai mulți deodată.",
   },
   {
     q: "Pot să-l pun doar pe apelurile la care nu răspund?",
@@ -170,8 +170,8 @@ export default function AgentVocalAiPage() {
         title="Ce face agentul vocal AI Elevio"
         intro={
           <p>
-            Agentul face ce face o recepție bună, fără pauze, și îți transferă
-            apelul când nu are un răspuns sigur.
+            Agentul face ce face o recepție bună, fără pauze, și îți trimite mesaj
+            când nu are un răspuns sigur.
           </p>
         }
       >
@@ -196,7 +196,7 @@ export default function AgentVocalAiPage() {
               după program sau în weekend. Vezi exemple pe domenii în pagina{" "}
               <Link
                 href="/industrii"
-                className="font-semibold text-elevio-primary underline decoration-elevio-accent decoration-2 underline-offset-4"
+                className="font-medium text-elevio-primary underline decoration-elevio-primary/35 underline-offset-4 hover:decoration-elevio-primary"
               >
                 agent vocal AI pe industrii
               </Link>
@@ -218,7 +218,7 @@ export default function AgentVocalAiPage() {
             multe în pagina despre{" "}
             <Link
               href="/robot-telefonic-ai"
-              className="font-semibold text-elevio-primary underline decoration-elevio-accent decoration-2 underline-offset-4"
+              className="font-medium text-elevio-primary underline decoration-elevio-primary/35 underline-offset-4 hover:decoration-elevio-primary"
             >
               robotul telefonic AI
             </Link>
@@ -228,6 +228,7 @@ export default function AgentVocalAiPage() {
       >
         <CompareTable
           head={["", "IVR clasic", "Agent vocal AI Elevio"]}
+          short={["", "IVR clasic", "Elevio AI"]}
           rows={IVR_ROWS}
           highlight={2}
         />
@@ -239,7 +240,7 @@ export default function AgentVocalAiPage() {
         title="Cât costă agentul vocal AI"
         intro={
           <p>
-            Trei planuri, în funcție de câte apeluri primești. Prețuri publice, fără
+            Patru pachete, în funcție de câte apeluri primești. Prețuri publice, fără
             contract pe termen lung.
           </p>
         }

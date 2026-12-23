@@ -17,7 +17,7 @@ import type { Crumb, FaqItem } from "@/components/landing/types";
 const PATH = "/receptioner-virtual";
 const TITLE = "Recepționer virtual AI în română, non-stop | Elevio AI";
 const DESCRIPTION =
-  "Recepționer virtual AI pentru afaceri locale: răspunde la telefon 24/7, în română, face programări, trimite SMS și rezumatul apelului. De la 150 €/lună + TVA.";
+  "Recepționer virtual AI pentru afaceri locale: răspunde la telefon 24/7, în română, face programări și îți trimite rezumatul apelului. De la 150 €/lună + TVA.";
 
 export const metadata: Metadata = pageMetadata({ path: PATH, title: TITLE, description: DESCRIPTION });
 
@@ -29,7 +29,7 @@ const CRUMBS: Crumb[] = [
 const ZI = [
   {
     title: "07:30, înainte să deschizi",
-    text: "Un client sună să se programeze. Recepționerul virtual verifică orele libere din calendar, face programarea și îi trimite SMS de confirmare.",
+    text: "Un client sună să se programeze. Recepționerul virtual verifică orele libere din calendar, face programarea și o confirmă la telefon.",
   },
   {
     title: "13:00, ești ocupat cu un client",
@@ -55,34 +55,34 @@ const RESPONSABILITATI = [
     text: "Nume, dată, oră și cerințe speciale, transmise echipei gata structurate.",
   },
   {
-    title: "Confirmă prin SMS",
-    text: "Clientul primește confirmarea imediat după apel.",
+    title: "Confirmă la telefon",
+    text: "Clientul știe ziua și ora înainte să închidă.",
   },
   {
     title: "Îți spune ce s-a discutat",
     text: "Transcript și rezumat pentru fiecare apel, fără să asculți înregistrări.",
   },
   {
-    title: "Îți dă telefonul când trebuie",
-    text: "Dacă nu e sigur de un răspuns, nu improvizează: transferă apelul pe telefonul tău în câteva secunde.",
+    title: "Te anunță când e nevoie de tine",
+    text: "Dacă nu e sigur de un răspuns, nu improvizează: revine la tine pe loc, cu datele clientului.",
   },
 ];
 
 const COMPARATIE = [
   ["Program", "De obicei, programul firmei", "Mereu, dar clientul doar lasă mesaj", "Mereu, dar clientul apasă taste", "24/7, inclusiv weekend și sărbători"],
   ["Când e ocupat cu un client", "Apelul așteaptă sau se pierde", "Ajunge la mesagerie", "Apelul stă în coadă", "Răspunde la telefon în locul tău"],
-  ["Programări", "Da", "Nu, doar mesaj", "Nu, doar direcționează apelul", "Da, în calendar, cu SMS de confirmare"],
-  ["Mai multe apeluri deodată", "Unul singur", "Da, dar fără conversație", "Coadă de așteptare", "Da, de la 2 la 10, în funcție de plan"],
+  ["Programări", "Da", "Nu, doar mesaj", "Nu, doar direcționează apelul", "Da, direct în calendar"],
+  ["Mai multe apeluri deodată", "Unul singur", "Da, dar fără conversație", "Coadă de așteptare", "Da, la orice pachet"],
   ["Concedii, pauze, absențe", "Trebuie acoperite de altcineva", "Nu are", "Nu are", "Nu are"],
   ["Ce rămâne scris după apel", "Ce apucă să noteze", "Înregistrarea, dacă există", "Statistici de apeluri", "Transcript și rezumat pentru fiecare apel"],
   ["Întâmpinarea clienților la birou", "Da", "Nu", "Nu", "Nu, răspunde doar la telefon"],
-  ["Situații neobișnuite", "Decide pe loc", "Nimic", "Opțiune din meniu", "Transferă apelul la tine în câteva secunde"],
+  ["Situații neobișnuite", "Decide pe loc", "Nimic", "Opțiune din meniu", "Revine la tine pe loc, cu datele clientului"],
 ];
 
 const PASI_START = [
   {
     title: "Demo și discuție",
-    text: "Asculți o mostră audio pe domeniul tău și ne spui serviciile, programul și regulile firmei.",
+    text: "Asculți o mostră audio și ne spui serviciile, programul și regulile firmei.",
   },
   {
     title: "Configurare în câteva zile",
@@ -101,11 +101,11 @@ const FAQ: FaqItem[] = [
   },
   {
     q: "Care e diferența dintre un recepționer virtual și un receptionist AI?",
-    a: "„Recepționer virtual” e termenul general. Poate fi o persoană care răspunde de la distanță sau un program cu inteligență artificială. Un receptionist AI (recepționer AI) e varianta automată: răspunde fără om la celălalt capăt și transferă apelul la tine doar când e nevoie.",
+    a: "„Recepționer virtual” e termenul general. Poate fi o persoană care răspunde de la distanță sau un program cu inteligență artificială. Un receptionist AI (recepționer AI) e varianta automată: răspunde fără om la celălalt capăt și îți trimite mesaj când e nevoie de tine.",
   },
   {
     q: "Recepționerul AI poate înlocui complet un angajat?",
-    a: "La telefon, preia mare parte din apelurile de rutină: programări, rezervări, comenzi, întrebări. Nu întâmpină clienții la birou și nu ia decizii în locul tău. Când nu e sigur, îți transferă apelul. Pentru costuri, vezi [cât costă un recepționer AI față de un angajat](/ghid/cat-costa-receptioner-ai-2027).",
+    a: "La telefon, preia mare parte din apelurile de rutină: programări, rezervări, comenzi, întrebări. Nu întâmpină clienții la birou și nu ia decizii în locul tău. Când nu e sigur, îți trimite mesaj, ca să suni tu înapoi. Pentru costuri, vezi [cât costă un recepționer AI față de un angajat](/ghid/cat-costa-receptioner-ai-2027).",
   },
   {
     q: "Funcționează cu numărul meu de telefon actual?",
@@ -113,19 +113,19 @@ const FAQ: FaqItem[] = [
   },
   {
     q: "Clienții află că vorbesc cu un AI?",
-    a: "Recomandarea noastră e ca recepționerul să se prezinte de la început ca asistent virtual. E corect față de clienți și ține de obligațiile de transparență din AI Act. Detalii în ghidul despre [AI Act și GDPR](/ghid/ai-act-gdpr-receptioner-ai).",
+    a: "Da. Recepționerul se prezintă de la început ca asistent virtual. E corect față de clienți și ține de obligațiile de transparență din AI Act. Detalii în ghidul despre [AI Act și GDPR](/ghid/ai-act-gdpr-receptioner-ai).",
   },
   {
     q: "Cât costă recepționerul virtual Elevio AI?",
-    a: "Planurile pornesc de la 150 €/lună (START), 300 €/lună (PRO) și 600 €/lună (BUSINESS), toate + TVA, plus taxa de implementare. Fără contract pe termen lung. Detalii pe pagina de [prețuri](/preturi).",
+    a: "Pachetele sunt 150 €/lună pentru 75 de apeluri, 250 € pentru 150, 350 € pentru 300 și 600 € pentru 750, toate + TVA, plus taxa de implementare de 200 €, plătită o singură dată. Fără contract pe termen lung. Detalii pe pagina de [prețuri](/preturi).",
   },
   {
     q: "Câte apeluri poate prelua în același timp?",
-    a: "Depinde de plan: 2 apeluri simultane la START, 5 la PRO și 10 la BUSINESS. Clienții nu mai primesc „ocupat” când sună mai mulți deodată.",
+    a: "Mai multe în același timp, la orice pachet. Clienții nu mai primesc „ocupat” când sună mai mulți deodată.",
   },
   {
     q: "În ce limbi vorbește?",
-    a: "În română, la toate planurile. De la planul PRO vorbește și engleză.",
+    a: "În română și engleză, la toate pachetele.",
   },
   {
     q: "Pot să-l folosesc doar pentru apelurile la care nu răspund?",
@@ -133,12 +133,12 @@ const FAQ: FaqItem[] = [
   },
   {
     q: "Ce se întâmplă când nu știe răspunsul?",
-    a: "Nu improvizează. Îi spune clientului că îl pune în legătură cu echipa și transferă apelul pe telefonul firmei, sau notează cererea pentru o revenire.",
+    a: "Nu improvizează. Îi spune clientului că îl sună cineva din echipă, notează cererea și ți-o trimite imediat pe mesaj.",
   },
 ];
 
 const linkClass =
-  "font-semibold text-elevio-primary underline decoration-elevio-accent decoration-2 underline-offset-4";
+  "font-medium text-elevio-primary underline decoration-elevio-primary/35 underline-offset-4 hover:decoration-elevio-primary";
 
 export default function ReceptionerVirtualPage() {
   return (
@@ -220,6 +220,7 @@ export default function ReceptionerVirtualPage() {
       >
         <CompareTable
           head={["", "Angajat la recepție", "Mesagerie vocală", "Centrală cu meniu", "Recepționer virtual AI"]}
+          short={["", "Angajat", "Mesagerie", "Centrală", "Elevio AI"]}
           rows={COMPARATIE}
           highlight={4}
           minWidth={820}

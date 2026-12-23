@@ -1,24 +1,21 @@
+import { Words } from "./Words";
+
+/** Deschiderea paginilor din meniu: un titlu mare, centrat, care apare cuvânt cu cuvânt. */
 export default function PageIntro({
   eyebrow,
   title,
   text,
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   text?: string;
 }) {
   return (
-    <section className="border-b border-elevio-border/70 bg-white/50">
-      <div className="container-elevio py-16 text-center">
-        <span className="text-xs font-bold uppercase tracking-wide text-elevio-primary">
-          {eyebrow}
-        </span>
-        <h1 className="mx-auto mt-3 max-w-2xl text-balance text-4xl font-extrabold tracking-tight text-elevio-dark sm:text-5xl">
-          {title}
-        </h1>
-        {text && (
-          <p className="mx-auto mt-4 max-w-xl text-elevio-dark/70">{text}</p>
-        )}
+    <section className="glow glow-top -mt-[var(--nav)] pt-[var(--nav)]">
+      <div className="container-elevio pb-[clamp(2.5rem,5vw,4rem)] pt-[clamp(3.5rem,8vw,6.5rem)] text-center">
+        {eyebrow && <p className="text-lg font-semibold text-elevio-primary">{eyebrow}</p>}
+        <h1 className="t-display mx-auto mt-3 max-w-4xl"><Words text={title} /></h1>
+        {text && <p className="intro-fade t-lead !text-balance mx-auto mt-6 [animation-delay:.5s] max-w-2xl">{text}</p>}
       </div>
     </section>
   );

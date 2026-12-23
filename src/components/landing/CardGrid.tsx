@@ -1,6 +1,6 @@
 import RichText from "./RichText";
 
-/** Grilă de carduri titlu + text, în stilul Features. */
+/** Listă titlu + text pe coloane, separate doar de o linie fină. */
 export default function CardGrid({
   items,
   columns = 3,
@@ -10,15 +10,12 @@ export default function CardGrid({
 }) {
   return (
     <div
-      className={`grid gap-6 sm:grid-cols-2 ${columns === 3 ? "lg:grid-cols-3" : ""}`}
+      className={`grid gap-x-10 gap-y-10 sm:grid-cols-2 ${columns === 3 ? "lg:grid-cols-3" : ""}`}
     >
       {items.map((item) => (
-        <div
-          key={item.title}
-          className="rounded-2xl border border-elevio-border bg-white p-6 shadow-sm transition-shadow duration-300 hover:shadow-md"
-        >
-          <h3 className="text-base font-semibold text-elevio-dark">{item.title}</h3>
-          <p className="mt-2 text-sm leading-relaxed text-elevio-dark/70">
+        <div key={item.title} className="border-t border-elevio-dark/15 pt-5">
+          <h3 className="t-card">{item.title}</h3>
+          <p className="t-muted mt-2.5">
             <RichText text={item.text} />
           </p>
         </div>

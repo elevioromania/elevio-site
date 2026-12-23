@@ -1,4 +1,6 @@
-// FAQ vizibil integral (întrebare + răspuns în HTML), în stilul componentei FAQ.
+import { tie, tieTalk } from "@/lib/tie";
+
+// FAQ vizibil integral (întrebare + răspuns în HTML).
 // Aceleași întrebări alimentează schema FAQPage de pe pagină.
 export default function FaqIndustrie({
   items,
@@ -6,13 +8,11 @@ export default function FaqIndustrie({
   items: { q: string; a: string }[];
 }) {
   return (
-    <div className="mx-auto max-w-3xl divide-y divide-elevio-border rounded-2xl border border-elevio-border bg-white shadow-sm">
+    <div className="border-b border-elevio-dark/12">
       {items.map((item) => (
-        <div key={item.q} className="px-6 py-5">
-          <h3 className="text-sm font-semibold text-elevio-dark">{item.q}</h3>
-          <p className="mt-2 text-sm leading-relaxed text-elevio-dark/70">
-            {item.a}
-          </p>
+        <div key={item.q} className="border-t border-elevio-dark/12 py-6">
+          <h3 className="text-balance text-lg font-semibold leading-snug tracking-[-0.018em] sm:text-xl">{tie(item.q)}</h3>
+          <p className="t-muted mt-2 max-w-[62ch]">{tieTalk(item.a)}</p>
         </div>
       ))}
     </div>

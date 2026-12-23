@@ -5,8 +5,8 @@
 // - Afirmăm doar ce face Elevio AI azi: recepționer vocal AI în română, 24/7,
 //   pe numărul existent; preia programări, comenzi și cereri și le transmite
 //   structurat; verifică disponibilitatea și programează în calendar
-//   (Cal.com, Calendly); SMS de confirmare; transcript + rezumat la fiecare
-//   apel; nu improvizează și transferă apelul în câteva secunde; configurare
+//   (Cal.com, Calendly); transcript + rezumat la fiecare
+//   apel; nu improvizează și trimite patronului mesaj când clientul cere un om; configurare
 //   în câteva zile, fără contract pe termen lung; de la 150€/lună + TVA.
 // - Fără clienți, testimoniale, statistici sau integrări inventate.
 // - Calculele sunt exemple și sunt marcate ca atare pe pagină.
@@ -28,12 +28,12 @@ export const CATEGORII: { nume: Categorie; descriere: string }[] = [
   {
     nume: "Meserii & casă",
     descriere:
-      "Urgențe transferate în câteva secunde, cereri de ofertă și programări la evaluare.",
+      "Urgențe trimise imediat pe mesaj, cereri de ofertă și programări la evaluare.",
   },
   {
     nume: "Sănătate",
     descriere:
-      "Programări pe medic, fără sfaturi medicale: urgențele ajung la un om.",
+      "Programări pe medic, fără sfaturi medicale: urgențele îți vin imediat pe mesaj.",
   },
   {
     nume: "Beauty & wellness",
@@ -64,7 +64,7 @@ export type TipDemo =
   | "altul";
 
 export type Replica = {
-  /** „sistem” = notă de context în transcript (transfer, schimbare de apel). */
+  /** „sistem” = notă de context în transcript (mesaj către patron, schimbare de apel). */
   cine: "client" | "elevio" | "sistem";
   text: string;
 };
@@ -187,7 +187,7 @@ const VAL_1: Industrie[] = [
         },
         {
           cine: "elevio",
-          text: "Am înregistrat comanda nouă: două seturi de lenjerie gri, pat dublu, plată ramburs, livrare în Brașov. Primiți acum un SMS de confirmare.",
+          text: "Am înregistrat comanda nouă: două seturi de lenjerie gri, pat dublu, plată ramburs, livrare în Brașov.",
         },
       ],
       dupaApel:
@@ -197,8 +197,8 @@ const VAL_1: Industrie[] = [
       "Preia comenzi telefonice complete: produs, variantă, cantitate, nume, adresă, telefon, metodă de plată și observații.",
       "Răspunde la întrebările despre livrare, costuri de transport, plată și retur exact cum le-ai scris tu.",
       "Notează cererile care cer o verificare (unde e coletul, produs deteriorat, schimb de mărime) și le transmite echipei structurat, cu numărul comenzii.",
-      "Transferă apelul pe telefonul tău în câteva secunde când clientul e nemulțumit sau întrebarea iese din ce știe.",
-      "Trimite clientului SMS de confirmare, iar ție transcriptul și rezumatul fiecărui apel.",
+      "Îți trimite imediat mesaj când clientul e nemulțumit, cere un om sau întreabă ceva ce nu știe.",
+      "Îți trimite transcriptul și rezumatul fiecărui apel.",
     ],
     exempluCalcul: {
       ipoteze: [
@@ -228,7 +228,7 @@ const VAL_1: Industrie[] = [
       },
       {
         q: "Ce face cu un client nervos, care vrea banii înapoi acum?",
-        a: "Nu negociază și nu promite rambursări. Dacă ai setat așa, transferă apelul pe telefonul tău în câteva secunde. Dacă nu poți răspunde, notează reclamația cu toate detaliile și îi spune clientului că revine un om.",
+        a: "Nu negociază și nu promite rambursări. Notează reclamația cu toate detaliile, ți-o trimite imediat pe mesaj și îi spune clientului că revine un om.",
       },
       {
         q: "Trebuie să schimb numărul de telefon de pe site?",
@@ -253,10 +253,10 @@ const VAL_1: Industrie[] = [
     tipDemo: "altul",
     titluSEO: "Robot telefonic pentru firme de acoperișuri, 24/7, în română",
     descriere:
-      "Robot telefonic pentru firma ta de acoperișuri: preia cereri de ofertă, programează evaluări și îți transferă infiltrațiile urgente, 24/7, în română.",
+      "Robot telefonic pentru firma ta de acoperișuri: preia cereri de ofertă, programează evaluări și te anunță imediat la infiltrații, 24/7, în română.",
     h1: "Robot telefonic pentru firma ta de acoperișuri",
     intro:
-      "Elevio AI răspunde la telefon pentru firma ta de acoperișuri 24/7, în română, cât timp tu ești pe acoperiș. Preia cererile de ofertă cu adresa, tipul acoperișului și problema, programează evaluarea în calendar și îți transferă imediat apelurile urgente, cum ar fi o infiltrație în timpul ploii.",
+      "Elevio AI răspunde la telefon pentru firma ta de acoperișuri 24/7, în română, cât timp tu ești pe acoperiș. Preia cererile de ofertă cu adresa, tipul acoperișului și problema, programează evaluarea în calendar și îți trimite imediat pe mesaj urgențele, cum ar fi o infiltrație în timpul ploii.",
     scurt:
       "Infiltrații urgente, cereri de ofertă și evaluări programate cât ești pe acoperiș.",
     deCeSunaClientii: [
@@ -308,21 +308,21 @@ const VAL_1: Industrie[] = [
         { cine: "client", text: "Țiglă ceramică, casa e din 2005." },
         {
           cine: "elevio",
-          text: "Mulțumesc. Pentru infiltrațiile active vă pun direct în legătură cu responsabilul de urgențe. Rămâneți pe linie câteva secunde.",
+          text: "Mulțumesc. Trimit acum datele responsabilului de urgențe, ca să vă sune înapoi pe numărul acesta.",
         },
         {
           cine: "sistem",
-          text: "Apelul e transferat pe telefonul patronului în câteva secunde. După convorbire, primește transcriptul și rezumatul cu adresa, tipul acoperișului și problema.",
+          text: "Patronul primește imediat mesajul cu numărul clientului, adresa, tipul acoperișului și problema, ca să sune înapoi.",
         },
       ],
       dupaApel:
-        "Patronul vorbește direct cu clientul și stabilește ce se poate face în seara asta. Dacă se programează o evaluare pentru a doua zi, ea intră în calendar, iar clientul primește SMS de confirmare.",
+        "Patronul vorbește direct cu clientul și stabilește ce se poate face în seara asta. Dacă se programează o evaluare pentru a doua zi, ea intră în calendar.",
     },
     ceFaceElevio: [
       "Răspunde la orice oră, inclusiv seara și în weekend, pe numărul firmei, cât tu lucrezi la înălțime și nu poți scoate telefonul.",
       "La cererile de ofertă notează localitatea, tipul acoperișului (țiglă, tablă, șindrilă), suprafața aproximativă și ce trebuie făcut.",
-      "Verifică în calendar (Cal.com, Calendly) zilele libere pentru evaluare și programează vizita; clientul primește SMS de confirmare.",
-      "Infiltrațiile active și alte urgențe le transferă pe telefonul tău în câteva secunde, după regulile tale.",
+      "Verifică în calendar (Cal.com, Calendly) zilele libere pentru evaluare și programează vizita.",
+      "Infiltrațiile active și alte urgențe ți le trimite imediat pe mesaj, după regulile tale.",
       "Îți lasă transcriptul și rezumatul fiecărui apel, ca să suni înapoi știind deja despre ce e vorba.",
     ],
     exempluCalcul: {
@@ -337,15 +337,15 @@ const VAL_1: Industrie[] = [
     faq: [
       {
         q: "Ce face Elevio AI când sună cineva cu apă în casă?",
-        a: "Notează adresa și ce se întâmplă, apoi transferă apelul pe telefonul tău în câteva secunde. Tu decizi la configurare ce înseamnă urgență și la ce număr ajunge. Dacă nu poți răspunde, cererea rămâne notată complet, cu telefonul clientului, ca să suni înapoi.",
+        a: "Notează adresa și ce se întâmplă, apoi îți trimite imediat mesajul cu telefonul clientului, ca să suni înapoi. Tu decizi la configurare ce înseamnă urgență și cine primește mesajul.",
       },
       {
         q: "Poate da un preț pentru acoperiș la telefon?",
-        a: "Nu inventează prețuri. Dacă vrei, spune prețurile orientative pe care i le dai tu, de exemplu costul deplasării la evaluare. Prețul final rămâne după ce vezi acoperișul.",
+        a: "Nu inventează prețuri. Dacă vrei, spune prețurile orientative pe care i le dai tu, de exemplu costul deplasării la evaluare. Prețul final îl stabilești după ce vezi acoperișul.",
       },
       {
         q: "Cum programează evaluările dacă eu sunt mereu pe teren?",
-        a: "Elevio AI vede în calendarul tău (Cal.com sau Calendly) intervalele pe care le-ai lăsat libere pentru evaluări și pune vizita acolo. Clientul primește SMS de confirmare, iar tu vezi programarea în calendar.",
+        a: "Elevio AI vede în calendarul tău (Cal.com sau Calendly) intervalele pe care le-ai lăsat libere pentru evaluări și pune vizita acolo. Tu vezi programarea în calendar.",
       },
       {
         q: "Știe în ce localități lucrez?",
@@ -353,11 +353,11 @@ const VAL_1: Industrie[] = [
       },
       {
         q: "După o furtună sună mulți oameni deodată. Ce se întâmplă?",
-        a: "Fiecare apel primit ajunge în lista ta cu adresa și problema, ca să decizi pe cine suni întâi. Elevio AI preia mai multe apeluri în același timp (de la 2 la 10 simultan, în funcție de plan), deci nimeni nu dă de ton ocupat nici când sună mai mulți deodată.",
+        a: "Fiecare apel primit ajunge în lista ta cu adresa și problema, ca să decizi pe cine suni întâi. Elevio AI preia mai multe apeluri în același timp, deci nimeni nu dă de ton de ocupat nici când sună mai mulți deodată.",
       },
       {
         q: "Clienții mei sunt mai în vârstă. Se descurcă?",
-        a: "Elevio AI vorbește natural, în română, și pune întrebările pe rând, simplu. Dacă cineva vrea neapărat să vorbească cu un om, apelul poate fi transferat la tine.",
+        a: "Elevio AI vorbește natural, în română, și pune întrebările pe rând, simplu. Dacă cineva vrea neapărat să vorbească cu un om, primești mesaj cu datele lui și îl suni înapoi.",
       },
       {
         q: "Trebuie să semnez un contract pe un an?",
@@ -378,12 +378,12 @@ const VAL_1: Industrie[] = [
     tipDemo: "altul",
     titluSEO: "Robot telefonic pentru instalatori: urgențe și programări",
     descriere:
-      "Robot telefonic pentru instalatori: urgențele (țeavă spartă la 23:00) ajung la tine în câteva secunde, iar lucrările se programează în calendar, 24/7.",
+      "Robot telefonic pentru instalatori: urgențele (țeavă spartă la 23:00) îți vin imediat pe mesaj, iar lucrările se programează în calendar, 24/7.",
     h1: "Robot telefonic pentru instalatori, care răspunde și la 23:00",
     intro:
-      "Elevio AI răspunde la telefon pentru tine 24/7, în română, cât ești cu mâinile sub o chiuvetă sau într-un boiler. Separă urgențele (o țeavă spartă la 23:00) de lucrările care pot aștepta: urgențele ți le transferă în câteva secunde, iar restul le notează și le programează în calendar.",
+      "Elevio AI răspunde la telefon pentru tine 24/7, în română, cât ești cu mâinile sub o chiuvetă sau într-un boiler. Separă urgențele (o țeavă spartă la 23:00) de lucrările care pot aștepta: urgențele ți le trimite imediat pe mesaj, iar restul le notează și le programează în calendar.",
     scurt:
-      "Țevi sparte transferate pe loc, montaje și lucrări programate în calendar.",
+      "Mesaj imediat la țevi sparte, montaje și lucrări programate în calendar.",
     deCeSunaClientii: [
       {
         titlu: "Țeavă spartă, apă pe jos",
@@ -420,7 +420,7 @@ const VAL_1: Industrie[] = [
         },
         {
           cine: "elevio",
-          text: "Bună seara. Înțeleg că e urgent. Îmi spuneți adresa, ca s-o notez înainte să vă transfer?",
+          text: "Bună seara. Înțeleg că e urgent. Îmi spuneți adresa, ca s-o trimit acum instalatorului?",
         },
         {
           cine: "client",
@@ -428,11 +428,11 @@ const VAL_1: Industrie[] = [
         },
         {
           cine: "elevio",
-          text: "Am notat. Vă transfer acum pe telefonul instalatorului. El vă spune și cum opriți apa până ajunge.",
+          text: "Am notat. Trimit acum mesajul instalatorului, ca să vă sune înapoi pe numărul acesta.",
         },
         {
           cine: "sistem",
-          text: "Apel transferat în câteva secunde. Adresa și problema intră în rezumatul apelului.",
+          text: "Instalatorul primește imediat mesajul cu numărul clientului, adresa și problema.",
         },
         { cine: "sistem", text: "Vineri, 8:15, alt client:" },
         {
@@ -446,16 +446,16 @@ const VAL_1: Industrie[] = [
         { cine: "client", text: "Luni la 10. Sunt Dan Mureșan." },
         {
           cine: "elevio",
-          text: "Gata, domnule Mureșan: luni la 10:00, montaj baterie la baie. Primiți acum un SMS de confirmare.",
+          text: "Gata, domnule Mureșan: luni la 10:00, montaj baterie la baie.",
         },
       ],
       dupaApel:
-        "Urgența a ajuns la instalator în câteva secunde, cu adresa deja notată. Montajul a intrat în calendar fără ca el să ridice telefonul. Dimineața are ambele apeluri în rezumate.",
+        "Instalatorul a primit urgența imediat pe mesaj, cu adresa deja notată. Montajul a intrat în calendar fără ca el să răspundă la telefon. Dimineața are ambele apeluri în rezumate.",
     },
     ceFaceElevio: [
       "Pune întrebările care contează pentru tine: curge apa acum, e afectat vecinul de jos, e o lucrare care poate aștepta?",
-      "Urgențele reale (inundație, țeavă spartă) le transferă pe telefonul tău în câteva secunde, după ce notează adresa.",
-      "Lucrările planificate (montaj baterie, boiler, obiecte sanitare) le programează în calendar, în intervalele libere, cu SMS de confirmare.",
+      "Urgențele reale (inundație, țeavă spartă) ți le trimite imediat pe mesaj, după ce notează adresa.",
+      "Lucrările planificate (montaj baterie, boiler, obiecte sanitare) le programează în calendar, în intervalele libere.",
       "Spune clientului în ce zonă te deplasezi și cât costă deplasarea, dacă îi dai aceste informații.",
       "Îți trimite transcriptul și rezumatul fiecărui apel, ca să știi ce te așteaptă înainte să suni înapoi.",
     ],
@@ -470,15 +470,15 @@ const VAL_1: Industrie[] = [
     faq: [
       {
         q: "Cum știe Elevio AI ce e urgență și ce nu?",
-        a: "Din regulile pe care i le dai la configurare. De exemplu: apă care curge acum, inundație, lipsă totală de apă înseamnă urgență și se transferă. Robinet care picură, montaj, ofertă se programează. Dacă nu e sigur, nu ghicește: transferă apelul.",
+        a: "Din regulile pe care i le dai la configurare. De exemplu: apă care curge acum, inundație, lipsă totală de apă înseamnă urgență și primești mesaj imediat. Robinet care picură, montaj, ofertă se programează. Dacă nu e sigur, nu ghicește: îți trimite mesaj.",
       },
       {
-        q: "O să mă sune noaptea pentru orice?",
-        a: "Nu. Tu alegi orele în care vrei transfer pentru urgențe și ce se întâmplă în rest. Dacă nu vrei apeluri după ora 22:00, Elevio AI notează urgența cu adresa și telefonul clientului și îi spune ce ai stabilit tu, de exemplu că suni la prima oră.",
+        q: "O să primesc mesaje noaptea pentru orice?",
+        a: "Nu. Tu alegi orele în care vrei mesaj pentru urgențe și ce se întâmplă în rest. Dacă nu vrei mesaje după ora 22:00, Elevio AI notează urgența cu adresa și telefonul clientului și îi spune ce ai stabilit tu, de exemplu că suni la prima oră.",
       },
       {
         q: "Îi poate da clientului sfaturi până ajung?",
-        a: "Nu dă sfaturi tehnice de la el. Dacă vrei, spune un mesaj fix stabilit de tine. Altfel, transferă apelul, iar sfatul îl dai tu.",
+        a: "Nu dă sfaturi tehnice de la el. Dacă vrei, spune un mesaj fix stabilit de tine. Altfel, îți trimite imediat mesaj, iar sfatul îl dai tu când suni înapoi.",
       },
       {
         q: "Poate spune cât costă intervenția?",
@@ -515,12 +515,12 @@ const VAL_1: Industrie[] = [
     tipDemo: "altul",
     titluSEO: "Agent vocal AI pentru electricieni: urgențe și programări",
     descriere:
-      "Agent vocal AI pentru electricieni: programează intervenții și oferte în calendar, iar apelurile periculoase ajung la tine în câteva secunde. 24/7, în română.",
+      "Agent vocal AI pentru electricieni: programează intervenții și oferte în calendar și te anunță imediat pe mesaj la situații periculoase. 24/7, în română.",
     h1: "Agent vocal AI pentru electricieni",
     intro:
-      "Elevio AI preia apelurile pentru afacerea ta de electrician 24/7, în română: notează problema, programează intervențiile și vizitele pentru ofertă în calendar și îți transferă urgențele în câteva secunde. Când ești pe scară cu mâinile în tablou, nu mai pierzi clientul care sună.",
+      "Elevio AI preia apelurile pentru afacerea ta de electrician 24/7, în română: notează problema, programează intervențiile și vizitele pentru ofertă în calendar și îți trimite urgențele imediat pe mesaj. Când ești pe scară cu mâinile în tablou, nu mai pierzi clientul care sună.",
     scurt:
-      "Pene de curent, lucrări și oferte programate; miros de ars transferat pe loc.",
+      "Pene de curent, lucrări și oferte programate; mesaj imediat când miroase a ars.",
     deCeSunaClientii: [
       {
         titlu: "„Nu mai am curent”",
@@ -575,15 +575,15 @@ const VAL_1: Industrie[] = [
         { cine: "client", text: "Radu Matei." },
         {
           cine: "elevio",
-          text: "Gata, domnule Matei: mâine la 8:30, siguranța care sare în bucătărie. Primiți acum un SMS de confirmare. Dacă apare miros de ars sau fum, sunați din nou și vă transfer imediat.",
+          text: "Gata, domnule Matei: mâine la 8:30, siguranța care sare în bucătărie. Dacă apare miros de ars sau fum, sunați din nou și îl anunț imediat pe electrician.",
         },
       ],
       dupaApel:
-        "Electricianul vede programarea în calendar, cu nota „siguranță care sare, bucătărie, fără miros de ars”. Dacă clientul ar fi spus că miroase a ars, apelul ar fi fost transferat pe loc.",
+        "Electricianul vede programarea în calendar, cu nota „siguranță care sare, bucătărie, fără miros de ars”. Dacă clientul ar fi spus că miroase a ars, electricianul ar fi primit mesaj imediat, ca să sune înapoi.",
     },
     ceFaceElevio: [
-      "Pune întrebările de siguranță pe care i le dai tu (miros de ars, fum, fire căzute, apă lângă instalație) și transferă imediat apelurile periculoase.",
-      "Programează intervențiile și lucrările mici în calendar, în timp real, cu SMS de confirmare pentru client.",
+      "Pune întrebările de siguranță pe care i le dai tu (miros de ars, fum, fire căzute, apă lângă instalație) și îți trimite imediat pe mesaj situațiile periculoase.",
+      "Programează intervențiile și lucrările mici în calendar, în timp real.",
       "La cererile de ofertă notează tipul lucrării, numărul de camere, vechimea instalației și localitatea.",
       "Răspunde la întrebările frecvente: ce lucrări faci, în ce zonă, cât costă deplasarea, dacă te ocupi de acte.",
       "Îți trimite transcriptul și rezumatul fiecărui apel.",
@@ -599,7 +599,7 @@ const VAL_1: Industrie[] = [
     faq: [
       {
         q: "Ce face Elevio AI dacă cineva spune că miroase a ars?",
-        a: "Nu dă sfaturi tehnice. Transferă apelul imediat pe telefonul tău. Ce i se spune clientului în situațiile periculoase (de exemplu, să sune la 112 dacă vede foc) stabilești tu la configurare, iar Elevio AI spune exact acel mesaj.",
+        a: "Nu dă sfaturi tehnice. Îți trimite imediat mesaj cu datele clientului, ca să-l suni înapoi. Ce i se spune clientului în situațiile periculoase (de exemplu, să sune la 112 dacă vede foc) stabilești tu la configurare, iar Elevio AI spune exact acel mesaj.",
       },
       {
         q: "Poate afla la telefon care e problema?",
@@ -615,7 +615,7 @@ const VAL_1: Industrie[] = [
       },
       {
         q: "Lucrez cu încă doi electricieni. Pot primi toți urgențele?",
-        a: "Transferul merge pe numărul pe care îl alegi tu. Spune-ne la demo cum vă organizați turele și vedem împreună configurarea potrivită.",
+        a: "Mesajul merge la persoana pe care o alegi tu. Spune-ne la demo cum vă organizați turele și vedem împreună configurarea potrivită.",
       },
       {
         q: "Cât durează să pornesc?",
@@ -640,10 +640,10 @@ const VAL_1: Industrie[] = [
     tipDemo: "altul",
     titluSEO: "Programări revizie centrală prin telefon, 24/7 | Elevio AI",
     descriere:
-      "Programări la revizia centralei și la montajul de aer condiționat, preluate la telefon 24/7. Defectele urgente ajung la tine în câteva secunde.",
+      "Programări la revizia centralei și la montajul de aer condiționat, preluate la telefon 24/7. Defectele urgente îți vin imediat pe mesaj.",
     h1: "Programări la revizia centralei, preluate la telefon 24/7",
     intro:
-      "Elevio AI preia la telefon programările pentru revizia centralei, defectele și montajul de aer condiționat, 24/7, în română. Toamna, când toată lumea vrea revizia în aceeași săptămână, verifică locurile libere din calendar, programează clientul și îi trimite SMS de confirmare, iar o centrală oprită în ger sau un miros de gaz ajung la tine în câteva secunde.",
+      "Elevio AI preia la telefon programările pentru revizia centralei, defectele și montajul de aer condiționat, 24/7, în română. Toamna, când toată lumea vrea revizia în aceeași săptămână, verifică locurile libere din calendar, programează clientul, iar când o centrală se oprește în ger sau cineva simte miros de gaz, primești imediat mesaj.",
     scurt:
       "Revizii în sezonul de vârf, defecte cu cod de eroare, montaj de aer condiționat.",
     deCeSunaClientii: [
@@ -702,16 +702,16 @@ const VAL_1: Industrie[] = [
         { cine: "client", text: "Elena Dobre, strada Zorilor 3, Ploiești." },
         {
           cine: "elevio",
-          text: "Gata, doamna Dobre. Primiți acum un SMS de confirmare. Tehnicianul vine știind marca centralei și codul de eroare.",
+          text: "Gata, doamna Dobre. Tehnicianul vine știind marca centralei și codul de eroare.",
         },
       ],
       dupaApel:
-        "În calendar apare intervenția, iar în rezumat marca centralei și codul F28. Dacă clienta ar fi spus că simte miros de gaz, ar fi auzit imediat mesajul de siguranță stabilit de tine, iar apelul ar fi fost transferat.",
+        "În calendar apare intervenția, iar în rezumat marca centralei și codul F28. Dacă clienta ar fi spus că simte miros de gaz, ar fi auzit imediat mesajul de siguranță stabilit de tine, iar tu ai fi primit mesaj pe loc.",
     },
     ceFaceElevio: [
-      "Programează reviziile în calendar în timp real, chiar și în săptămânile în care sună toată lumea, cu SMS de confirmare.",
+      "Programează reviziile în calendar în timp real, chiar și în săptămânile în care sună toată lumea.",
       "Notează marca, vechimea centralei și codul de eroare, ca tehnicianul să plece pregătit.",
-      "La miros de gaz sau alte situații periculoase spune mesajul de siguranță stabilit de tine și transferă apelul în câteva secunde.",
+      "La miros de gaz sau alte situații periculoase spune mesajul de siguranță stabilit de tine și îți trimite imediat mesaj.",
       "Preia cererile de ofertă pentru aer condiționat: număr de camere, suprafață, etaj, unde se montează unitatea exterioară.",
       "Răspunde la întrebările despre prețul reviziei, zonă și program, din informațiile pe care i le dai.",
     ],
@@ -727,11 +727,11 @@ const VAL_1: Industrie[] = [
     faq: [
       {
         q: "Îi poate spune clientului ce înseamnă un cod de eroare?",
-        a: "Nu. Codurile diferă de la o marcă la alta, iar un sfat greșit la o centrală pe gaz e periculos. Elevio AI notează codul, marca și modelul și programează intervenția sau transferă apelul.",
+        a: "Nu. Codurile diferă de la o marcă la alta, iar un sfat greșit la o centrală pe gaz e periculos. Elevio AI notează codul, marca și modelul și programează intervenția sau îți trimite cererea pe mesaj.",
       },
       {
         q: "Ce se întâmplă dacă un client spune că miroase a gaz?",
-        a: "Elevio AI spune mesajul de siguranță pe care l-ai stabilit (de obicei: nu aprindeți nimic, nu acționați întrerupătoare, ieșiți din casă și sunați la 112 sau la urgențele distribuitorului de gaz), apoi transferă apelul pe telefonul tău. Nu improvizează alte sfaturi.",
+        a: "Elevio AI spune mesajul de siguranță pe care l-ai stabilit (de obicei: nu aprindeți nimic, nu acționați întrerupătoare, ieșiți din casă și sunați la 112 sau la urgențele distribuitorului de gaz), apoi îți trimite imediat mesaj cu datele clientului. Nu improvizează alte sfaturi.",
       },
       {
         q: "Pot grupa programările pe zone, ca să nu traversez orașul?",
@@ -768,12 +768,12 @@ const VAL_1: Industrie[] = [
     tipDemo: "medical",
     titluSEO: "Recepționer AI pentru cabinet stomatologic, 24/7, în română",
     descriere:
-      "Recepționer AI pentru cabinetul stomatologic: programează pacienții în calendar, răspunde despre prețuri și transferă urgențele dentare. 24/7, în română.",
+      "Recepționer AI pentru cabinetul stomatologic: programează pacienții în calendar, spune prețurile și te anunță imediat la urgențe. 24/7, în română.",
     h1: "Recepționer AI pentru cabinetul tău stomatologic",
     intro:
-      "Elevio AI răspunde la telefonul cabinetului stomatologic 24/7, în română: programează pacienții în calendar, preia cererile de reprogramare și răspunde la întrebările despre prețuri și program. Când un pacient sună cu durere puternică sau o urgență, apelul ajunge la tine sau la recepție în câteva secunde.",
+      "Elevio AI răspunde la telefonul cabinetului stomatologic 24/7, în română: programează pacienții în calendar, preia cererile de reprogramare și răspunde la întrebările despre prețuri și program. Când un pacient sună cu durere puternică sau o urgență, tu sau recepția primiți imediat mesaj, ca să-l sunați înapoi.",
     scurt:
-      "Programări pe medic, întrebări despre prețuri și urgențe dentare transferate.",
+      "Programări pe medic, întrebări despre prețuri și urgențe dentare trimise imediat pe mesaj.",
     deCeSunaClientii: [
       {
         titlu: "Programare la control sau la igienizare",
@@ -785,7 +785,7 @@ const VAL_1: Industrie[] = [
       },
       {
         titlu: "Reprogramări și anulări",
-        text: "Un loc eliberat despre care află cineva prea târziu e o oră pierdută din scaunul stomatologic.",
+        text: "Un loc eliberat despre care află cineva prea târziu e o oră în care scaunul stomatologic stă gol.",
       },
       {
         titlu: "Cât costă un implant sau o coroană?",
@@ -796,7 +796,7 @@ const VAL_1: Industrie[] = [
         text: "Părinții întreabă dacă lucrați cu copii, de la ce vârstă și cum decurge prima vizită.",
       },
       {
-        titlu: "Medicul e la scaun",
+        titlu: "Medicul lucrează cu un pacient",
         text: "Asistenta nu poate lăsa pacientul ca să răspundă. Telefonul sună în gol exact în orele de vârf.",
       },
     ],
@@ -831,22 +831,22 @@ const VAL_1: Industrie[] = [
         { cine: "client", text: "Da, s-a umflat puțin obrazul." },
         {
           cine: "elevio",
-          text: "Atunci vă pun acum în legătură cu cabinetul, să vadă dacă vă pot primi azi. Programarea de luni la 16:00 rămâne. Rămâneți pe linie câteva secunde.",
+          text: "Atunci trimit acum un mesaj la cabinet, ca să vă sune și să vadă dacă vă pot primi azi. Programarea de luni la 16:00 rămâne.",
         },
         {
           cine: "sistem",
-          text: "Apel transferat la recepție. Pacienta primește SMS de confirmare pentru programarea de luni.",
+          text: "Recepția primește imediat mesajul cu datele pacientei. Programarea de luni rămâne în calendar.",
         },
       ],
       dupaApel:
-        "Detartrajul e în calendarul doamnei doctor Popa. Recepția a vorbit direct cu pacienta despre durere, iar rezumatul apelului păstrează amândouă cererile.",
+        "Detartrajul e în calendarul doamnei doctor Popa. Recepția știe despre durere și o sună înapoi, iar rezumatul apelului păstrează amândouă cererile.",
     },
     ceFaceElevio: [
       "Programează pacienții în calendar pe medic și pe tip de tratament, verificând în timp real orele libere (Cal.com, Calendly).",
-      "Preia cererile de reprogramare și anulare, cu numele și data programării, și le transmite structurat, ca locul eliberat să poată fi ocupat.",
+      "Preia reprogramările și anulările. În funcție de pachet, le face direct în calendar sau îți trimite cererea, cu numele și data programării.",
       "Răspunde la întrebările despre prețuri, program, adresă și parcare, din lista ta, fără să inventeze.",
-      "Pacienții cu durere puternică, umflătură sau traumatism ajung la tine sau la recepție în câteva secunde, după criteriile stabilite de cabinet.",
-      "Trimite SMS de confirmare pacientului și îți lasă transcriptul și rezumatul fiecărui apel.",
+      "Când un pacient sună cu durere puternică, umflătură sau traumatism, tu sau recepția primiți imediat mesaj, după criteriile stabilite de cabinet.",
+      "Îți lasă transcriptul și rezumatul fiecărui apel.",
     ],
     exempluCalcul: {
       ipoteze: [
@@ -860,7 +860,7 @@ const VAL_1: Industrie[] = [
     faq: [
       {
         q: "Poate da sfaturi medicale pacienților?",
-        a: "Nu. Nu pune diagnostice și nu recomandă medicamente. Pune doar întrebările de triaj pe care le stabilești tu (durere, umflătură, sângerare, traumatism) și, după răspuns, programează sau transferă apelul.",
+        a: "Nu. Nu pune diagnostice și nu recomandă medicamente. Pune doar întrebările pe care le stabilești tu (durere, umflătură, sângerare, traumatism) și, după răspuns, programează sau trimite mesaj cabinetului.",
       },
       {
         q: "Folosesc un program de gestiune a cabinetului, nu Cal.com. Merge?",
@@ -872,7 +872,7 @@ const VAL_1: Industrie[] = [
       },
       {
         q: "Ce face cu un pacient care sună noaptea cu durere?",
-        a: "Îi spune ce ai stabilit pentru urgențele din afara programului: un număr de gardă, transfer pe telefonul tău sau primul loc liber de a doua zi. Dacă ai un număr pentru urgențe, apelul ajunge acolo în câteva secunde.",
+        a: "Îi spune ce ai stabilit pentru urgențele din afara programului: un număr de gardă, mesaj către tine, ca să-l suni înapoi, sau primul loc liber de a doua zi. Tu alegi cine primește mesajul.",
       },
       {
         q: "Poate programa la medici diferiți?",
@@ -884,7 +884,7 @@ const VAL_1: Industrie[] = [
       },
       {
         q: "Pacienții mai în vârstă se vor descurca?",
-        a: "Vocea e naturală, în română, iar întrebările vin pe rând, simplu. Dacă un pacient insistă să vorbească cu cineva de la cabinet, apelul poate fi transferat.",
+        a: "Vocea e naturală, în română, iar întrebările vin pe rând, simplu. Dacă un pacient insistă să vorbească cu cineva de la cabinet, cabinetul primește mesaj și îl sună înapoi.",
       },
     ],
     industriiInrudite: ["clinici-medicale", "clinici-estetice", "kinetoterapie"],
@@ -901,12 +901,12 @@ const VAL_1: Industrie[] = [
     tipDemo: "beauty",
     titluSEO: "Recepționer AI pentru salon și frizerie: programări 24/7",
     descriere:
-      "Recepționer AI pentru salonul sau frizeria ta: programări pe stilist și serviciu, cu durata corectă, direct în calendar și cu SMS de confirmare. 24/7.",
+      "Recepționer AI pentru salonul sau frizeria ta: programări pe stilist și serviciu, cu durata corectă, direct în calendar. 24/7.",
     h1: "Recepționer AI pentru salon și frizerie",
     intro:
-      "Elevio AI preia programările salonului tău la telefon 24/7, în română, pe stilistul și serviciul cerute: tuns, vopsit, manichiură, barbă. Verifică în calendar cine e liber și cât durează serviciul, face programarea și trimite SMS de confirmare, cât tu ai mâinile în părul unei cliente.",
+      "Elevio AI preia programările salonului tău la telefon 24/7, în română, pe stilistul și serviciul cerute: tuns, vopsit, manichiură, barbă. Verifică în calendar cine e liber și cât durează serviciul și face programarea, cât tu ai mâinile în părul unei cliente.",
     scurt:
-      "Programări pe stilist și serviciu, cu durata corectă și SMS de confirmare.",
+      "Programări pe stilist și serviciu, cu durata corectă.",
     deCeSunaClientii: [
       {
         titlu: "Programare la un anumit stilist",
@@ -961,7 +961,7 @@ const VAL_1: Industrie[] = [
         { cine: "client", text: "Vreau ceva mai deschis, caramel." },
         {
           cine: "elevio",
-          text: "Am notat „caramel, mai deschis”. Primiți acum un SMS de confirmare. O seară frumoasă!",
+          text: "Am notat „caramel, mai deschis”. O seară frumoasă!",
         },
       ],
       dupaApel:
@@ -971,8 +971,8 @@ const VAL_1: Industrie[] = [
       "Programează pe stilist și pe serviciu, cu durata corectă pentru fiecare, verificând calendarul în timp real (Cal.com, Calendly).",
       "Notează cererile speciale (culoarea dorită, lungimea, alergii la produse, coafura pentru un eveniment) ca stilistul să le vadă înainte.",
       "Spune prețurile din lista ta, inclusiv formulările „de la…”, fără să promită altceva.",
-      "Preia anulările și cererile de mutare, ca să afli din timp că s-a eliberat un loc.",
-      "Trimite SMS de confirmare clientei și îți lasă rezumatul fiecărui apel.",
+      "Preia anulările și mutările: în funcție de pachet, le face direct în calendar sau îți trimite cererea, ca să afli din timp că s-a eliberat un loc.",
+      "Îți lasă rezumatul fiecărui apel.",
     ],
     exempluCalcul: {
       ipoteze: [
@@ -994,7 +994,7 @@ const VAL_1: Industrie[] = [
       },
       {
         q: "Ce face dacă o clientă întreabă de o culoare sau un tratament?",
-        a: "Nu dă sfaturi de culoare și nu improvizează. Notează întrebarea pentru stilist sau transferă apelul, dacă ai setat asta.",
+        a: "Nu dă sfaturi de culoare și nu improvizează. Notează întrebarea pentru stilist și ți-o trimite pe mesaj.",
       },
       {
         q: "Folosesc o aplicație de programări pentru saloane. Se poate conecta?",
@@ -1002,11 +1002,11 @@ const VAL_1: Industrie[] = [
       },
       {
         q: "Ce se întâmplă cu anulările?",
-        a: "Clienta poate suna oricând, inclusiv seara, ca să anuleze. Elevio AI notează anularea și ți-o transmite, ca să poți oferi locul altcuiva.",
+        a: "Clienta poate suna oricând, inclusiv seara, ca să anuleze. În funcție de pachet, Elevio AI eliberează locul direct în calendar sau îți trimite anularea, ca să poți oferi locul altcuiva.",
       },
       {
         q: "Clientele mai vechi vor vorbi cu un asistent AI?",
-        a: "Elevio AI vorbește natural, în română, și se ocupă de partea de programare. Pentru orice altceva, apelul poate ajunge la tine.",
+        a: "Elevio AI vorbește natural, în română, și se ocupă de partea de programare. Pentru orice altceva, primești mesaj și suni tu înapoi.",
       },
       {
         q: "Merită pentru o frizerie cu un singur frizer?",
@@ -1027,10 +1027,10 @@ const VAL_1: Industrie[] = [
     tipDemo: "service_auto",
     titluSEO: "Robot telefonic pentru service auto: programări, ITP, roți",
     descriere:
-      "Robot telefonic pentru service auto: programează revizii, ITP și schimburi de anvelope, notează mașina și problema și transferă urgențele. 24/7, în română.",
+      "Robot telefonic pentru service auto: programează revizii, ITP și anvelope, notează mașina și problema și te anunță imediat la urgențe. 24/7, în română.",
     h1: "Robot telefonic pentru service auto",
     intro:
-      "Elevio AI răspunde la telefonul service-ului tău auto 24/7, în română: programează reviziile, ITP-ul și schimbul de anvelope în calendar și notează marca, modelul și problema mașinii. Când un client a rămas în pană pe drum sau cere ceva ce nu știe, apelul ajunge la tine în câteva secunde.",
+      "Elevio AI răspunde la telefonul service-ului tău auto 24/7, în română: programează reviziile, ITP-ul și schimbul de anvelope în calendar și notează marca, modelul și problema mașinii. Când un client a rămas în pană pe drum sau cere ceva ce nu știe, primești imediat mesaj, ca să-l suni înapoi.",
     scurt:
       "Revizii, ITP și anvelope programate, cu mașina și problema notate.",
     deCeSunaClientii: [
@@ -1074,7 +1074,7 @@ const VAL_1: Industrie[] = [
         { cine: "client", text: "Da, le am în portbagaj, pe jante." },
         {
           cine: "elevio",
-          text: "Perfect, atunci e schimbul cu echilibrare. Am liber mâine la 8:00 sau miercuri la 12:30.",
+          text: "Perfect, atunci schimbăm doar roțile. Am liber mâine la 8:00 sau miercuri la 12:30.",
         },
         {
           cine: "client",
@@ -1090,17 +1090,17 @@ const VAL_1: Industrie[] = [
         },
         {
           cine: "elevio",
-          text: "Gata: mâine la 8:00, schimb de anvelope pe jante pentru Dacia Logan B 123 ABC, cu verificarea scârțâitului la frâne. Primiți acum un SMS de confirmare.",
+          text: "Gata: mâine la 8:00, schimb de anvelope pe jante pentru Dacia Logan B 123 ABC, cu verificarea scârțâitului la frâne.",
         },
       ],
       dupaApel:
-        "Mecanicul vede dimineața în rezumat mașina, numărul de înmatriculare și problema cu frânele. Dacă clientul ar fi sunat de pe marginea drumului, cu mașina oprită, apelul ar fi ajuns direct la tine.",
+        "Mecanicul vede dimineața în rezumat mașina, numărul de înmatriculare și problema cu frânele. Dacă clientul ar fi sunat de pe marginea drumului, cu mașina oprită, ai fi primit mesaj imediat.",
     },
     ceFaceElevio: [
-      "Programează revizii, ITP, schimburi de anvelope și constatări în calendar, cu durata potrivită fiecărei lucrări și SMS de confirmare.",
+      "Programează revizii, ITP, schimburi de anvelope și constatări în calendar, cu durata potrivită fiecărei lucrări.",
       "Notează marca, modelul, numărul de înmatriculare și simptomele descrise de client, ca mecanicul să știe ce îl așteaptă.",
       "Răspunde la întrebările cu răspuns fix: program, adresă, prețul ITP-ului, tariful pentru schimbul de anvelope, actele necesare.",
-      "Transferă în câteva secunde apelurile urgente (mașină rămasă pe drum, frâne care nu mai țin) sau pe cele care au nevoie de un mecanic.",
+      "Îți trimite imediat pe mesaj apelurile urgente (mașină rămasă pe drum, frâne care nu mai țin) sau pe cele care au nevoie de un mecanic.",
       "Preia întrebările „e gata mașina?” cu numărul de înmatriculare și le transmite atelierului.",
     ],
     exempluCalcul: {
@@ -1123,7 +1123,7 @@ const VAL_1: Industrie[] = [
       },
       {
         q: "Ce face dacă un client a rămas cu mașina pe drum?",
-        a: "Notează unde se află și ce s-a întâmplat și transferă imediat apelul pe telefonul tău. Dacă ai un număr de tractare pe care vrei să-l dea, îl spune.",
+        a: "Notează unde se află și ce s-a întâmplat și îți trimite imediat mesajul, ca să-l suni înapoi. Dacă ai un număr de tractare pe care vrei să-l dea, îl spune.",
       },
       {
         q: "Pot avea durate diferite pentru ITP și pentru revizie?",
@@ -1139,7 +1139,7 @@ const VAL_1: Industrie[] = [
       },
       {
         q: "Cât costă și cât durează să pornesc?",
-        a: "Planurile pornesc de la 150€ pe lună + TVA, fără contract pe termen lung. Configurarea durează câteva zile, iar numărul service-ului rămâne același.",
+        a: "Pachetele pornesc de la 150€ pe lună + TVA, plus taxa de implementare de 200€, plătită o singură dată. Fără contract pe termen lung. Configurarea durează câteva zile, iar numărul service-ului rămâne același.",
       },
     ],
     industriiInrudite: ["rent-a-car", "scoli-soferi", "electricieni"],
@@ -1161,7 +1161,7 @@ const VAL_2: Industrie[] = [
       "Recepționer AI pentru clinica ta: programări pe medic și specialitate, răspunsuri despre analize și decontare. Fără sfaturi medicale. 24/7, în română.",
     h1: "Recepționer AI pentru clinica ta medicală",
     intro:
-      "Elevio AI preia telefonul clinicii 24/7, în română: programează pacienții la medicul și specialitatea potrivite, răspunde la întrebările despre analize, prețuri și decontare și notează cererile care au nevoie de un om. Nu dă sfaturi medicale: apelurile urgente sau neclare ajung la recepție în câteva secunde.",
+      "Elevio AI preia telefonul clinicii 24/7, în română: programează pacienții la medicul și specialitatea potrivite, răspunde la întrebările despre analize, prețuri și decontare și notează cererile care au nevoie de un om. Nu dă sfaturi medicale: apelurile urgente sau neclare ajung imediat pe mesaj la recepție.",
     scurt:
       "Programări pe medic și specialitate, întrebări despre analize și decontare.",
     deCeSunaClientii: [
@@ -1208,12 +1208,12 @@ const VAL_2: Industrie[] = [
         },
         {
           cine: "elevio",
-          text: "Am notat. Dacă aveți acum dureri în piept sau vă e greu să respirați, sunați imediat la 112. Vreți să vă transfer la recepție pentru o întrebare medicală?",
+          text: "Am notat. Dacă aveți acum dureri în piept sau vă e greu să respirați, sunați imediat la 112. Vreți să rog recepția să vă sune înapoi pentru o întrebare medicală?",
         },
         { cine: "client", text: "Nu, acum sunt bine, aștept joi." },
         {
           cine: "elevio",
-          text: "V-am programat joi la 11:20 la cardiologie, cu bilet de trimitere. Primiți acum un SMS de confirmare.",
+          text: "V-am programat joi la 11:20 la cardiologie, cu bilet de trimitere.",
         },
       ],
       dupaApel:
@@ -1222,8 +1222,8 @@ const VAL_2: Industrie[] = [
     ceFaceElevio: [
       "Programează pe medic și pe specialitate, verificând în timp real orele libere din calendar.",
       "Răspunde la întrebările despre analize, pregătirea pentru investigații, acte și decontare, exact cum le-ai scris.",
-      "Spune mesajul de urgență stabilit de clinică și transferă în câteva secunde apelurile cu simptome grave sau întrebări medicale.",
-      "Trimite SMS de confirmare pacientului și lasă recepției transcriptul și rezumatul fiecărui apel.",
+      "Spune mesajul de urgență stabilit de clinică și trimite imediat recepției, pe mesaj, apelurile cu simptome grave sau întrebări medicale.",
+      "Lasă recepției transcriptul și rezumatul fiecărui apel.",
     ],
     exempluCalcul: {
       ipoteze: [
@@ -1249,7 +1249,7 @@ const VAL_2: Industrie[] = [
       },
       {
         q: "Ce face dacă un pacient descrie o urgență?",
-        a: "Spune mesajul stabilit de clinică (de exemplu, să sune la 112) și transferă apelul în câteva secunde. Nu face triaj medical și nu dă sfaturi.",
+        a: "Spune mesajul stabilit de clinică (de exemplu, să sune la 112) și trimite imediat mesaj recepției. Nu face triaj medical și nu dă sfaturi.",
       },
       {
         q: "Folosim un soft medical pentru programări. Se poate?",
@@ -1274,12 +1274,12 @@ const VAL_2: Industrie[] = [
     tipDemo: "medical",
     titluSEO: "Programări la veterinar prin telefon, 24/7 | Elevio AI",
     descriere:
-      "Programări la clinica veterinară, preluate la telefon 24/7: vaccinări, consultații, sterilizări. Urgențele ajung la medicul de gardă în câteva secunde.",
+      "Programări la clinica veterinară, preluate la telefon 24/7: vaccinări, consultații, sterilizări. Urgențele ajung imediat pe mesaj la medicul de gardă.",
     h1: "Programări la clinica veterinară, preluate la telefon 24/7",
     intro:
-      "Elevio AI preia telefonul clinicii veterinare 24/7, în română: programează vaccinările, consultațiile și sterilizările și notează specia, rasa și vârsta animalului. Când un stăpân sună cu un câine care a înghițit ceva periculos, apelul ajunge la medic în câteva secunde.",
+      "Elevio AI preia telefonul clinicii veterinare 24/7, în română: programează vaccinările, consultațiile și sterilizările și notează specia, rasa și vârsta animalului. Când un stăpân sună cu un câine care a înghițit ceva periculos, medicul primește imediat mesaj, ca să sune înapoi.",
     scurt:
-      "Vaccinări și consultații programate, urgențe transferate la medicul de gardă.",
+      "Vaccinări și consultații programate, urgențe trimise imediat medicului de gardă.",
     deCeSunaClientii: [
       {
         titlu: "Vaccinări și deparazitări",
@@ -1312,16 +1312,16 @@ const VAL_2: Industrie[] = [
         },
         {
           cine: "elevio",
-          text: "Bună seara. Vă pun imediat în legătură cu medicul de gardă. Spuneți-mi repede ce rasă e și cât cântărește, aproximativ.",
+          text: "Bună seara. Îl anunț imediat pe medicul de gardă, ca să vă sune. Spuneți-mi repede ce rasă e și cât cântărește, aproximativ.",
         },
         { cine: "client", text: "E un beagle, are vreo 12 kilograme." },
         {
           cine: "elevio",
-          text: "Am notat: beagle, 12 kilograme, o tabletă de ciocolată. Vă transfer acum, rămâneți pe linie.",
+          text: "Am notat: beagle, 12 kilograme, o tabletă de ciocolată. Trimit acum mesajul medicului de gardă. Țineți telefonul aproape, vă sună pe numărul acesta.",
         },
         {
           cine: "sistem",
-          text: "Apel transferat pe telefonul medicului de gardă în câteva secunde.",
+          text: "Medicul de gardă primește imediat mesajul cu numărul stăpânului și ce s-a întâmplat.",
         },
         { cine: "sistem", text: "Luni, 9:05, alt stăpân:" },
         {
@@ -1335,15 +1335,15 @@ const VAL_2: Industrie[] = [
         { cine: "client", text: "Miți, are trei ani. Marți la 17." },
         {
           cine: "elevio",
-          text: "Gata: marți la 17:00, vaccinul anual pentru Miți. Primiți acum un SMS de confirmare.",
+          text: "Gata: marți la 17:00, vaccinul anual pentru Miți.",
         },
       ],
       dupaApel:
         "Medicul de gardă a preluat urgența știind deja rasa, greutatea și ce a mâncat câinele. Vaccinul lui Miți e în calendar, fără ca recepția să fi ridicat telefonul.",
     },
     ceFaceElevio: [
-      "Transferă urgențele pe telefonul medicului de gardă în câteva secunde, după ce notează specia, greutatea și ce s-a întâmplat.",
-      "Programează vaccinări, deparazitări, consultații și operații, cu durata potrivită, și trimite SMS de confirmare.",
+      "Trimite urgențele imediat, pe mesaj, medicului de gardă, după ce notează specia, greutatea și ce s-a întâmplat.",
+      "Programează vaccinări, deparazitări, consultații și operații, cu durata potrivită.",
       "Notează numele animalului, specia, rasa, vârsta și motivul vizitei.",
       "Răspunde la întrebările despre program, prețuri și pregătirea pentru operații, din informațiile clinicii.",
     ],
@@ -1358,11 +1358,11 @@ const VAL_2: Industrie[] = [
     faq: [
       {
         q: "Poate da sfaturi stăpânului până ajunge la clinică?",
-        a: "Nu. Orice sfat medical vine de la medic. Elevio AI notează repede ce s-a întâmplat și transferă apelul. Dacă vrei, poate spune un mesaj fix stabilit de tine, de exemplu adresa clinicii.",
+        a: "Nu. Orice sfat medical vine de la medic. Elevio AI notează repede ce s-a întâmplat și trimite mesaj medicului. Dacă vrei, poate spune un mesaj fix stabilit de tine, de exemplu adresa clinicii.",
       },
       {
-        q: "Ce se întâmplă dacă medicul de gardă nu răspunde?",
-        a: "Elevio AI îi spune stăpânului ce ai stabilit pentru situația asta (de exemplu, adresa unei clinici deschise non-stop) și îți lasă cererea notată complet, cu telefonul lui.",
+        q: "Ce se întâmplă dacă medicul de gardă nu vede mesajul imediat?",
+        a: "Elevio AI îi poate spune stăpânului, încă din timpul apelului, ce ai stabilit pentru situația asta (de exemplu, adresa unei clinici deschise non-stop, dacă nu e sunat repede). Cererea îți rămâne notată complet, cu telefonul lui.",
       },
       {
         q: "Poate programa diferit câinii, pisicile sau animalele exotice?",
@@ -1370,7 +1370,7 @@ const VAL_2: Industrie[] = [
       },
       {
         q: "Le amintește stăpânilor de rapelul vaccinului?",
-        a: "Nu. Elevio AI preia apelurile primite; nu sună el stăpânii. Când programează un vaccin, stăpânul primește SMS de confirmare pentru acea programare.",
+        a: "Nu. Elevio AI preia apelurile primite; nu sună el stăpânii. Când un stăpân sună pentru un vaccin, programarea intră în calendar.",
       },
       {
         q: "Pot păstra numărul clinicii?",
@@ -1449,7 +1449,7 @@ const VAL_2: Industrie[] = [
         { cine: "client", text: "Cristina Marin." },
         {
           cine: "elevio",
-          text: "Gata, doamna Marin: marți la 17:30, evaluare inițială după operația la genunchi. Primiți acum un SMS de confirmare.",
+          text: "Gata, doamna Marin: marți la 17:30, evaluare inițială după operația la genunchi.",
         },
       ],
       dupaApel:
@@ -1459,7 +1459,7 @@ const VAL_2: Industrie[] = [
       "Programează evaluări și ședințe în calendar, cu durata corectă, verificând în timp real orele libere.",
       "Notează motivul (operație, accidentare, durere cronică), data intervenției și preferințele de orar.",
       "Răspunde la întrebările despre prețuri, abonamente, acte și ce trebuie să aducă pacientul.",
-      "Transferă la terapeut întrebările medicale și pacienții care descriu o durere nouă, puternică.",
+      "Trimite terapeutului, pe mesaj, întrebările medicale și apelurile pacienților care descriu o durere nouă, puternică.",
     ],
     exempluCalcul: {
       ipoteze: [
@@ -1489,7 +1489,7 @@ const VAL_2: Industrie[] = [
       },
       {
         q: "Cât costă?",
-        a: "Planurile pornesc de la 150€ pe lună + TVA, fără contract pe termen lung. Detaliile sunt pe pagina de prețuri.",
+        a: "Pachetele pornesc de la 150€ pe lună + TVA, plus taxa de implementare de 200€, plătită o singură dată. Fără contract pe termen lung. Detaliile sunt pe pagina de prețuri.",
       },
     ],
     industriiInrudite: [
@@ -1565,17 +1565,17 @@ const VAL_2: Industrie[] = [
         { cine: "client", text: "Vineri la 15. Andra Neagu." },
         {
           cine: "elevio",
-          text: "Gata: vineri la 15:00, consultație pentru buze, cu întrebarea despre alăptare notată pentru medic. Primiți acum un SMS de confirmare.",
+          text: "Gata: vineri la 15:00, consultație pentru buze, cu întrebarea despre alăptare notată pentru medic.",
         },
       ],
       dupaApel:
         "Medicul vede întrebarea despre alăptare înainte de consultație, iar la telefon pacienta nu a primit niciun răspuns medical.",
     },
     ceFaceElevio: [
-      "Programează consultații și proceduri pe medic, cu verificarea în timp real a calendarului și SMS de confirmare.",
+      "Programează consultații și proceduri pe medic, cu verificarea în timp real a calendarului.",
       "Spune prețurile de pornire exact cum le formulezi tu, fără reduceri sau promisiuni inventate.",
       "Notează pentru medic întrebările despre sarcină, alăptare, tratamente sau alergii, fără să le răspundă.",
-      "Transferă în câteva secunde apelurile despre reacții după procedură.",
+      "Trimite imediat clinicii, pe mesaj, apelurile despre reacții după procedură.",
     ],
     exempluCalcul: {
       ipoteze: [
@@ -1591,11 +1591,11 @@ const VAL_2: Industrie[] = [
       },
       {
         q: "Cum tratează întrebările despre contraindicații?",
-        a: "Nu le răspunde. Le notează pentru medic sau transferă apelul, după cum stabilești.",
+        a: "Nu le răspunde. Le notează și le trimite medicului pe mesaj.",
       },
       {
         q: "Ce face dacă o pacientă sună cu o reacție după procedură?",
-        a: "Transferă apelul pe telefonul stabilit de clinică în câteva secunde. Dacă nu răspunde nimeni, spune mesajul tău pentru astfel de situații și lasă cererea notată complet.",
+        a: "Spune mesajul tău pentru astfel de situații și trimite imediat cererea, notată complet, persoanei stabilite de clinică.",
       },
       {
         q: "Poate vorbi despre promoții?",
@@ -1624,7 +1624,7 @@ const VAL_2: Industrie[] = [
     tipDemo: "restaurant",
     titluSEO: "Rezervări restaurant prin telefon, automat, 24/7 | Elevio AI",
     descriere:
-      "Rezervări la restaurant preluate automat la telefon, 24/7: număr de persoane, oră, cereri speciale, SMS de confirmare. Ospătarii rămân la mese.",
+      "Rezervări la restaurant preluate automat la telefon, 24/7: număr de persoane, oră, cereri speciale. Ospătarii rămân la mese.",
     h1: "Rezervări la restaurant prin telefon, preluate automat",
     intro:
       "Elevio AI preia rezervările restaurantului tău la telefon 24/7, în română: verifică în calendar dacă mai e loc și notează numărul de persoane, ora, numele și cererile speciale. Ospătarii nu mai lasă sala ca să răspundă vineri seara, iar întrebările despre program, meniu și evenimente primesc răspuns imediat.",
@@ -1679,14 +1679,14 @@ const VAL_2: Industrie[] = [
         { cine: "client", text: "Familia Dinu." },
         {
           cine: "elevio",
-          text: "Mulțumesc! Primiți acum un SMS de confirmare. Vă așteptăm!",
+          text: "Mulțumesc! Vă așteptăm!",
         },
       ],
       dupaApel:
         "Rezervarea e în calendar, iar ospătarul de sâmbătă știe de tort și de scaunul pentru copil înainte să vină familia.",
     },
     ceFaceElevio: [
-      "Verifică în timp real dacă mai e loc și face rezervarea, cu SMS de confirmare pentru client.",
+      "Verifică în timp real dacă mai e loc și face rezervarea.",
       "Notează cererile speciale: aniversare, alergii, scaun pentru copil, masă la geam.",
       "Răspunde la întrebările despre program, meniu, parcare și evenimente, din informațiile tale.",
       "Preia cererile pentru evenimente private (dată, număr de invitați, tipul evenimentului) și ți le transmite.",
@@ -1715,7 +1715,7 @@ const VAL_2: Industrie[] = [
       },
       {
         q: "Știe ce alergeni are fiecare preparat?",
-        a: "Doar dacă îi dai informațiile. La întrebări despre alergii severe, recomandăm transferul apelului la restaurant, pentru că un răspuns greșit poate fi periculos.",
+        a: "Doar dacă îi dai informațiile. La întrebări despre alergii severe, recomandăm ca restaurantul să primească mesaj și să sune înapoi, pentru că un răspuns greșit poate fi periculos.",
       },
       {
         q: "Pot păstra numărul restaurantului?",
@@ -1796,8 +1796,8 @@ const VAL_2: Industrie[] = [
     ceFaceElevio: [
       "Răspunde la întrebările despre camere, prețuri, mic-dejun, animale, parcare și acces, din informațiile tale.",
       "Preia cererile de rezervare cu datele, numărul de adulți și copii, tipul camerei și ora sosirii și ți le transmite structurat.",
-      "Dacă ții disponibilitatea într-un calendar Cal.com sau Calendly, o verifică în timp real și face rezervarea, cu SMS de confirmare.",
-      "Transferă la tine în câteva secunde apelurile oaspeților cazați care au o problemă.",
+      "Dacă ții disponibilitatea într-un calendar Cal.com sau Calendly, o verifică în timp real și face rezervarea.",
+      "Îți trimite imediat pe mesaj apelurile oaspeților cazați care au o problemă.",
     ],
     exempluCalcul: {
       ipoteze: [
@@ -1817,11 +1817,11 @@ const VAL_2: Industrie[] = [
       },
       {
         q: "Ce face când sună noaptea un oaspete cazat?",
-        a: "Dacă e o problemă (nu merge căldura, nu se deschide ușa), apelul ajunge pe telefonul tău în câteva secunde. Dacă e o întrebare simplă (parola de Wi-Fi, ora micului-dejun), răspunde din informațiile tale.",
+        a: "Dacă e o problemă (nu merge căldura, nu se deschide ușa), primești imediat mesaj, ca să suni înapoi. Dacă e o întrebare simplă (parola de Wi-Fi, ora micului-dejun), răspunde din informațiile tale.",
       },
       {
         q: "Vorbește și cu turiștii străini?",
-        a: "Da. Elevio AI vorbește română și engleză (engleza e inclusă de la planul PRO), așa că poate prelua și rezervările oaspeților străini.",
+        a: "Da. Elevio AI vorbește română și engleză, așa că poate prelua și rezervările oaspeților străini.",
       },
       {
         q: "Am doar 6 camere. Merită?",
@@ -1893,7 +1893,7 @@ const VAL_2: Industrie[] = [
         { cine: "client", text: "Bogdan Ilie." },
         {
           cine: "elevio",
-          text: "Gata: luni la 18:00, vizionare la apartamentul de 2 camere din Gheorgheni, cumpărare cu credit preaprobat. Primiți acum un SMS de confirmare.",
+          text: "Gata: luni la 18:00, vizionare la apartamentul de 2 camere din Gheorgheni, cumpărare cu credit preaprobat.",
         },
       ],
       dupaApel:
@@ -1902,8 +1902,8 @@ const VAL_2: Industrie[] = [
     ceFaceElevio: [
       "Răspunde 24/7 la apelurile de pe anunțuri și notează pentru ce proprietate sună omul.",
       "Pune întrebările de calificare pe care le alegi tu: buget, zonă, cumpărare sau închiriere, credit sau bani proprii, termen.",
-      "Programează vizionarea în calendarul agentului, în timp real, cu SMS de confirmare.",
-      "Transferă la agent proprietarii care vor să vândă și orice apel pe care îl marchezi ca prioritar.",
+      "Programează vizionarea în calendarul agentului, în timp real.",
+      "Trimite agentului, pe mesaj, datele proprietarilor care vor să vândă și orice apel pe care îl marchezi ca prioritar.",
     ],
     exempluCalcul: {
       ipoteze: [
@@ -1957,7 +1957,7 @@ const VAL_2: Industrie[] = [
       "Programări pentru firma ta de curățenie sau mutări, preluate la telefon 24/7: suprafață, adresă, etaj, data dorită, totul notat pentru ofertă.",
     h1: "Programări pentru firma ta de curățenie și mutări",
     intro:
-      "Elevio AI preia apelurile firmei tale de curățenie sau mutări 24/7, în română: notează tipul lucrării, suprafața, adresa și data dorită și programează echipa în calendar. Clientul primește SMS de confirmare, iar tu primești o cerere completă, din care faci oferta fără să mai suni înapoi pentru detalii.",
+      "Elevio AI preia apelurile firmei tale de curățenie sau mutări 24/7, în română: notează tipul lucrării, suprafața, adresa și data dorită și programează echipa în calendar. Primești o cerere completă, din care faci oferta fără să mai suni înapoi pentru detalii.",
     scurt: "Cereri de ofertă complete și programări pentru echipe.",
     deCeSunaClientii: [
       {
@@ -2008,7 +2008,7 @@ const VAL_2: Industrie[] = [
         { cine: "client", text: "Pe 30, dimineața. Mă numesc Lucian Toma." },
         {
           cine: "elevio",
-          text: "Gata: pe 30, dimineața, mutare de 3 camere, de la etajul 4 cu lift la parter, cu demontarea unui dulap și a patului. Primiți acum un SMS de confirmare, iar oferta finală v-o trimite echipa.",
+          text: "Gata: pe 30, dimineața, mutare de 3 camere, de la etajul 4 cu lift la parter, cu demontarea unui dulap și a patului. Oferta finală v-o trimite echipa.",
         },
       ],
       dupaApel:
@@ -2016,7 +2016,7 @@ const VAL_2: Industrie[] = [
     },
     ceFaceElevio: [
       "Pune întrebările de care ai nevoie pentru ofertă: suprafață, etaj, lift, tipul curățeniei, mobilă, demontări.",
-      "Programează lucrarea sau vizita de evaluare în calendar, în timp real, cu SMS de confirmare.",
+      "Programează lucrarea sau vizita de evaluare în calendar, în timp real.",
       "Spune prețurile orientative și zonele în care lucrați, din informațiile tale.",
       "Îți trimite cererea completă, cu transcriptul apelului, ca să faci oferta fără alte telefoane.",
     ],
@@ -2042,7 +2042,7 @@ const VAL_2: Industrie[] = [
       },
       {
         q: "Ce face cu reclamațiile după o lucrare?",
-        a: "Notează reclamația cu toate detaliile și o transferă la tine sau ți-o transmite imediat, după regulile tale. Nu promite reveniri gratuite sau reduceri.",
+        a: "Notează reclamația cu toate detaliile și ți-o trimite imediat pe mesaj, după regulile tale. Nu promite reveniri gratuite sau reduceri.",
       },
       {
         q: "Lucrăm doar în anumite zone. Știe asta?",
@@ -2122,7 +2122,7 @@ const VAL_2: Industrie[] = [
         { cine: "client", text: "Sâmbătă la 10. Sunt Paul Marinescu." },
         {
           cine: "elevio",
-          text: "Gata: sâmbătă la 10:00, evaluare pentru renovarea completă a unei băi de 5 metri pătrați în Florești, cu gresia deja cumpărată. Primiți acum un SMS de confirmare.",
+          text: "Gata: sâmbătă la 10:00, evaluare pentru renovarea completă a unei băi de 5 metri pătrați în Florești, cu gresia deja cumpărată.",
         },
       ],
       dupaApel:
@@ -2130,9 +2130,9 @@ const VAL_2: Industrie[] = [
     },
     ceFaceElevio: [
       "Preia cererile de ofertă cu tipul lucrării, suprafața, localitatea, termenul și materialele pe care clientul le are deja.",
-      "Programează vizitele de evaluare în calendar, în timp real, cu SMS de confirmare.",
+      "Programează vizitele de evaluare în calendar, în timp real.",
       "Spune politicos ce lucrări nu faceți sau în ce zone nu ajungeți, după lista ta.",
-      "Transferă la tine în câteva secunde clienții cu lucrări în curs și orice apel urgent.",
+      "Îți trimite imediat pe mesaj apelurile clienților cu lucrări în curs și orice apel urgent.",
     ],
     exempluCalcul: {
       ipoteze: [
@@ -2185,7 +2185,7 @@ const VAL_3: Industrie[] = [
     titluSEO: "Recepționer virtual pentru cabinet de avocatură și notariat",
     descriere:
       "Recepționer virtual pentru cabinetul de avocatură sau biroul notarial: programează consultații, filtrează cazurile și nu dă sfaturi juridice. 24/7.",
-    h1: "Recepționer virtual pentru cabinetul de avocatură sau notarial",
+    h1: "Recepționer virtual pentru cabinetul de avocatură sau biroul notarial",
     intro:
       "Elevio AI este recepționerul virtual al cabinetului tău de avocatură sau al biroului notarial: răspunde la telefon 24/7, în română, află pe scurt despre ce e vorba și programează consultația în calendar. Nu dă sfaturi juridice și nu evaluează șansele unui caz: asta rămâne pentru tine.",
     scurt: "Consultații programate, cazuri filtrate, fără sfaturi juridice la telefon.",
@@ -2235,17 +2235,17 @@ const VAL_3: Industrie[] = [
         { cine: "client", text: "Marți la 16. Mă numesc Irina Lazăr." },
         {
           cine: "elevio",
-          text: "Gata: marți la 16:00, consultație pentru divorț, cu un copil minor, un apartament și termen peste trei săptămâni. Aduceți actele primite de la instanță. Primiți acum un SMS de confirmare.",
+          text: "Gata: marți la 16:00, consultație pentru divorț, cu un copil minor, un apartament și termen peste trei săptămâni. Aduceți actele primite de la instanță.",
         },
       ],
       dupaApel:
         "Avocata intră la consultație știind deja situația și termenul, fără ca la telefon să se fi dat vreun sfat juridic.",
     },
     ceFaceElevio: [
-      "Programează consultațiile în calendar, în timp real, cu SMS de confirmare.",
+      "Programează consultațiile în calendar, în timp real.",
       "Pune întrebările de filtrare stabilite de tine (tipul cazului, termene, părți implicate) și notează răspunsurile.",
       "Spune ce domenii acoperiți, tariful consultației și actele de adus, din informațiile tale.",
-      "Transferă la tine în câteva secunde apelurile cu termene foarte apropiate sau ale clienților existenți.",
+      "Îți trimite imediat pe mesaj apelurile cu termene foarte apropiate sau ale clienților existenți.",
     ],
     exempluCalcul: {
       ipoteze: [
@@ -2261,7 +2261,7 @@ const VAL_3: Industrie[] = [
       },
       {
         q: "Ce face cu un client existent care întreabă de dosar?",
-        a: "Nu discută dosarul. Notează cine a sunat și ce vrea și transferă apelul sau îți transmite cererea, după regulile tale.",
+        a: "Nu discută dosarul. Notează cine a sunat și ce vrea și îți trimite cererea pe mesaj, după regulile tale.",
       },
       {
         q: "Cât de multe detalii despre caz notează?",
@@ -2341,7 +2341,7 @@ const VAL_3: Industrie[] = [
         { cine: "client", text: "Vineri la 14, online. Sunt Alex Mocanu." },
         {
           cine: "elevio",
-          text: "Gata: vineri la 14:00, întâlnire online pentru un SRL nou, cu înființare, aproximativ 20 de facturi pe lună, fără angajați. Primiți acum un SMS de confirmare.",
+          text: "Gata: vineri la 14:00, întâlnire online pentru un SRL nou, cu înființare, aproximativ 20 de facturi pe lună, fără angajați.",
         },
       ],
       dupaApel:
@@ -2349,7 +2349,7 @@ const VAL_3: Industrie[] = [
     },
     ceFaceElevio: [
       "Răspunde la întrebările care se repetă (ce documente trimit, până când, cum plătesc abonamentul), din informațiile tale.",
-      "Programează întâlnirile cu clienții noi în calendar, cu SMS de confirmare.",
+      "Programează întâlnirile cu clienții noi în calendar.",
       "Strânge datele pentru ofertă: tipul firmei, numărul de documente, angajați, activitate.",
       "Notează cererile clienților existenți și pe cele legate de scrisori oficiale și le transmite contabilului responsabil.",
     ],
@@ -2376,11 +2376,11 @@ const VAL_3: Industrie[] = [
       },
       {
         q: "Clienții existenți vor să vorbească cu contabilul lor. Se poate?",
-        a: "Da. Elevio AI transferă apelul la contabilul responsabil sau, dacă e ocupat, notează cererea și i-o transmite.",
+        a: "Da. Elevio AI notează cererea și i-o trimite pe mesaj contabilului responsabil, ca să sune înapoi.",
       },
       {
         q: "Cât costă?",
-        a: "Planurile pornesc de la 150€ pe lună + TVA, fără contract pe termen lung. Configurarea durează câteva zile.",
+        a: "Pachetele pornesc de la 150€ pe lună + TVA, plus taxa de implementare de 200€, plătită o singură dată. Fără contract pe termen lung. Configurarea durează câteva zile.",
       },
     ],
     industriiInrudite: ["avocati-notari", "asigurari-credite", "imobiliare"],
@@ -2421,7 +2421,7 @@ const VAL_3: Industrie[] = [
       },
       {
         titlu: "Examenul",
-        text: "Când dau examenul? Ce se întâmplă dacă nu iau?",
+        text: "Când dau examenul? Ce se întâmplă dacă nu-l iau?",
       },
     ],
     scenariu: {
@@ -2440,7 +2440,7 @@ const VAL_3: Industrie[] = [
           cine: "elevio",
           text: "Actul de identitate, fișa medicală, avizul psihologic și cazierul judiciar. Vreți să vă programez la sediu pentru înscriere?",
         },
-        { cine: "client", text: "Da, săptămâna asta, după ora 17." },
+        { cine: "client", text: "Da, săptămâna viitoare, după ora 17." },
         {
           cine: "elevio",
           text: "Avem liber marți la 17:30 sau joi la 18:00.",
@@ -2448,7 +2448,7 @@ const VAL_3: Industrie[] = [
         { cine: "client", text: "Joi la 18. Sunt Teodora Ene." },
         {
           cine: "elevio",
-          text: "Gata: joi la 18:00, înscriere la categoria B. Primiți acum un SMS de confirmare.",
+          text: "Gata: joi la 18:00, înscriere la categoria B.",
         },
       ],
       dupaApel:
@@ -2456,9 +2456,9 @@ const VAL_3: Industrie[] = [
     },
     ceFaceElevio: [
       "Spune prețurile, actele necesare și data următoarei grupe, din informațiile tale.",
-      "Programează înscrierile la sediu în calendar, cu SMS de confirmare.",
+      "Programează înscrierile la sediu în calendar.",
       "Preia cererile elevilor pentru orele de condus; dacă fiecare instructor are calendarul lui, programează direct.",
-      "Transferă la tine întrebările despre situații speciale (permis suspendat, reexaminare, categorii mai rare).",
+      "Îți trimite pe mesaj întrebările despre situații speciale (permis suspendat, reexaminare, categorii mai rare).",
     ],
     exempluCalcul: {
       ipoteze: [
@@ -2484,7 +2484,7 @@ const VAL_3: Industrie[] = [
       },
       {
         q: "Ce face dacă un elev vrea să se plângă de un instructor?",
-        a: "Notează reclamația și o transferă la tine sau ți-o transmite, fără să o discute.",
+        a: "Notează reclamația și ți-o trimite pe mesaj, fără să o discute.",
       },
       {
         q: "Merge pentru o școală mică, cu trei instructori?",
@@ -2551,7 +2551,7 @@ const VAL_3: Industrie[] = [
         { cine: "client", text: "Miercuri la 18. Sunt Mara Stoica." },
         {
           cine: "elevio",
-          text: "Gata: miercuri la 18:00, vizită de probă cu antrenorul. Notez că vă interesează și pilates. Primiți acum un SMS de confirmare.",
+          text: "Gata: miercuri la 18:00, vizită de probă cu antrenorul. Notez că vă interesează și pilates.",
         },
       ],
       dupaApel:
@@ -2559,9 +2559,9 @@ const VAL_3: Industrie[] = [
     },
     ceFaceElevio: [
       "Răspunde la întrebările despre abonamente, prețuri, program și clase, din informațiile tale.",
-      "Programează vizitele de probă și ședințele cu antrenorii în calendar, cu SMS de confirmare.",
+      "Programează vizitele de probă și ședințele cu antrenorii în calendar.",
       "Preia cererile de suspendare sau anulare a abonamentului și le transmite recepției.",
-      "Transferă la recepție apelurile despre accidentări sau reclamații.",
+      "Trimite recepției, pe mesaj, apelurile despre accidentări sau reclamații.",
     ],
     exempluCalcul: {
       ipoteze: [
@@ -2608,10 +2608,10 @@ const VAL_3: Industrie[] = [
     tipDemo: "altul",
     titluSEO: "Rezervări rent a car prin telefon, 24/7 | Elevio AI",
     descriere:
-      "Rezervări rent a car preluate la telefon 24/7: perioadă, loc de predare, categorie de mașină, condiții. Clienții cu probleme pe drum ajung la tine imediat.",
+      "Rezervări rent a car preluate la telefon 24/7: perioadă, loc de predare, categorie de mașină, condiții. Când un client are o problemă pe drum, primești mesaj.",
     h1: "Rezervări rent a car prin telefon, preluate 24/7",
     intro:
-      "Elevio AI răspunde la telefonul firmei tale de rent a car 24/7, în română: preia cererile de rezervare cu perioada, locul de predare și categoria de mașină și spune prețurile și condițiile de închiriere. Clientul care are deja mașina și sună cu o problemă ajunge la tine în câteva secunde.",
+      "Elevio AI răspunde la telefonul firmei tale de rent a car 24/7, în română: preia cererile de rezervare cu perioada, locul de predare și categoria de mașină și spune prețurile și condițiile de închiriere. Când un client care are deja mașina sună cu o problemă, primești imediat mesaj.",
     scurt: "Cereri de rezervare, prețuri și condiții, clienți cu probleme pe drum.",
     deCeSunaClientii: [
       {
@@ -2641,20 +2641,20 @@ const VAL_3: Industrie[] = [
       replici: [
         {
           cine: "client",
-          text: "Bună seara, am rezervată o mașină pentru mâine dimineață la aeroport, dar zborul meu a aterizat acum. Mă puteți aștepta?",
+          text: "Bună seara, am o mașină rezervată pentru mâine dimineață la aeroport, dar am aterizat deja. Poate veni cineva acum?",
         },
         {
           cine: "elevio",
-          text: "Bună seara. Vă pun imediat în legătură cu colegul de serviciu, care se ocupă de predări. Pe ce nume e rezervarea?",
+          text: "Bună seara. Îl anunț imediat pe colegul de serviciu, care se ocupă de predări. Pe ce nume e rezervarea?",
         },
         { cine: "client", text: "Victor Pavel." },
         {
           cine: "elevio",
-          text: "Mulțumesc, domnule Pavel. Vă transfer acum, rămâneți pe linie câteva secunde.",
+          text: "Mulțumesc, domnule Pavel. I-am trimis mesajul acum și vă sună înapoi pe numărul acesta.",
         },
         {
           cine: "sistem",
-          text: "Apel transferat pe telefonul colegului de serviciu.",
+          text: "Colegul de serviciu primește mesajul cu numele, numărul și ora aterizării.",
         },
         { cine: "sistem", text: "Sâmbătă, 10:00, alt client:" },
         {
@@ -2668,17 +2668,17 @@ const VAL_3: Industrie[] = [
         { cine: "client", text: "Laura Iordache." },
         {
           cine: "elevio",
-          text: "Gata, doamna Iordache. Colegii confirmă disponibilitatea și vă trimit detaliile rezervării. Primiți acum un SMS cu cererea înregistrată.",
+          text: "Gata, doamna Iordache. Colegii confirmă disponibilitatea și vă trimit detaliile rezervării.",
         },
       ],
       dupaApel:
-        "Clientul de la aeroport a vorbit cu un om în câteva secunde. Cererea pentru iulie așteaptă în rezumat, cu toate datele, ca echipa s-o confirme.",
+        "Colegul de serviciu a primit imediat mesajul despre clientul de la aeroport. Cererea pentru iulie așteaptă în rezumat, cu toate datele, ca echipa s-o confirme.",
     },
     ceFaceElevio: [
       "Preia cererile de rezervare cu perioada, locul de predare și returnare, categoria și tipul de cutie de viteze.",
       "Spune prețurile, garanția și condițiile de închiriere exact cum i le dai.",
-      "Transferă în câteva secunde apelurile clienților care au deja mașina și au o problemă.",
-      "Îți trimite transcriptul și rezumatul fiecărui apel; clientul primește SMS de confirmare.",
+      "Îți trimite imediat pe mesaj apelurile clienților care au deja mașina și au o problemă.",
+      "Îți trimite transcriptul și rezumatul fiecărui apel.",
     ],
     exempluCalcul: {
       ipoteze: [
@@ -2698,11 +2698,11 @@ const VAL_3: Industrie[] = [
       },
       {
         q: "Vorbește și cu turiștii străini?",
-        a: "Da. Elevio AI vorbește română și engleză (engleza e inclusă de la planul PRO), așa că poate prelua și cererile clienților străini.",
+        a: "Da. Elevio AI vorbește română și engleză, așa că poate prelua și cererile clienților străini.",
       },
       {
         q: "Ce face când un client sună după un accident?",
-        a: "Transferă imediat apelul la numărul tău pentru urgențe. Dacă ai stabilit un mesaj (de exemplu, să sune la 112 dacă sunt răniți), îl spune înainte de transfer.",
+        a: "Îți trimite imediat mesaj, ca să-l suni înapoi. Dacă ai stabilit un text (de exemplu, să sune la 112 dacă sunt răniți), i-l spune pe loc clientului.",
       },
       {
         q: "Pot păstra numărul firmei?",
@@ -2777,7 +2777,7 @@ const VAL_3: Industrie[] = [
         { cine: "client", text: "Luni la 18, la telefon. Sunt Sorin Badea." },
         {
           cine: "elevio",
-          text: "Gata: luni la 18:00, discuție la telefon despre un credit ipotecar, venit din salariu, fără proprietate aleasă încă. Primiți acum un SMS de confirmare.",
+          text: "Gata: luni la 18:00, discuție la telefon despre un credit ipotecar, venit din salariu, fără proprietate aleasă încă.",
         },
       ],
       dupaApel:
@@ -2785,8 +2785,8 @@ const VAL_3: Industrie[] = [
     },
     ceFaceElevio: [
       "Află ce produs îl interesează pe client și pune întrebările de bază stabilite de tine.",
-      "Programează discuția cu consultantul în calendar, cu SMS de confirmare.",
-      "Transferă imediat apelurile despre daune sau accidente.",
+      "Programează discuția cu consultantul în calendar.",
+      "Îți trimite imediat pe mesaj apelurile despre daune sau accidente.",
       "Îți trimite rezumatul și transcriptul fiecărui apel, ca să suni pregătit.",
     ],
     exempluCalcul: {
@@ -2813,7 +2813,7 @@ const VAL_3: Industrie[] = [
       },
       {
         q: "Ce face cu un client care a avut un accident?",
-        a: "Transferă apelul la tine în câteva secunde. Dacă nu răspunzi, notează ce s-a întâmplat și îi spune clientului ce ai stabilit, de exemplu numărul pentru daune al asigurătorului.",
+        a: "Notează ce s-a întâmplat, îți trimite imediat mesaj și îi spune clientului ce ai stabilit, de exemplu numărul pentru daune al asigurătorului.",
       },
       {
         q: "Avem mai mulți consultanți. Se poate?",
@@ -2894,7 +2894,7 @@ const VAL_3: Industrie[] = [
         },
         {
           cine: "elevio",
-          text: "Gata: marți la 17:00, măsurători pentru 4 ferestre și o ușă de balcon, albe, cu izolare fonică, pe strada Primăverii 21, Bacău. Primiți acum un SMS de confirmare.",
+          text: "Gata: marți la 17:00, măsurători pentru 4 ferestre și o ușă de balcon, albe, cu izolare fonică, pe strada Primăverii 21, Bacău.",
         },
       ],
       dupaApel:
@@ -2902,7 +2902,7 @@ const VAL_3: Industrie[] = [
     },
     ceFaceElevio: [
       "Preia cererile de ofertă cu numărul de ferestre și uși, tipul locuinței, etajul, culoarea și ce contează pentru client.",
-      "Programează măsurătorile în calendar, în timp real, cu SMS de confirmare.",
+      "Programează măsurătorile în calendar, în timp real.",
       "Răspunde la întrebările despre profile, geamuri, termenul de execuție și garanție, din informațiile tale.",
       "Programează sau transmite cererile de reglaj și service de la clienții vechi.",
     ],
@@ -2920,15 +2920,15 @@ const VAL_3: Industrie[] = [
       },
       {
         q: "Poate răspunde la întrebări tehnice despre profile?",
-        a: "La cele pe care i le dai: numărul de camere ale profilului, tipurile de geam, culorile, garanția. Pentru întrebări de detaliu notează și transmite sau transferă apelul la un consultant.",
+        a: "La cele pe care i le dai: numărul de camere ale profilului, tipurile de geam, culorile, garanția. Pentru întrebări de detaliu notează cererea și o trimite pe mesaj unui consultant.",
       },
       {
         q: "Ce face cu un client nemulțumit de montaj?",
-        a: "Notează reclamația cu toate detaliile și o transferă la tine sau ți-o transmite imediat. Nu promite reparații gratuite sau reduceri.",
+        a: "Notează reclamația cu toate detaliile și ți-o trimite imediat pe mesaj. Nu promite reparații gratuite sau reduceri.",
       },
       {
         q: "Avem showroom. Poate programa vizite acolo?",
-        a: "Da, ca pe orice programare din calendar: clientul alege ora, primește SMS de confirmare, iar tu vezi vizita în calendar.",
+        a: "Da, ca pe orice programare din calendar: clientul alege ora, iar tu vezi vizita în calendar.",
       },
       {
         q: "Cât durează să pornesc?",

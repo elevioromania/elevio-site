@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { randomUUID } from "crypto";
 import { saveLead, type BusinessType } from "@/lib/leads";
 import { toE164Romania } from "@/lib/autocalls";
-import { sendLeadNotification, sendDemoAudioEmail } from "@/lib/mailer";
+import { hasDemoAudio, sendLeadNotification, sendDemoAudioEmail } from "@/lib/mailer";
 
 const VALID_BUSINESS_TYPES: BusinessType[] = [
   "restaurant",
@@ -63,7 +63,8 @@ export async function POST(request: Request) {
   ]);
 
   lead.notifiedTeam = teamResult.ok;
-  lead.audioEmailSent = audioResult.ok;
+  // Emailul pleacă și fără atașament: spunem „ți-am trimis mostra” doar dacă fișierul chiar există.
+  lead.audioEmailSent = audioResult.ok && hasDemoAudio();
 
   try {
     await saveLead(lead);
@@ -78,6 +79,6 @@ export async function POST(request: Request) {
     audioEmailSent: lead.audioEmailSent,
     message: lead.audioEmailSent
       ? "Lead salvat. Ți-am trimis un email cu mostra audio Elevio."
-      : "Lead salvat. Un coleg din echipa Elevio te contactează în curând.",
+      : "Lead salvat. Un coleg din echipa Elevio te contactează în cel mai scurt timp.",
   });
 }

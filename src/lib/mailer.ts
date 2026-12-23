@@ -5,7 +5,7 @@ import type { Lead } from "./leads";
 import { businessTypeLabel } from "./autocalls";
 import { MARKETING_SERVICE_LABELS, type MarketingLead } from "./marketingLeads";
 
-const DEMO_AUDIO_PATH = path.join(process.cwd(), "public", "audio", "elevio-demo.mp3");
+const DEMO_AUDIO_PATH = path.join(process.cwd(), "public", "audio", "agent-call-sample.mp3");
 
 function escapeHtml(value: string): string {
   return value
@@ -86,19 +86,21 @@ export async function sendDemoAudioEmail(lead: Lead): Promise<{ ok: boolean; err
     await transporter.sendMail({
       from: `"Elevio" <${process.env.GMAIL_USER}>`,
       to: lead.email,
-      subject: "Mostra ta audio Elevio AI: recepționerul vocal AI",
+      subject: audioAvailable
+        ? "Mostra ta audio Elevio AI: recepționerul vocal AI"
+        : "Am primit cererea ta de demo Elevio AI",
       text: audioAvailable
-        ? `Bună, ${lead.name}!\n\nMulțumim că ai cerut un demo Elevio. Ai atașat un fișier audio cu o mostră a modului în care Elevio răspunde la telefon pentru ${businessTypeLabel(lead.businessType)}.\n\nUn coleg din echipa Elevio te contactează în curând cu detalii pentru afacerea ta.\n\nEchipa Elevio`
-        : `Bună, ${lead.name}!\n\nMulțumim că ai cerut un demo Elevio. Un coleg din echipa Elevio te contactează în curând, cu o mostră audio și toate detaliile pentru ${businessTypeLabel(lead.businessType)}.\n\nEchipa Elevio`,
+        ? `Bună, ${lead.name}!\n\nMulțumim că ai cerut un demo Elevio. Ai atașat un apel real, preluat de unul dintre agenții noștri AI pentru clinici, ca să auzi cum răspunde.\n\nUn coleg din echipa Elevio te contactează în cel mai scurt timp cu detalii pentru afacerea ta.\n\nEchipa Elevio`
+        : `Bună, ${lead.name}!\n\nMulțumim că ai cerut un demo Elevio. Un coleg din echipa Elevio te contactează în cel mai scurt timp, cu o mostră audio și toate detaliile pentru ${businessTypeLabel(lead.businessType)}.\n\nEchipa Elevio`,
       html: `
-        <p>Bună, ${lead.name}!</p>
+        <p>Bună, ${escapeHtml(lead.name)}!</p>
         <p>Mulțumim că ai cerut un demo <strong>Elevio</strong>, recepționerul vocal AI în română.</p>
         ${
           audioAvailable
-            ? `<p>Ai atașat mai jos o mostră audio a modului în care Elevio ar răspunde la telefon pentru <strong>${businessTypeLabel(lead.businessType)}</strong>.</p>`
-            : `<p>Un coleg din echipa noastră îți trimite în curând o mostră audio și toate detaliile pentru <strong>${businessTypeLabel(lead.businessType)}</strong>.</p>`
+            ? `<p>Ai atașat mai jos un apel real, preluat de unul dintre agenții noștri AI pentru clinici, ca să auzi cum răspunde.</p>`
+            : `<p>Un coleg din echipa noastră îți trimite în cel mai scurt timp o mostră audio și toate detaliile pentru <strong>${businessTypeLabel(lead.businessType)}</strong>.</p>`
         }
-        <p>Fără obligații: o asculți, apoi decizi.</p>
+        <p>Fără obligații.</p>
         <p>Echipa Elevio</p>
       `,
       attachments: audioAvailable

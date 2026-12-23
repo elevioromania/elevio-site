@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   // Ghidul echipei e citit din fișiere Markdown la cerere: le includem în funcțiile de server.
   outputFileTracingIncludes: {
     "/echipa/**": ["./content/echipa/**/*"],
+    // Mostra audio atașată la emailul trimis din formularul de demo.
+    "/api/lead": ["./public/audio/agent-call-sample.mp3"],
   },
   async headers() {
     return [

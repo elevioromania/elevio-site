@@ -5,6 +5,8 @@ import type { FaqItem, LinkCard, SectiuneGhid } from "@/components/landing/types
 // e marcat ca exemplu, iar prețurile concurenților au sursă și dată.
 
 export const GHID_DATA_ISO = "2026-11-09";
+/** Ultima schimbare de conținut în ghiduri. */
+export const GHID_MODIFICAT_ISO = "2026-12-23";
 const LUNI = [
   "ianuarie", "februarie", "martie", "aprilie", "mai", "iunie",
   "iulie", "august", "septembrie", "octombrie", "noiembrie", "decembrie",
@@ -96,7 +98,7 @@ export const GHIDURI: Ghid[] = [
     descriereCard:
       "10 furnizori din România, prețuri publice cu sursă, criterii clare și unde sunt alții mai buni decât noi.",
     datePublished: GHID_DATA_ISO,
-    dateModified: GHID_DATA_ISO,
+    dateModified: GHID_MODIFICAT_ISO,
     sectiuni: [
       {
         id: "transparenta",
@@ -139,7 +141,7 @@ export const GHIDURI: Ghid[] = [
             numerotata: true,
             items: [
               "**Calitatea în limba română.** Cere o mostră audio sau sună la demo. Ascultă cum se descurcă cu nume, adrese, cifre și cu un client care vorbește repede.",
-              "**Transferul la un om.** Ce se întâmplă când agentul nu știe răspunsul? Transferă apelul? În cât timp? Pe ce număr?",
+              "**Când clientul cere un om.** Ce se întâmplă atunci sau când agentul nu știe răspunsul? Transferă apelul sau îți trimite un mesaj? Cât de repede?",
               "**Integrarea cu calendarul.** Verifică disponibilitatea în timp real și face programarea singur, sau doar notează cererea? Cu ce calendar lucrează?",
               "**Prețul public.** E publicat? În lei sau în euro, cu sau fără TVA? Există taxă de setup sau cost pe minut peste pachet?",
               "**Domeniile (verticalele).** Un furnizor specializat pe un domeniu are, de regulă, scenariile acelui domeniu deja gândite.",
@@ -150,7 +152,7 @@ export const GHIDURI: Ghid[] = [
             tip: "nota",
             ton: "atentie",
             titlu: "Ce nu am făcut",
-            text: "Nu am testat la telefon fiecare furnizor. Tabelul de mai jos compară doar ce e public: prețul și focusul declarat. Calitatea vocii, transferul și integrările le verifici tu, la demo.",
+            text: "Nu am testat la telefon fiecare furnizor. Tabelul de mai jos compară doar ce e public: prețul și focusul declarat. Calitatea vocii, ce se întâmplă când clientul cere un om și integrările le verifici tu, la demo.",
           },
         ],
       },
@@ -200,7 +202,7 @@ export const GHIDURI: Ghid[] = [
                 "Elevio AI (noi)",
                 "Afaceri locale: programări, rezervări, comenzi",
                 "Abonament lunar + implementare",
-                `150 / 300 / 600 €/lună + TVA, plus taxa de implementare. Sursa: [elevio-agency.ro/preturi](/preturi), ${VERIFICAT}`,
+                `150 / 250 / 350 / 600 €/lună + TVA, plus 200 € implementare. Sursa: [elevio-agency.ro/preturi](/preturi), decembrie 2026`,
               ],
               [
                 "Estera (tryestera.com/ro)",
@@ -227,7 +229,7 @@ export const GHIDURI: Ghid[] = [
                 `599,99–3.359,99 lei/lună. Sursa: [vocalyy.ro](https://vocalyy.ro), ${VERIFICAT}`,
               ],
             ],
-            nota: "„neevaluat” înseamnă că nu am evaluat încă pe ce domenii se concentrează furnizorul. Prețurile se schimbă: le-am verificat în noiembrie 2026 și actualizăm tabelul lunar. Nu am verificat pentru fiecare furnizor dacă prețul include TVA sau ce conține fiecare pachet (minute, apeluri, funcții).",
+            nota: "„neevaluat” înseamnă că nu am evaluat încă pe ce domenii se concentrează furnizorul. Prețurile se schimbă: le-am verificat în noiembrie 2026 și actualizăm tabelul periodic. Nu am verificat pentru fiecare furnizor dacă prețul include TVA sau ce conține fiecare pachet (minute, apeluri, funcții).",
           },
         ],
       },
@@ -238,7 +240,7 @@ export const GHIDURI: Ghid[] = [
           {
             tip: "lista",
             items: [
-              "**Callio, pentru clinici.** E construit doar pentru clinici, deci scenariile lor sunt deja gândite. Abonamentul de intrare (139 EUR/lună) e puțin sub planul nostru START (150 €/lună + TVA). Compară totuși și setup-ul și ce include fiecare pachet.",
+              "**Callio, pentru clinici.** E construit doar pentru clinici, deci scenariile lor sunt deja gândite. Abonamentul de intrare (139 EUR/lună) e puțin sub pachetul nostru de 75 de apeluri (150 €/lună + TVA). Compară totuși și setup-ul și ce include fiecare pachet.",
               "**LeadVoz, pentru vânzări.** Dacă vrei în principal calificarea lead-urilor și apeluri de vânzare, LeadVoz e concentrat pe asta. Elevio AI e un recepționer: e făcut pentru apelurile pe care le primești (programări, rezervări, comenzi).",
               "**Tariful pe minut, pentru volume mici.** La puține apeluri, plata pe minut poate ieși mai ieftin decât orice abonament fix (vezi exemplul de mai jos).",
               "**Agent Vocal (agentvocal.ro), pentru call-center.** Dacă ai un call-center cu mai mulți operatori, un furnizor orientat pe automatizarea call-center-ului poate fi mai potrivit.",
@@ -262,7 +264,7 @@ export const GHIDURI: Ghid[] = [
             items: [
               "**Numără apelurile.** Câte primești pe lună și câte pierzi? Din asta reiese dacă te avantajează plata pe minut sau un abonament. Te ajută ghidul [cât costă un recepționer AI](/ghid/cat-costa-receptioner-ai-2027).",
               "**Scrie 5 apeluri tipice.** De exemplu: o programare, o reprogramare, o întrebare de preț, o urgență, un client nervos. Testează-le la demo cu 2–3 furnizori.",
-              "**Testează transferul la tine.** Cere-i agentului ceva ce nu are cum să știe și vezi ce face.",
+              "**Testează ce face când nu știe.** Cere-i agentului ceva ce nu are cum să știe și vezi ce face.",
               "**Verifică integrarea cu calendarul tău.** Ideal, agentul vede orele libere și face programarea singur.",
               "**Calculează costul pe 12 luni.** Abonament + setup sau implementare + TVA + eventuale minute peste pachet.",
               "**Citește condițiile.** Durata minimă, preavizul, unde sunt stocate datele și contractul de prelucrare a datelor (vezi ghidul despre [AI Act și GDPR](/ghid/ai-act-gdpr-receptioner-ai)).",
@@ -310,7 +312,7 @@ export const GHIDURI: Ghid[] = [
       },
       {
         q: "Cât costă un agent vocal AI în România?",
-        a: "Din prețurile publice verificate în noiembrie 2026: tarife pe minut de 0,185–0,29 €/min, abonamente de la 139 EUR/lună până la 3.359,99 lei/lună la cele mai mari planuri, plus, la unii furnizori, o taxă de setup. Detalii în tabelul de mai sus și în ghidul [cât costă un recepționer AI](/ghid/cat-costa-receptioner-ai-2027).",
+        a: "Din prețurile publice verificate în noiembrie 2026: tarife pe minut de 0,185–0,29 €/min, abonamente de la 599,99 lei/lună până la 3.359,99 lei/lună la cele mai mari planuri, plus, la unii furnizori, o taxă de setup. Detalii în tabelul de mai sus și în ghidul [cât costă un recepționer AI](/ghid/cat-costa-receptioner-ai-2027).",
       },
       {
         q: "Prețurile din tabel includ TVA?",
@@ -322,7 +324,7 @@ export const GHIDURI: Ghid[] = [
       },
       {
         q: "Cât de des actualizați comparația?",
-        a: "Lunar. Ultima actualizare: 9 noiembrie 2026. Prețurile se schimbă, așa că verifică întotdeauna și pe site-ul furnizorului.",
+        a: "Periodic. Prețurile celorlalți furnizori au fost verificate ultima dată pe 9 noiembrie 2026, iar ale noastre în decembrie 2026. Prețurile se schimbă, așa că verifică întotdeauna și pe site-ul furnizorului.",
       },
       {
         q: "Am găsit o greșeală sau vreau să fiu inclus. Ce fac?",
@@ -351,7 +353,7 @@ export const GHIDURI: Ghid[] = [
     descriereCard:
       "Prețurile recepționerilor AI din România, costul real al unui angajat și un exemplu de calcul al apelurilor pierdute.",
     datePublished: GHID_DATA_ISO,
-    dateModified: GHID_DATA_ISO,
+    dateModified: GHID_MODIFICAT_ISO,
     sectiuni: [
       {
         id: "preturi-receptioner-ai",
@@ -365,9 +367,9 @@ export const GHIDURI: Ghid[] = [
             tip: "lista",
             items: [
               "**Tarif pe minut:** 0,185–0,29 €/min (AgentVocalAI.ro). Avantajos la puține apeluri.",
-              "**Abonamente lunare:** de la 139 EUR/lună (Callio, doar clinici) până la 499 €/lună (Agentul Vocal) sau 3.359,99 lei/lună (Vocalyy, cel mai mare plan).",
+              "**Abonamente lunare:** de la 599,99 lei/lună (Vocalyy) sau 139 EUR/lună (Callio, doar clinici) până la 499 €/lună (Agentul Vocal) sau 3.359,99 lei/lună (Vocalyy, cel mai mare plan).",
               "**Setup separat, la unii furnizori:** de exemplu 49 EUR (Callio) sau 1.200 € plus 250 €/lună (Automatizez.ro).",
-              "**Elevio AI:** START de la 150 €/lună, PRO de la 300 €/lună, BUSINESS de la 600 €/lună, toate + TVA, plus taxa de implementare. Planurile diferă prin numărul de apeluri incluse și prin funcții; detalii pe pagina de [prețuri](/preturi).",
+              "**Elevio AI:** 150 €/lună pentru 75 de apeluri, 250 € pentru 150, 350 € pentru 300 și 600 € pentru 750, toate + TVA, plus taxa de implementare de 200 €, plătită o singură dată. Pachetele diferă doar prin numărul de apeluri incluse; detalii pe pagina de [prețuri](/preturi).",
             ],
           },
           {
@@ -449,7 +451,7 @@ export const GHIDURI: Ghid[] = [
           },
           {
             tip: "p",
-            text: "În exemplul de mai sus, pierderea lunară e mult peste prețul planului START (150 €/lună + TVA). La tine poate fi altfel: dacă pierzi foarte puține apeluri, s-ar putea ca un recepționer AI să nu merite.",
+            text: "În exemplul de mai sus, pierderea lunară e mult peste prețul pachetului de 75 de apeluri (150 €/lună + TVA). La tine poate fi altfel: dacă pierzi foarte puține apeluri, s-ar putea ca un recepționer AI să nu merite.",
           },
           {
             tip: "h3",
@@ -487,7 +489,7 @@ export const GHIDURI: Ghid[] = [
     faq: [
       {
         q: "Cât costă un recepționer AI pe lună?",
-        a: "În România, din prețurile publice verificate în noiembrie 2026: de la tarife pe minut (0,185–0,29 €/min) până la abonamente de la 139 EUR/lună în sus. Elevio AI pornește de la 150 €/lună + TVA, plus taxa de implementare. Vezi [prețurile Elevio AI](/preturi).",
+        a: "În România, din prețurile publice verificate în noiembrie 2026: de la tarife pe minut (0,185–0,29 €/min) până la abonamente de la 599,99 lei/lună în sus. Elevio AI pornește de la 150 €/lună + TVA, plus taxa de implementare. Vezi [prețurile Elevio AI](/preturi).",
       },
       {
         q: "Un recepționer AI e mai ieftin decât un angajat?",
@@ -528,7 +530,7 @@ export const GHIDURI: Ghid[] = [
     descriereCard:
       "Ce face un agent vocal AI cu apelurile unui magazin online: întrebări, comenzi telefonice, livrare și retur. Și ce nu face.",
     datePublished: GHID_DATA_ISO,
-    dateModified: GHID_DATA_ISO,
+    dateModified: GHID_MODIFICAT_ISO,
     sectiuni: [
       {
         id: "de-ce-suna",
@@ -567,22 +569,22 @@ export const GHIDURI: Ghid[] = [
               ],
               [
                 "Întrebări despre un produs",
-                "Răspunde dacă are informația. Dacă nu e sigur, nu inventează: transferă apelul sau notează întrebarea",
+                "Răspunde dacă are informația. Dacă nu e sigur, nu inventează: notează întrebarea și ți-o trimite pe mesaj",
                 "Răspunsurile tehnice detaliate",
               ],
               [
                 "Comandă telefonică",
-                "Notează numele, telefonul, produsele, cantitățile, datele de livrare și cerințele speciale. Clientul primește SMS de confirmare",
+                "Notează numele, telefonul, produsele, cantitățile, datele de livrare și cerințele speciale.",
                 "Să introduci comanda și să confirmi stocul și prețul final",
               ],
               [
                 "„Unde e comanda mea?”",
-                "Nu verifică statusul comenzii. Notează numărul comenzii și datele clientului și ți le trimite, sau transferă apelul",
+                "Nu verifică statusul comenzii. Notează numărul comenzii și datele clientului și ți le trimite pe mesaj",
                 "Să verifici și să revii la client",
               ],
               [
                 "Retur, schimb, reclamație",
-                "Explică pașii din politica ta de retur, notează cererea și transferă apelul când e cazul",
+                "Explică pașii din politica ta de retur, notează cererea și ți-o trimite pe mesaj",
                 "Decizia finală",
               ],
             ],
@@ -602,7 +604,7 @@ export const GHIDURI: Ghid[] = [
           {
             tip: "nota",
             ton: "exemplu",
-            text: "Exemplu scris de noi ca să arate fluxul, nu transcriptul unui apel real. Duminică, la 21:00, o clientă sună la un magazin online de articole pentru casă. Vrea două seturi de lenjerie și întreabă dacă poate plăti la livrare. Agentul îi răspunde din informațiile magazinului, notează numele, telefonul, adresa, produsele și cantitatea, apoi îi spune că a preluat cererea. Clienta primește SMS de confirmare. Luni dimineață, tu găsești rezumatul și introduci comanda.",
+            text: "Exemplu scris de noi ca să arate fluxul, nu transcriptul unui apel real. Duminică, la 21:00, o clientă sună la un magazin online de articole pentru casă. Vrea două seturi de lenjerie și întreabă dacă poate plăti la livrare. Agentul îi răspunde din informațiile magazinului, notează numele, telefonul, adresa, produsele și cantitatea, apoi îi spune că a preluat cererea. Luni dimineață, tu găsești rezumatul și introduci comanda.",
           },
         ],
       },
@@ -618,7 +620,7 @@ export const GHIDURI: Ghid[] = [
               "Politica de retur și de schimb, pe scurt.",
               "Metodele de plată și programul în care răspunde echipa.",
               "Ce date vrei să fie notate la o comandă telefonică.",
-              "Când vrei să fie transferat apelul la tine: de exemplu, la reclamații sau la comenzi mari.",
+              "Când vrei să primești mesaj ca să suni tu înapoi: de exemplu, la reclamații sau la comenzi mari.",
             ],
           },
           {
@@ -649,11 +651,11 @@ export const GHIDURI: Ghid[] = [
     faq: [
       {
         q: "Poate agentul vocal AI să-i spună clientului unde e coletul?",
-        a: "Nu. Elevio AI nu verifică statusul comenzilor sau al coletelor. Notează numărul comenzii și datele clientului și ți le transmite, sau transferă apelul la tine.",
+        a: "Nu. Elevio AI nu verifică statusul comenzilor sau al coletelor. Notează numărul comenzii și datele clientului și ți le trimite pe mesaj.",
       },
       {
         q: "Poate prelua comenzi la telefon?",
-        a: "Da. Notează numele, telefonul, produsele, cantitățile și cerințele speciale, iar clientul primește SMS de confirmare. Tu introduci comanda și confirmi stocul și prețul final.",
+        a: "Da. Notează numele, telefonul, produsele, cantitățile și cerințele speciale. Tu introduci comanda și confirmi stocul și prețul final.",
       },
       {
         q: "Se conectează la platforma magazinului meu?",
@@ -661,7 +663,7 @@ export const GHIDURI: Ghid[] = [
       },
       {
         q: "Ce face cu un client nemulțumit?",
-        a: "Ascultă, notează cererea și, când nu e sigur ce să răspundă, transferă apelul pe telefonul tău în câteva secunde. Nu improvizează.",
+        a: "Ascultă, notează cererea și, când nu e sigur ce să răspundă, revine la tine pe loc, cu datele clientului. Nu improvizează.",
       },
       {
         q: "Răspunde și seara sau în weekend?",
@@ -669,7 +671,7 @@ export const GHIDURI: Ghid[] = [
       },
       {
         q: "Cât costă pentru un magazin online?",
-        a: "Aceleași planuri ca pentru orice firmă: de la 150 €/lună (START), 300 €/lună (PRO) sau 600 €/lună (BUSINESS), toate + TVA, plus taxa de implementare. Detalii pe pagina de [prețuri](/preturi).",
+        a: "Aceleași pachete ca pentru orice firmă: 150 €/lună pentru 75 de apeluri, 250 € pentru 150, 350 € pentru 300 și 600 € pentru 750, toate + TVA, plus taxa de implementare de 200 €, plătită o singură dată. Detalii pe pagina de [prețuri](/preturi).",
       },
     ],
     legate: [LINK_AGENT, LINK_COST, LINK_COMPARATIE],
@@ -690,11 +692,11 @@ export const GHIDURI: Ghid[] = [
     ],
     eyebrow: "Ghid de bază",
     rezumat:
-      "Un agent vocal AI este un program care poartă o conversație la telefon: ascultă ce spune omul, înțelege cererea și îi răspunde cu voce, în limbaj natural. Firmele îl folosesc ca recepționer: răspunde la apeluri, face programări și transmite cererile, iar când nu știe ceva, dă apelul unui om.",
+      "Un agent vocal AI este un program care poartă o conversație la telefon: ascultă ce spune omul, înțelege cererea și îi răspunde cu voce, în limbaj natural. Firmele îl folosesc ca recepționer: răspunde la apeluri, face programări și transmite cererile, iar când nu știe ceva, anunță un om.",
     descriereCard:
       "Definiția, cum funcționează pas cu pas (vorbire → înțelegere → răspuns vocal), ce limite are și când merită.",
     datePublished: GHID_DATA_ISO,
-    dateModified: GHID_DATA_ISO,
+    dateModified: GHID_MODIFICAT_ISO,
     sectiuni: [
       {
         id: "definitie",
@@ -722,7 +724,7 @@ export const GHIDURI: Ghid[] = [
               "**Înțelegerea.** Un model de limbaj citește textul și înțelege ce vrea omul: o programare, o informație, o comandă. Răspunde pe baza informațiilor și a regulilor firmei tale.",
               "**Acțiunea.** Dacă e nevoie, face ceva concret: verifică orele libere din calendar, face programarea, notează comanda.",
               "**Răspunsul vocal.** Răspunsul e transformat înapoi în voce (text-to-speech) și clientul îl aude.",
-              "**După apel.** Rămân transcriptul și rezumatul conversației, iar clientul poate primi un SMS de confirmare.",
+              "**După apel.** Rămân transcriptul și rezumatul conversației.",
             ],
           },
           {
@@ -739,9 +741,9 @@ export const GHIDURI: Ghid[] = [
               "Răspunde 24/7, în română naturală, pe numărul pe care îl ai deja.",
               "Ia programări, rezervări și comenzi: nume, dată, oră, cerințe speciale.",
               "Verifică disponibilitatea în timp real și programează în calendar (Cal.com, Calendly).",
-              "Trimite SMS de confirmare clientului.",
+              "Confirmă clientului, la telefon, ziua și ora.",
               "Îți dă transcriptul și rezumatul fiecărui apel.",
-              "Nu improvizează: dacă nu e sigur, transferă apelul pe telefonul tău în câteva secunde.",
+              "Nu improvizează: dacă nu e sigur, revine la tine pe loc, cu datele clientului.",
             ],
           },
         ],
@@ -757,7 +759,7 @@ export const GHIDURI: Ghid[] = [
           {
             tip: "lista",
             items: [
-              "**Nu știe ce nu i-ai spus.** Dacă o informație nu există în ce i-ai dat, nu are de unde s-o ia. Un agent bun recunoaște asta și dă apelul unui om, în loc să inventeze.",
+              "**Nu știe ce nu i-ai spus.** Dacă o informație nu există în ce i-ai dat, nu are de unde s-o ia. Un agent bun recunoaște asta și anunță un om, în loc să inventeze.",
               "**Poate înțelege greșit**, ca și un om: zgomot puternic, semnal slab, cineva care vorbește foarte neclar. De aceea contează transcriptul, ca să poți verifica.",
               "**Nu ia decizii care țin de tine:** reduceri, excepții, situații delicate.",
               "**Nu înlocuiește relația personală** cu clienții care vor să vorbească anume cu tine.",
@@ -816,11 +818,11 @@ export const GHIDURI: Ghid[] = [
       },
       {
         q: "Clienții își dau seama că vorbesc cu un AI?",
-        a: "Unii da, alții nu. Recomandăm oricum ca agentul să spună de la început că e un asistent AI. Așa e corect, iar regulile europene (AI Act) cer, ca principiu, ca oamenii să știe când vorbesc cu un sistem AI. Detalii în ghidul despre [AI Act și GDPR](/ghid/ai-act-gdpr-receptioner-ai).",
+        a: "Cu un agent configurat corect, da: spune de la început că e un asistent AI. Așa e corect, iar regulile europene (AI Act) cer, ca principiu, ca oamenii să știe când vorbesc cu un sistem AI. Detalii în ghidul despre [AI Act și GDPR](/ghid/ai-act-gdpr-receptioner-ai).",
       },
       {
         q: "Un agent vocal AI poate greși?",
-        a: "Da, ca orice sistem. De aceea contează două lucruri: să nu improvizeze când nu știe (Elevio AI transferă atunci apelul la tine în câteva secunde) și să ai transcriptul fiecărui apel, ca să poți verifica.",
+        a: "Da, ca orice sistem. De aceea contează două lucruri: să nu improvizeze când nu știe (Elevio AI revine la tine pe loc, cu datele clientului) și să ai transcriptul fiecărui apel, ca să poți verifica.",
       },
       {
         q: "Care e diferența dintre un agent vocal AI și un chatbot?",
@@ -849,7 +851,7 @@ export const GHIDURI: Ghid[] = [
     descriereCard:
       "Ce cere AI Act (transparența) și ce cere GDPR pentru înregistrări și transcrieri, explicat simplu. Nu e consultanță juridică.",
     datePublished: GHID_DATA_ISO,
-    dateModified: GHID_DATA_ISO,
+    dateModified: GHID_MODIFICAT_ISO,
     sectiuni: [
       {
         id: "disclaimer",
@@ -936,7 +938,7 @@ export const GHIDURI: Ghid[] = [
               "Ai stabilit cât păstrezi înregistrările și transcrierile.",
               "Ai un acord de prelucrare a datelor cu furnizorul.",
               "Știi cum găsești și ștergi datele unui client, dacă ți se cere.",
-              "Agentul transferă la un om situațiile delicate. Elevio AI, de exemplu, transferă apelul pe telefonul tău când nu e sigur de un răspuns.",
+              "Agentul lasă situațiile delicate unui om. Elevio AI, de exemplu, îți trimite mesaj cu datele clientului când nu e sigur de un răspuns.",
             ],
           },
           {
@@ -1110,7 +1112,7 @@ export const GHIDURI: Ghid[] = [
           },
           {
             tip: "p",
-            text: "Cu un recepționer AI, redirecționarea condiționată (**004*) face ca tu să răspunzi primul, iar apelurile pe care nu le poți prelua să ajungă la asistent. El vorbește cu clientul în română, face programarea în calendar, îi trimite un SMS de confirmare și îți trimite un rezumat al apelului. Elevio AI lucrează exact așa, pe numărul existent al firmei. Vezi [cum funcționează](/agent-vocal-ai) și [prețurile](/preturi).",
+            text: "Cu un recepționer AI, redirecționarea condiționată (**004*) face ca tu să răspunzi primul, iar apelurile pe care nu le poți prelua să ajungă la asistent. El vorbește cu clientul în română, face programarea în calendar și îți trimite un rezumat al apelului. Elevio AI lucrează exact așa, pe numărul existent al firmei. Vezi [cum funcționează](/agent-vocal-ai) și [prețurile](/preturi).",
           },
         ],
       },
@@ -1145,7 +1147,7 @@ export const GHIDURI: Ghid[] = [
     titlu: "Centrală telefonică virtuală sau recepționer AI: ce alegi pentru o afacere locală",
     metaTitle: "Centrală telefonică virtuală sau recepționer AI?",
     metaDescription:
-      "Ce face o centrală telefonică virtuală (meniuri, cozi, interioare), ce face un recepționer AI (răspunde, programează, transferă) și când merită fiecare.",
+      "Ce face o centrală telefonică virtuală (meniuri, cozi, interioare), ce face un recepționer AI (răspunde, programează, îți trimite mesaj) și când merită fiecare.",
     interogare: "centrală telefonică virtuală",
     variante: [
       "centrală telefonică virtuală pentru firme",
@@ -1154,7 +1156,7 @@ export const GHIDURI: Ghid[] = [
     ],
     eyebrow: "Comparație",
     rezumat:
-      "O centrală telefonică virtuală împarte apelurile între oameni: meniuri, cozi, interioare. Un recepționer AI vorbește el cu clientul: răspunde la întrebări, face programări și transferă doar ce are nevoie de un om. Multe firme le folosesc împreună.",
+      "O centrală telefonică virtuală împarte apelurile între oameni: meniuri, cozi, interioare. Un recepționer AI vorbește el cu clientul: răspunde la întrebări, face programări și îți trimite pe mesaj doar ce are nevoie de un om. Multe firme le folosesc împreună.",
     descriereCard:
       "Ce face fiecare, comparația pe nevoi concrete și când are sens să le legi una de alta.",
     datePublished: "2026-11-10",
@@ -1196,8 +1198,8 @@ export const GHIDURI: Ghid[] = [
             tip: "lista",
             items: [
               "Răspunde la întrebările care se repetă: program, adresă, servicii, ce acte trebuie aduse.",
-              "Face programări direct în calendar și trimite confirmarea prin SMS.",
-              "Transferă apelul la un om când clientul are nevoie sau când nu are un răspuns sigur.",
+              "Face programări direct în calendar și le confirmă pe loc, la telefon.",
+              "Îți trimite mesaj când clientul cere un om sau când nu are un răspuns sigur.",
               "Preia mai multe apeluri deodată, deci nu există coadă.",
               "După fiecare apel trimite un rezumat și transcrierea.",
             ],
@@ -1212,7 +1214,7 @@ export const GHIDURI: Ghid[] = [
             tip: "tabel",
             cap: ["Nevoia", "Centrală virtuală", "Recepționer AI"],
             randuri: [
-              ["Împart apelurile între 5+ colegi", "Da, e făcută pentru asta", "Poate transfera, dar nu e rolul principal"],
+              ["Împart apelurile între 5+ colegi", "Da, e făcută pentru asta", "Nu, trimite mesaj persoanei potrivite"],
               ["Nu pierd apelurile după program", "Doar mesaj sau mesagerie", "Da, vorbește cu clientul 24/7"],
               ["Fac programări prin telefon fără un om", "Nu", "Da, în calendar"],
               ["Răspund la aceleași întrebări de 20 de ori pe zi", "Nu", "Da"],
@@ -1361,7 +1363,7 @@ export const GHIDURI: Ghid[] = [
               ["Mesageria vocală", "Gratuit", "Puțin: mulți închid fără mesaj", "Aproape tot"],
               ["Redirecționare către un coleg", "Timpul colegului", "Apelurile din program", "Seara, weekendul, vârfurile"],
               ["Programare online pe site", "Mic", "Clienții care preferă să scrie", "Clienții care sună"],
-              ["Recepționer AI", "Abonament lunar", "Seara, weekendul, vârfurile: vorbește cu clientul și face programarea", "Situațiile care cer un om (le transferă)"],
+              ["Recepționer AI", "Abonament lunar", "Seara, weekendul, vârfurile: vorbește cu clientul și face programarea", "Situațiile care cer un om (ți le trimite pe mesaj)"],
             ],
           },
           {
@@ -1418,7 +1420,7 @@ export const GHIDURI: Ghid[] = [
     ],
     eyebrow: "Comparație",
     rezumat:
-      "Un IVR e un meniu înregistrat: clientul apasă taste ca să ajungă undeva. Un robot telefonic AI poartă o conversație: clientul spune ce vrea, iar robotul răspunde, face programarea sau transferă la un om.",
+      "Un IVR e un meniu înregistrat: clientul apasă taste ca să ajungă undeva. Un robot telefonic AI poartă o conversație: clientul spune ce vrea, iar robotul răspunde, face programarea sau îți trimite cererea pe mesaj.",
     descriereCard:
       "Ce e un IVR, ce e un robot telefonic AI, tabelul comparativ și când are sens fiecare.",
     datePublished: "2026-11-10",
@@ -1457,11 +1459,11 @@ export const GHIDURI: Ghid[] = [
             cap: ["", "IVR", "Robot telefonic AI"],
             randuri: [
               ["Cum vorbește clientul", "Apasă taste", "Vorbește liber, în română"],
-              ["Ce face", "Direcționează apelul", "Rezolvă cererea: informații, programări, transfer"],
-              ["Întrebări neprevăzute", "Nu le înțelege", "Răspunde din ce știe sau transferă"],
+              ["Ce face", "Direcționează apelul", "Rezolvă cererea: informații, programări, mesaj către tine"],
+              ["Întrebări neprevăzute", "Nu le înțelege", "Răspunde din ce știe sau îți trimite mesaj"],
               ["După program", "Mesaj înregistrat", "Conversație completă, 24/7"],
               ["Mai multe apeluri deodată", "Coadă", "Le preia în paralel"],
-              ["Configurare", "Înregistrări + arbore de taste", "Informațiile firmei + regulile de transfer"],
+              ["Configurare", "Înregistrări + arbore de taste", "Informațiile firmei + când vrei să primești mesaj"],
             ],
           },
         ],
@@ -1482,7 +1484,7 @@ export const GHIDURI: Ghid[] = [
             tip: "nota",
             ton: "atentie",
             titlu: "Ce să verifici la un robot AI",
-            text: "Să se prezinte ca asistent virtual, să transfere repede la un om când nu știe și să nu inventeze răspunsuri. Sună la demo și pune o întrebare la care nu se așteaptă.",
+            text: "Să se prezinte ca asistent virtual, să anunțe repede un om când nu știe și să nu inventeze răspunsuri. Sună la demo și pune o întrebare la care nu se așteaptă.",
           },
           {
             tip: "p",
@@ -1502,7 +1504,7 @@ export const GHIDURI: Ghid[] = [
       },
       {
         q: "Clienților le place să vorbească cu un AI?",
-        a: "Le place mai puțin să apese taste sau să nu răspundă nimeni. Contează ca asistentul să fie clar că e AI, să fie util și să transfere repede la un om când e nevoie.",
+        a: "Le place mai puțin să apese taste sau să nu răspundă nimeni. Contează ca asistentul să fie clar că e AI, să fie util și să anunțe repede un om când e nevoie.",
       },
     ],
     legate: [LINK_ROBOT, LINK_CE_ESTE, LINK_AGENT],
@@ -1575,7 +1577,7 @@ export const GHIDURI: Ghid[] = [
           },
           {
             tip: "p",
-            text: "Un [recepționer virtual AI](/receptioner-virtual) care vorbește cu clientul în română, 24/7. Răspunde la întrebările care se repetă, face programări în calendar, trimite confirmări prin SMS și transferă la un om ce are nevoie de un om. Preia mai multe apeluri deodată și trimite un rezumat după fiecare apel.",
+            text: "Un [recepționer virtual AI](/receptioner-virtual) care vorbește cu clientul în română, 24/7. Răspunde la întrebările care se repetă, face programări în calendar și îți trimite pe mesaj ce are nevoie de un om. Preia mai multe apeluri deodată și trimite un rezumat după fiecare apel.",
           },
         ],
       },
@@ -1591,7 +1593,7 @@ export const GHIDURI: Ghid[] = [
               ["Apeluri simultane", "Unul", "Depinde de furnizor", "Mai multe deodată"],
               ["Cunoaște firma", "Foarte bine", "Din script", "Din informațiile configurate"],
               ["Programări", "Da", "De obicei notează cererea", "Da, direct în calendar"],
-              ["Situații delicate", "Le gestionează", "Le notează sau transferă", "Le transferă la tine"],
+              ["Situații delicate", "Le gestionează", "Le notează sau transferă", "Ți le trimite pe mesaj"],
               ["Ce rămâne scris", "Ce notează", "Un mesaj sau un e-mail", "Transcript și rezumat pentru fiecare apel"],
             ],
           },
@@ -1727,7 +1729,7 @@ export const GHIDURI: Ghid[] = [
         blocuri: [
           {
             tip: "p",
-            text: "Dacă pierzi multe apeluri, mai eficient e ca apelul să fie preluat pe loc. Un [recepționer virtual AI](/receptioner-virtual) vorbește cu clientul, face programarea în calendar și abia apoi îi trimite SMS-ul de confirmare. Cum îl pui doar pe apelurile la care nu răspunzi, vezi în ghidul [redirecționare apeluri](/ghid/redirectionare-apeluri).",
+            text: "Dacă pierzi multe apeluri, mai eficient e ca apelul să fie preluat pe loc. Un [recepționer virtual AI](/receptioner-virtual) vorbește cu clientul și face programarea direct în calendar. Cum îl pui doar pe apelurile la care nu răspunzi, vezi în ghidul [redirecționare apeluri](/ghid/redirectionare-apeluri).",
           },
           {
             tip: "p",
@@ -1747,7 +1749,7 @@ export const GHIDURI: Ghid[] = [
       },
       {
         q: "E mai bun un SMS automat sau un recepționer AI?",
-        a: "SMS-ul automat e ieftin și îi spune clientului că revii. Recepționerul AI rezolvă cererea pe loc: răspunde, face programarea și trimite confirmarea. Dacă pierzi puține apeluri, SMS-ul ajunge. Dacă pierzi multe, merită apelul preluat direct.",
+        a: "SMS-ul automat e ieftin și îi spune clientului că revii. Recepționerul AI rezolvă cererea pe loc: răspunde și face programarea. Dacă pierzi puține apeluri, SMS-ul ajunge. Dacă pierzi multe, merită apelul preluat direct.",
       },
     ],
     legate: [LINK_RECEPTIONER, LINK_COST, LINK_AGENT],
@@ -1758,7 +1760,7 @@ export const GHIDURI: Ghid[] = [
     titlu: "Recepționer AI cu Cal.com sau Calendly: programări prin telefon, direct în calendar",
     metaTitle: "Recepționer AI cu Cal.com și Calendly: cum funcționează",
     metaDescription:
-      "Cum face un recepționer AI programări prin telefon direct în Cal.com sau Calendly: disponibilitate în timp real, confirmare prin SMS, reprogramări și ce configurezi.",
+      "Cum face un recepționer AI programări prin telefon direct în Cal.com sau Calendly: disponibilitate în timp real, reprogramări și ce configurezi.",
     interogare: "recepționer AI Cal.com Calendly",
     variante: [
       "programări telefonice Calendly",
@@ -1767,7 +1769,7 @@ export const GHIDURI: Ghid[] = [
     ],
     eyebrow: "Integrări",
     rezumat:
-      "Un recepționer AI legat de Cal.com sau Calendly verifică în timpul apelului ce ore sunt libere, propune clientului variante și face programarea direct în calendar. Clientul primește confirmarea prin SMS, iar tu vezi programarea ca pe oricare alta.",
+      "Un recepționer AI legat de Cal.com sau Calendly verifică în timpul apelului ce ore sunt libere, propune clientului variante și face programarea direct în calendar. Clientul primește confirmarea la telefon, iar tu vezi programarea ca pe oricare alta.",
     descriereCard:
       "Cum arată o programare prin telefon făcută de un asistent AI direct în Cal.com sau Calendly și ce trebuie configurat.",
     datePublished: "2026-11-10",
@@ -1779,7 +1781,7 @@ export const GHIDURI: Ghid[] = [
         blocuri: [
           {
             tip: "p",
-            text: "Un asistent care doar notează „clientul vrea o programare joi” te lasă tot pe tine să suni înapoi. Legat de calendar, asistentul termină treaba în timpul apelului: vede ce e liber, propune o oră, confirmă și trimite SMS-ul, iar clientul închide telefonul cu programarea făcută.",
+            text: "Un asistent care doar notează „clientul vrea o programare joi” te lasă tot pe tine să suni înapoi. Legat de calendar, asistentul termină treaba în timpul apelului: vede ce e liber, propune o oră și confirmă, iar clientul închide telefonul cu programarea făcută.",
           },
         ],
       },
@@ -1796,7 +1798,7 @@ export const GHIDURI: Ghid[] = [
               "Propune două-trei variante: „Am liber joi la 15:00 sau la 17:30.”",
               "Cere datele necesare: numele și numărul de telefon (sau ce ai stabilit tu).",
               "Face programarea în calendar și confirmă verbal.",
-              "Clientul primește un SMS de confirmare, iar tu primești rezumatul apelului.",
+              "Clientul aude confirmarea la telefon, iar tu primești rezumatul apelului.",
             ],
           },
         ],
@@ -1838,7 +1840,7 @@ export const GHIDURI: Ghid[] = [
               "**Cine lucrează:** dacă ai mai mulți medici sau specialiști, fiecare cu calendarul lui.",
               "**Ce date ceri:** de regulă numele și telefonul. Cere doar ce îți trebuie (GDPR).",
               "**Reprogramări și anulări:** dacă le poate face asistentul sau le trimite la tine.",
-              "**Confirmarea:** textul SMS-ului.",
+              "**Confirmarea:** ce îi repetă clientului la final (ziua, ora, adresa).",
             ],
           },
         ],
@@ -1849,7 +1851,7 @@ export const GHIDURI: Ghid[] = [
         blocuri: [
           {
             tip: "p",
-            text: "Elevio AI face programări în calendar (Cal.com, Calendly), cu verificarea disponibilității în timp real, reprogramări, anulări și confirmări prin SMS sau WhatsApp, de la planul PRO. Planul START preia cererea de programare cu toate detaliile și o trimite echipei spre confirmare. Detalii pe pagina de [prețuri](/preturi).",
+            text: "Elevio AI face programări în calendar (Cal.com, Calendly), cu verificarea disponibilității în timp real. Programarea directă în calendar e inclusă în fiecare pachet. Reprogramările și anulările le face singur sau ți le trimite ca cerere, în funcție de pachet. Detalii pe pagina de [prețuri](/preturi).",
           },
         ],
       },
@@ -1880,7 +1882,7 @@ export const GHIDURI: Ghid[] = [
     titlu: "Cum testezi un agent vocal AI în română înainte să-l cumperi",
     metaTitle: "Cum testezi un agent vocal AI în română: 12 teste",
     metaDescription:
-      "12 teste simple pe care le faci la telefon ca să vezi dacă un agent vocal AI vorbește bine românește: nume, cifre, întreruperi, diacritici, transfer la om.",
+      "12 teste simple pe care le faci la telefon ca să vezi dacă un agent vocal AI vorbește bine românește: nume, cifre, întreruperi, diacritici, ce face când ceri un om.",
     interogare: "asistent vocal AI care vorbește bine românește",
     variante: [
       "agent vocal AI limba română",
@@ -1923,7 +1925,7 @@ export const GHIDURI: Ghid[] = [
               "**Vorbește repede**, ca un client grăbit.",
               "**Vorbește cu zgomot în fundal** (geam deschis, mașină).",
               "**Un client nervos:** „Am sunat de trei ori și nu răspunde nimeni!”",
-              "**Cere un om:** „Vreau să vorbesc cu cineva de la voi.” Cât de repede transferă?",
+              "**Cere un om:** „Vreau să vorbesc cu cineva de la voi.” Te transferă sau îți spune clar că te sună cineva înapoi?",
               "**Întreabă-l direct:** „Ești robot?” Răspunsul corect: da, e asistent virtual.",
             ],
           },
@@ -1941,8 +1943,8 @@ export const GHIDURI: Ghid[] = [
               ["Pauzele", "Răspunde repede, fără tăceri lungi", "Tăceri de câteva secunde"],
               ["Întreruperile", "Se oprește și ascultă", "Continuă să vorbească"],
               ["Cifre și nume", "Le repetă ca să confirme", "Le notează greșit, fără confirmare"],
-              ["Ce nu știe", "Spune că verifică sau transferă", "Inventează un răspuns"],
-              ["Transferul", "În câteva secunde", "Nu poate sau te ține pe loc"],
+              ["Ce nu știe", "Spune că verifică și anunță un om", "Inventează un răspuns"],
+              ["Când ceri un om", "Te transferă sau anunță echipa imediat", "Te ține pe loc sau ignoră cererea"],
             ],
           },
         ],
@@ -1955,7 +1957,7 @@ export const GHIDURI: Ghid[] = [
             tip: "lista",
             items: [
               "Ce primesc după fiecare apel: transcript, rezumat, înregistrare?",
-              "Cum se configurează pe afacerea mea (program, servicii, prețuri, reguli de transfer) și cine o face?",
+              "Cum se configurează pe afacerea mea (program, servicii, prețuri, când primesc mesaj) și cine o face?",
               "Câte apeluri preia în același timp?",
               "Merge pe numărul meu actual?",
               "Unde se păstrează datele și cât timp?",
@@ -1963,7 +1965,7 @@ export const GHIDURI: Ghid[] = [
           },
           {
             tip: "p",
-            text: "Elevio AI poate fi testat exact așa: ceri un apel demo pe pagina de [demo](/demo) sau asculți mostra de pe pagina [agent vocal AI](/agent-vocal-ai). Comparația cu alți furnizori din România e în ghidul [cei mai buni agenți vocali AI în 2027](/ghid/cei-mai-buni-agenti-vocali-ai-romania-2027).",
+            text: "La Elevio AI poți începe cu apelul real de pe pagina [agent vocal AI](/agent-vocal-ai) sau cu un [demo gratuit](/demo). Comparația cu alți furnizori din România e în ghidul [cei mai buni agenți vocali AI în 2027](/ghid/cei-mai-buni-agenti-vocali-ai-romania-2027).",
           },
         ],
       },

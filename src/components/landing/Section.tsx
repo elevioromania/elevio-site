@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
+import { tie } from "@/lib/tie";
 
-/** Secțiune standard cu H2, în stilul secțiunilor de pe homepage. */
+/** Secțiune standard cu H2. Fără `children`, titlul și textul stau pe două coloane. */
 export default function Section({
   id,
   eyebrow,
@@ -16,23 +17,29 @@ export default function Section({
   tinted?: boolean;
   children?: ReactNode;
 }) {
+  const split = Boolean(intro) && !children;
   return (
-    <section id={id} className={`scroll-mt-24 py-16 sm:py-20 ${tinted ? "bg-white/50" : ""}`}>
+    <section
+      id={id}
+      className={`scroll-mt-20 py-16 sm:py-24 ${tinted ? "bg-(--site-surface) [--mark:#fff]" : ""}`}
+    >
       <div className="container-elevio">
-        <div className="max-w-2xl">
-          {eyebrow && (
-            <span className="text-xs font-bold uppercase tracking-wide text-elevio-primary">
-              {eyebrow}
-            </span>
-          )}
-          <h2 className="mt-3 text-balance text-3xl font-extrabold tracking-tight text-elevio-dark sm:text-4xl">
-            {title}
-          </h2>
+        <div className={split ? "grid gap-x-16 gap-y-6 lg:grid-cols-[1fr_1.1fr]" : "max-w-3xl"}>
+          <div>
+            {eyebrow && <p className="mb-2 font-semibold text-elevio-primary">{eyebrow}</p>}
+            <h2 className="t-section">{tie(title)}</h2>
+          </div>
           {intro && (
-            <div className="mt-4 space-y-3 leading-relaxed text-elevio-dark/70">{intro}</div>
+            <div
+              className={`t-lead space-y-4 [&_strong]:font-semibold [&_strong]:text-elevio-dark ${
+                split ? "lg:pt-1.5" : "mt-5"
+              }`}
+            >
+              {intro}
+            </div>
           )}
         </div>
-        {children && <div className="mt-10">{children}</div>}
+        {children && <div className="mt-10 sm:mt-14">{children}</div>}
       </div>
     </section>
   );

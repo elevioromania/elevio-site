@@ -13,7 +13,7 @@ export const metadata: Metadata = pageMetadata({
 export default function CookiesPage() {
   return (
     <LegalDoc title="Politica de cookie-uri" path="/cookies" updated="26 octombrie 2026">
-      <LegalHeading>1. Ce sunt cookie-urile</LegalHeading>
+      <LegalHeading>1. Ce sunt <span className="whitespace-nowrap">cookie-urile</span></LegalHeading>
       <p>
         Cookie-urile sunt fișiere text mici pe care un site le salvează în
         browserul tău. Unele sunt necesare ca site-ul să funcționeze, altele
@@ -57,7 +57,7 @@ export default function CookiesPage() {
         site, și vom actualiza această pagină.
       </p>
 
-      <LegalHeading>4. Cum poți controla cookie-urile</LegalHeading>
+      <LegalHeading>4. Cum poți controla <span className="whitespace-nowrap">cookie-urile</span></LegalHeading>
       <p>
         Poți șterge sau bloca cookie-urile din setările browserului. Dacă
         blochezi cookie-urile strict necesare, unele funcții (de exemplu
