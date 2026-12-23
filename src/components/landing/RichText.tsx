@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { tie } from "@/lib/tie";
 
 // Markup minimal pentru texte din date: [text](/ruta) și **bold**.
 const TOKEN = /\[([^\]]+)\]\(([^)\s]+)\)|\*\*([^*]+)\*\*/g;
@@ -14,9 +15,10 @@ export function plainText(text: string): string {
 }
 
 const linkClass =
-  "font-semibold text-elevio-primary underline decoration-elevio-accent decoration-2 underline-offset-4 hover:text-elevio-dark";
+  "font-medium text-elevio-primary underline decoration-elevio-primary/35 underline-offset-4 hover:decoration-elevio-primary";
 
-export default function RichText({ text }: { text: string }) {
+export default function RichText({ text: raw }: { text: string }) {
+  const text = tie(raw);
   const parts: ReactNode[] = [];
   let last = 0;
   let i = 0;

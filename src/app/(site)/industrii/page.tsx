@@ -3,8 +3,10 @@ import Link from "next/link";
 import { INDUSTRII, industriiPeCategorii } from "@/lib/industrii";
 import Breadcrumbs from "@/components/industrii/Breadcrumbs";
 import CtaIndustrie from "@/components/industrii/CtaIndustrie";
+import RowLinks from "@/components/landing/RowLinks";
 import JsonLd, { SITE_URL, breadcrumbLd } from "@/components/industrii/JsonLd";
 import { pageMetadata } from "@/lib/seo/metadata";
+import { tie } from "@/lib/tie";
 
 const TITLU = "Agent vocal AI pe industrii: magazine, meserii, clinici";
 const DESCRIERE =
@@ -21,9 +23,9 @@ const LA_FEL_PESTE_TOT = [
   "Răspunde 24/7, în română, cu o voce naturală, pe numărul pe care îl ai deja.",
   "Preia programări, comenzi și cereri cu nume, dată, oră și cerințe speciale și ți le transmite structurat.",
   "Verifică disponibilitatea în timp real și programează în calendar (Cal.com, Calendly).",
-  "Trimite clientului SMS de confirmare.",
+  "Confirmă clientului, la telefon, ce s-a stabilit.",
   "Îți lasă transcriptul și rezumatul fiecărui apel.",
-  "Nu improvizează: când nu e sigur sau e o urgență, transferă apelul pe telefonul tău în câteva secunde.",
+  "Nu improvizează: când nu e sigur sau e o urgență, revine la tine pe loc, cu datele clientului.",
 ];
 
 export default function IndustriiPage() {
@@ -51,25 +53,25 @@ export default function IndustriiPage() {
         ]}
       />
 
-      <section className="border-b border-elevio-border/70 bg-white/50">
-        <div className="container-elevio py-14 md:py-16">
+      <section className="glow glow-top -mt-[var(--nav)] pt-[var(--nav)]">
+        <div className="container-elevio pb-16 pt-8 sm:pb-24 sm:pt-12 sm:[&_nav_ol]:justify-center">
           <Breadcrumbs
             items={[{ nume: "Acasă", cale: "/" }, { nume: "Industrii" }]}
           />
-          <div className="mt-8 text-center">
-            <span className="text-xs font-bold uppercase tracking-wide text-elevio-primary">
+          <div className="mt-10 sm:text-center">
+            <span className="font-semibold text-elevio-primary">
               Elevio AI · Recepționer vocal AI
             </span>
-            <h1 className="mx-auto mt-3 max-w-3xl text-balance text-4xl font-extrabold tracking-tight text-elevio-dark sm:text-5xl">
-              Agent vocal AI pe industrii
+            <h1 className="mx-auto mt-3 max-w-3xl text-balance text-[clamp(2.35rem,5.2vw,4.25rem)] font-[560] leading-[1.04] tracking-[-0.042em]">
+              {tie("Agent vocal AI pe industrii")}
             </h1>
-            <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-elevio-dark/70">
+            <p className="mx-auto mt-5 max-w-2xl t-lead">
               Elevio AI răspunde la telefon în locul tău, 24/7, în română, pe
               numărul pe care îl ai deja. Ce întreabă, ce programează și când
-              îți transferă apelul depinde de domeniu: o țeavă spartă la 23:00
+              îți trimite mesaj pe loc depinde de domeniu: o țeavă spartă la 23:00
               nu se tratează ca o programare la tuns.
             </p>
-            <p className="mx-auto mt-3 max-w-2xl text-elevio-dark/60">
+            <p className="mx-auto mt-3 max-w-2xl t-muted">
               Alege-ți domeniul și vezi ce întreabă clienții, cum sună un apel
               și ce face Elevio AI cu el.
             </p>
@@ -77,86 +79,69 @@ export default function IndustriiPage() {
         </div>
       </section>
 
-      <section className="py-16 md:py-20">
-        <div className="container-elevio space-y-14">
+      <section className="pb-20 sm:pb-28">
+        <div className="container-elevio space-y-20 sm:space-y-28">
           {grupuri.map(({ categorie, industrii }) => (
             <div key={categorie.nume}>
-              <div className="flex flex-col gap-1 border-b border-elevio-border/70 pb-4 sm:flex-row sm:items-end sm:justify-between">
-                <h2 className="text-2xl font-extrabold tracking-tight text-elevio-dark">
+              <div className="mb-8 max-w-3xl">
+                <h2 className="t-section">
                   {categorie.nume}
                 </h2>
-                <p className="text-sm text-elevio-dark/60">
+                <p className="t-lead mt-3">
                   {categorie.descriere}
                 </p>
               </div>
-              <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {industrii.map((ind) => (
-                  <li key={ind.slug}>
-                    <Link
-                      href={`/industrii/${ind.slug}`}
-                      className="group flex h-full flex-col rounded-2xl border border-elevio-border bg-white p-6 shadow-sm transition-shadow duration-300 hover:shadow-md"
-                    >
-                      <h3 className="text-lg font-semibold text-elevio-dark">
-                        {ind.nume}
-                      </h3>
-                      <p className="mt-2 flex-1 text-sm leading-relaxed text-elevio-dark/70">
-                        {ind.scurt}
-                      </p>
-                      <span className="mt-4 text-sm font-semibold text-elevio-primary group-hover:text-elevio-dark">
-                        Vezi cum funcționează →
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+              <RowLinks
+                as="h3"
+                links={industrii.map((ind) => ({
+                  href: `/industrii/${ind.slug}`,
+                  title: ind.nume,
+                  text: ind.scurt,
+                  cta: "Vezi cum funcționează →",
+                }))}
+              />
             </div>
           ))}
         </div>
       </section>
 
-      <section className="pb-20">
-        <div className="container-elevio grid gap-8 lg:grid-cols-2">
-          <div className="rounded-2xl border border-elevio-border bg-white p-6 shadow-sm sm:p-8">
-            <h2 className="text-2xl font-extrabold tracking-tight text-elevio-dark">
+      <section className="pb-8 sm:pb-12">
+        <div className="container-elevio grid gap-x-16 gap-y-16 lg:grid-cols-[1.35fr_1fr]">
+          <div>
+            <h2 className="t-section">
               Ce e la fel în toate domeniile
             </h2>
-            <ul className="mt-6 space-y-3">
+            <ul className="mt-8 border-b border-elevio-dark/12">
               {LA_FEL_PESTE_TOT.map((text) => (
                 <li
                   key={text}
-                  className="flex gap-3 text-sm leading-relaxed text-elevio-dark/80"
+                  className="border-t border-elevio-dark/12 py-4"
                 >
-                  <span
-                    className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-elevio-secondary text-xs font-bold text-elevio-primary"
-                    aria-hidden="true"
-                  >
-                    ✓
-                  </span>
                   {text}
                 </li>
               ))}
             </ul>
           </div>
-          <div className="flex flex-col justify-center rounded-2xl border border-dashed border-elevio-border bg-elevio-secondary/30 p-6 sm:p-8">
-            <h2 className="text-2xl font-extrabold tracking-tight text-elevio-dark">
+          <div>
+            <h2 className="t-section">
               Nu-ți găsești domeniul?
             </h2>
-            <p className="mt-4 text-sm leading-relaxed text-elevio-dark/70">
+            <p className="t-lead mt-5">
               Lista e deschisă. Dacă afacerea ta primește apeluri de la
               clienți, Elevio AI se configurează pe serviciile, programul și
               regulile tale în câteva zile, fără contract pe termen lung.
               Planurile pornesc de la 150€ pe lună + TVA.
             </p>
-            <div className="mt-6 flex flex-wrap gap-4 text-sm font-semibold">
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
               <Link
                 href="/demo"
-                className="text-elevio-primary hover:text-elevio-dark"
+                className="btn btn-primary"
               >
                 Cere un demo gratuit →
               </Link>
               <Link
                 href="/preturi"
-                className="text-elevio-primary hover:text-elevio-dark"
+                className="t-link py-2.5"
               >
                 Vezi prețurile →
               </Link>
@@ -167,7 +152,7 @@ export default function IndustriiPage() {
 
       <CtaIndustrie
         titlu="Ascultă cum ar răspunde Elevio AI pentru afacerea ta"
-        text="Cere un demo gratuit și primești pe email o mostră audio pe domeniul tău. Fără obligații."
+        text="Cere un demo gratuit și primești pe email o mostră audio. Fără obligații."
       />
     </>
   );

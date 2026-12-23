@@ -1,107 +1,78 @@
 import Link from "next/link";
-import { LAUNCH_OFFER_TEXT } from "@/lib/launchOffer";
 import { CHEAPEST_TIER } from "@/lib/pricing";
 
-const ROWS = [
+const HUMAN_COST = 800;
+const HOURS_WEEK = 24 * 7;
+const HUMAN_HOURS = 8 * 5;
+
+const SIDES = [
   {
-    label: "Cost lunar",
-    human: "800€+ · salariu, taxe, training",
-    elevio: `De la ${CHEAPEST_TIER.price} + TVA`,
+    who: "Angajat la recepție",
+    price: `${HUMAN_COST}€+`,
+    note: "pe lună: salariu, taxe, training",
+    hours: HUMAN_HOURS,
+    rows: ["Un singur apel pe rând", "Concedii și pauze, inevitabil", "Notițe ocazionale"],
   },
   {
-    label: "Program",
-    human: "8 ore pe zi, 5 zile pe săptămână",
-    elevio: "24/7, inclusiv sărbători",
-  },
-  {
-    label: "Apeluri simultane",
-    human: "Un singur apel odată",
-    elevio: "Mai multe apeluri în același timp",
-  },
-  {
-    label: "Concedii și pauze",
-    human: "Inevitabile",
-    elevio: "Niciodată",
-  },
-  {
-    label: "Istoricul apelurilor",
-    human: "Notițe ocazionale",
-    elevio: "Transcript + rezumat, la fiecare apel",
+    who: "Elevio",
+    price: `de la ${CHEAPEST_TIER.price}`,
+    note: `pe lună + TVA, cu ${CHEAPEST_TIER.calls}`,
+    hours: HOURS_WEEK,
+    rows: ["Mai multe apeluri deodată", "Fără concedii și fără pauze", "Transcript și rezumat la fiecare apel"],
+    elevio: true,
   },
 ];
 
-export default function PriceAnchor({
-  showPricingLink = false,
-}: {
-  showPricingLink?: boolean;
-}) {
+export default function PriceAnchor({ showPricingLink = false }: { showPricingLink?: boolean }) {
   return (
-    <section className="py-20">
+    <section className="section-y">
       <div className="container-elevio">
-        <div className="mx-auto max-w-2xl text-center">
-          <span className="text-xs font-bold uppercase tracking-wide text-elevio-primary">
-            Ancoră de preț
-          </span>
-          <h2 className="mt-3 text-balance text-3xl font-extrabold tracking-tight text-elevio-dark sm:text-4xl">
-            Un angajat la recepție costă 800€+ pe lună.
-            <br />
-            Elevio pornește de la {CHEAPEST_TIER.price} + TVA.
-          </h2>
-          <p className="mx-auto mt-4 inline-block rounded-full bg-elevio-accent/15 px-4 py-1.5 text-xs font-semibold text-elevio-accent">
-            {LAUNCH_OFFER_TEXT}
-          </p>
-        </div>
+        <h2 className="t-section mx-auto max-w-4xl text-center">
+          Un angajat la recepție costă {HUMAN_COST}€+ pe lună. Elevio pornește de la {CHEAPEST_TIER.price} + TVA.
+        </h2>
 
-        <div className="mx-auto mt-10 max-w-3xl overflow-hidden rounded-2xl border border-elevio-border bg-white shadow-sm">
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[560px] text-left text-sm">
-              <thead>
-                <tr className="border-b border-elevio-border text-xs font-semibold uppercase tracking-wide text-elevio-dark/50">
-                  <th className="px-5 py-4">Criteriu</th>
-                  <th className="px-5 py-4">Angajat la recepție</th>
-                  <th className="px-5 py-4 text-elevio-primary">Elevio</th>
-                </tr>
-              </thead>
-              <tbody>
-                {ROWS.map((row) => (
-                  <tr
-                    key={row.label}
-                    className="border-b border-elevio-border/60 last:border-0"
-                  >
-                    <td className="px-5 py-4 font-medium text-elevio-dark">
-                      {row.label}
-                    </td>
-                    <td className="px-5 py-4 text-elevio-dark/60">
-                      {row.human}
-                    </td>
-                    <td className="px-5 py-4 font-medium text-elevio-dark">
-                      {row.elevio}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div className="mt-10 text-center">
-          <Link
-            href="/demo"
-            className="inline-block rounded-full bg-elevio-primary px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-elevio-primary/25 transition-colors hover:bg-elevio-dark"
-          >
-            Programează un demo gratuit
-          </Link>
-          <p className="mt-3 text-xs text-elevio-dark/50">
-            Fără obligații. Îl asculți, apoi decizi.
-          </p>
-          {showPricingLink && (
-            <Link
-              href="/preturi"
-              className="mt-4 inline-block text-sm font-semibold text-elevio-primary hover:text-elevio-dark"
+        <div className="mx-auto mt-12 grid max-w-5xl gap-4 sm:mt-16 md:grid-cols-2">
+          {SIDES.map((s) => (
+            <article
+              key={s.who}
+              data-r=""
+              className={`rounded-[1.75rem] p-7 sm:p-10 ${s.elevio ? "blue on-dark" : "bg-[var(--site-surface)]"}`}
             >
-              Vezi toate planurile de preț →
+              <h3 className="text-lg font-semibold">{s.who}</h3>
+              <p className="mt-5 text-[clamp(2.75rem,5.4vw,4.25rem)] font-[560] leading-none tracking-[-0.055em]">{s.price}</p>
+              <p className={`mt-3 ${s.elevio ? "text-white/90" : "t-muted"}`}>{s.note}</p>
+
+              <p className="mt-9 font-semibold">{s.hours} de ore pe săptămână</p>
+              <div aria-hidden="true" className={`mt-3 h-3 rounded-full ${s.elevio ? "bg-white/25" : "bg-[#d3e4f7]"}`}>
+                <div
+                  className={`grow h-full rounded-full ${s.elevio ? "bg-white" : "bg-[#7fa6d3]"}`}
+                  style={{ width: `${(s.hours / HOURS_WEEK) * 100}%` }}
+                />
+              </div>
+
+              <ul className="mt-7">
+                {s.rows.map((r) => (
+                  <li key={r} className={`border-t py-3.5 ${s.elevio ? "border-white/25 font-semibold" : "border-elevio-border"}`}>
+                    {r}
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+
+        <div className="mt-10 flex flex-col items-center gap-4 text-center">
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <Link href="/demo" className="btn btn-primary">
+              Programează un demo gratuit
             </Link>
-          )}
+            {showPricingLink && (
+              <Link href="/preturi" className="btn btn-quiet">
+                Vezi ce pachet ți se potrivește
+              </Link>
+            )}
+          </div>
+          <p className="t-muted text-[0.9375rem]">Fără obligații. Îl asculți, apoi decizi.</p>
         </div>
       </div>
     </section>

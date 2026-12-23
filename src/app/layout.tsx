@@ -17,6 +17,8 @@ import "./globals.css";
 const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
   subsets: ["latin", "latin-ext"],
+  // Folosit doar în /echipa și /marketing: paginile publice au Inter și nu trebuie să-l descarce.
+  preload: false,
 });
 
 export const metadata: Metadata = {

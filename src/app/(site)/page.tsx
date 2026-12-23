@@ -1,13 +1,13 @@
 import Hero from "@/components/Hero";
 import WorkModes from "@/components/WorkModes";
 import SocialProof from "@/components/SocialProof";
-import TrustStat from "@/components/TrustStat";
 import AudioProof from "@/components/AudioProof";
 import HowItWorks from "@/components/HowItWorks";
 import Verticals from "@/components/Verticals";
 import Features from "@/components/Features";
 import PriceAnchor from "@/components/PriceAnchor";
 import FAQSection from "@/components/FAQSection";
+import DemoCta from "@/components/landing/DemoCta";
 import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
 import { websiteJsonLd } from "@/lib/seo/schema";
@@ -26,15 +26,15 @@ export default function Home() {
       {/* WebSite doar pe homepage: așa își ia Google numele site-ului (Elevio AI) și pagina principală. */}
       <JsonLd data={websiteJsonLd()} />
       <Hero />
-      <WorkModes />
       <SocialProof />
-      <TrustStat />
       <AudioProof />
-      <HowItWorks />
-      <Verticals />
       <Features />
+      <Verticals />
+      <WorkModes />
+      <HowItWorks />
       <PriceAnchor showPricingLink />
       <FAQSection />
+      <DemoCta />
     </>
   );
 }

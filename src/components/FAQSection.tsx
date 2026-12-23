@@ -5,15 +5,11 @@ import { faqPageJsonLd } from "@/lib/seo/schema";
 
 export default function FAQSection() {
   return (
-    <section className="pb-24">
+    <section className="section-y">
       {/* Schema FAQPage din același array pe care îl afișează <FAQ />. */}
       <JsonLd data={faqPageJsonLd(FAQ_ITEMS)} />
-      <div className="container-elevio">
-        <div className="mx-auto mb-10 max-w-2xl text-center">
-          <h2 className="text-balance text-3xl font-extrabold tracking-tight text-elevio-dark">
-            Întrebări frecvente
-          </h2>
-        </div>
+      <div className="container-elevio grid gap-10 lg:grid-cols-[1fr_1.9fr] lg:gap-16">
+        <h2 className="t-section lg:sticky lg:top-28 lg:self-start">Întrebări frecvente</h2>
         <FAQ />
       </div>
     </section>

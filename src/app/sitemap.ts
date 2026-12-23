@@ -20,7 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
   const industrii = INDUSTRII.map((ind) => ({
     url: absoluteUrl(`/industrii/${ind.slug}`),
-    lastModified: "2026-11-09",
+    lastModified: "2026-12-23",
     changeFrequency: "monthly" as const,
     priority: 0.8,
   }));

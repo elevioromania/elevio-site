@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default function ConfidentialitatePage() {
   return (
-    <LegalDoc title="Politica de confidențialitate" path="/confidentialitate" updated="26 octombrie 2026">
+    <LegalDoc title="Politica de confidențialitate" path="/confidentialitate" updated="23 decembrie 2026">
       <p>
         Această politică explică ce date personale colectează Elevio prin
         site-ul elevio-agency.ro și în activitatea comercială, de ce le
@@ -22,7 +22,8 @@ export default function ConfidentialitatePage() {
 
       <LegalHeading>1. Cine suntem</LegalHeading>
       <p>
-        Operatorul datelor este Elevio, care oferă servicii de recepționer
+        Operatorul datelor este MOREGA DAVID-IOAN PFA (CUI 55912349, nr. ORC F2026052379006, Șos. Iancului nr. 9, Sector 2, București), care
+        oferă sub numele Elevio servicii de recepționer
         vocal AI (agent vocal pentru apeluri) și servicii de marketing (Elevio
         Marketing). Pentru orice întrebare legată de datele tale ne poți scrie
         la <a href={`mailto:${LEGAL_CONTACT_EMAIL}`}>{LEGAL_CONTACT_EMAIL}</a>.
@@ -151,7 +152,7 @@ export default function ConfidentialitatePage() {
         <li>să-ți retragi oricând consimțământul, acolo unde l-ai dat.</li>
       </ul>
       <p>
-        Pentru oricare dintre aceste drepturi, scrie-ne la{" "}
+        Pentru oricare dintre aceste drepturi, <span className="whitespace-nowrap">scrie-ne</span> la{" "}
         <a href={`mailto:${LEGAL_CONTACT_EMAIL}`}>{LEGAL_CONTACT_EMAIL}</a>.
         Îți răspundem în cel mult o lună. Ai și dreptul să depui o plângere la
         Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter

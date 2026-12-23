@@ -2,21 +2,14 @@ import AudioPlayer from "./AudioPlayer";
 
 export default function AudioProof() {
   return (
-    <section className="py-16">
-      <div className="container-elevio">
-        <div className="mx-auto flex max-w-2xl flex-col items-center gap-6 rounded-3xl border border-elevio-border bg-white p-8 text-center shadow-sm sm:p-10">
-          <span className="inline-flex items-center rounded-full bg-elevio-secondary/50 px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-elevio-primary">
-            Apel real
-          </span>
-          <h2 className="text-balance text-2xl font-extrabold tracking-tight text-elevio-dark sm:text-3xl">
-            Cât de repede răspunde agentul AI?
-          </h2>
-          <p className="max-w-xl text-elevio-dark/70">
-            Fragment din conversația cu unul dintre agenții noștri AI pentru
-            clinici.
+    <section className="px-3 sm:px-5">
+      <div data-r="" className="blue on-dark mx-auto max-w-[92rem] rounded-[2rem] py-[clamp(4rem,9vw,8rem)] sm:rounded-[2.75rem]">
+        <div className="container-elevio">
+          <h2 className="t-section mx-auto max-w-[16ch] text-center">Ascultă cât de repede răspunde.</h2>
+          <p className="mx-auto mt-4 max-w-md text-balance text-center text-lg leading-snug text-white/90">
+            Un apel real, preluat de unul dintre agenții noștri AI pentru clinici.
           </p>
-
-          <div className="w-full max-w-md">
+          <div className="mt-10 sm:mt-16">
             <AudioPlayer src="/audio/agent-call-sample.mp3" />
           </div>
         </div>

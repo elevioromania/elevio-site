@@ -2,7 +2,7 @@
 // Se randează cu componenta `@/components/JsonLd`.
 import type { JsonLdObject } from "@/components/JsonLd";
 import type { FaqItem } from "@/lib/faq";
-import type { PricingTier } from "@/lib/pricing";
+import { IMPLEMENTATION_FEE, type PricingTier } from "@/lib/pricing";
 import { BRAND_NAME, DEFAULT_DESCRIPTION } from "./metadata";
 import { SITE_URL, absoluteUrl } from "./routes";
 
@@ -75,13 +75,13 @@ export function receptionistServiceJsonLd(tiers: PricingTier[]): JsonLdObject {
     url: absoluteUrl("/preturi"),
     provider: { "@id": ORGANIZATION_ID },
     areaServed: { "@type": "Country", name: "România", identifier: "RO" },
-    availableLanguage: "ro",
+    availableLanguage: ["ro", "en"],
     offers: tiers.map((tier) => {
       const price = priceNumber(tier.price);
       return {
         "@type": "Offer",
         name: tier.name,
-        description: `${tier.tagline}. ${tier.calls}. Preț de la ${price} EUR/lună + TVA, plus taxă de implementare.`,
+        description: `${tier.calls} pe lună. ${price} EUR/lună + TVA, plus taxă de implementare ${IMPLEMENTATION_FEE}, o singură dată.`,
         url: absoluteUrl("/preturi"),
         price,
         priceCurrency: "EUR",

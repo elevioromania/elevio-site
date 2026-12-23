@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default function TermeniPage() {
   return (
-    <LegalDoc title="Termeni și condiții" path="/termeni" updated="26 octombrie 2026">
+    <LegalDoc title="Termeni și condiții" path="/termeni" updated="23 decembrie 2026">
       <p>
         Acești termeni se aplică folosirii site-ului elevio-agency.ro.
         Folosind site-ul, ești de acord cu ei. Dacă nu ești de acord, te rugăm
@@ -21,9 +21,10 @@ export default function TermeniPage() {
 
       <LegalHeading>1. Despre Elevio</LegalHeading>
       <p>
-        Elevio oferă servicii de recepționer vocal AI (un agent vocal care
+        Elevio este numele sub care MOREGA DAVID-IOAN PFA (CUI 55912349, nr. ORC F2026052379006, Șos. Iancului nr. 9, Sector 2, București)
+        oferă servicii de recepționer vocal AI (un agent vocal care
         preia apelurile unei afaceri, răspunde clienților, face programări și
-        transferă apelul către un om când e nevoie) și, prin divizia Elevio
+        anunță un om când e nevoie) și, prin divizia Elevio
         Marketing, servicii de marketing pentru afaceri locale. Contact:{" "}
         <a href={`mailto:${LEGAL_CONTACT_EMAIL}`}>{LEGAL_CONTACT_EMAIL}</a>.
       </p>
@@ -32,18 +33,17 @@ export default function TermeniPage() {
       <p>
         Conținutul site-ului are scop informativ și de prezentare. Ne străduim
         ca informațiile să fie corecte și actualizate, dar ele nu constituie o
-        ofertă fermă. Exemplele, rezultatele și studiile de caz prezentate
-        descriu situații reale ale unor clienți și nu garantează aceleași
-        rezultate pentru orice afacere.
+        ofertă fermă. Exemplele marcate ca ilustrative sunt scrise de noi, ca să
+        arate cum funcționează serviciul. Rezultatele unor clienți, prezentate
+        pe site, nu garantează aceleași rezultate pentru orice afacere.
       </p>
 
       <LegalHeading>3. Prețuri</LegalHeading>
       <p>
         Prețurile afișate pe site sunt exprimate în euro și nu includ TVA.
-        La prețul abonamentului se pot adăuga o taxă de implementare și alte
-        costuri, în funcție de industrie, volumul de apeluri și integrările
-        necesare. Prețul final se stabilește în oferta personalizată și în
-        contract.
+        La prețul abonamentului se adaugă taxa de implementare de 200&nbsp;€,
+        plătită o singură dată. Peste 900 de apeluri pe lună, prețul se
+        stabilește împreună cu tine. Prețul final este cel din contract.
       </p>
 
       <LegalHeading>4. Cererile de demo și de ofertă</LegalHeading>
@@ -54,7 +54,7 @@ export default function TermeniPage() {
         acestor termeni.
       </p>
 
-      <LegalHeading>5. Folosirea corectă a site-ului</LegalHeading>
+      <LegalHeading>5. Folosirea corectă a <span className="whitespace-nowrap">site-ului</span></LegalHeading>
       <p>
         Te rugăm să nu trimiți prin formulare date false sau date ale altor
         persoane fără acordul lor și să nu încerci să perturbi funcționarea

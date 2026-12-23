@@ -4,6 +4,7 @@ import DemoCta from "@/components/landing/DemoCta";
 import FaqBlock from "@/components/landing/FaqBlock";
 import JsonLd from "@/components/landing/JsonLd";
 import LandingHero from "@/components/landing/LandingHero";
+import RowLinks from "@/components/landing/RowLinks";
 import Section from "@/components/landing/Section";
 import { absoluteUrl, breadcrumbSchema, pageMetadata } from "@/components/landing/schema";
 import type { Crumb, FaqItem } from "@/components/landing/types";
@@ -39,7 +40,7 @@ const FAQ: FaqItem[] = [
 ];
 
 const linkClass =
-  "font-semibold text-elevio-primary underline decoration-elevio-accent decoration-2 underline-offset-4";
+  "font-medium text-elevio-primary underline decoration-elevio-primary/35 underline-offset-4 hover:decoration-elevio-primary";
 
 export default function GhiduriPage() {
   return (
@@ -100,27 +101,15 @@ export default function GhiduriPage() {
           </p>
         }
       >
-        <ul className="grid gap-6 md:grid-cols-2">
-          {GHIDURI.map((g) => (
-            <li key={g.slug}>
-              <Link
-                href={`/ghid/${g.slug}`}
-                className="flex h-full flex-col rounded-2xl border border-elevio-border bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-elevio-accent/10"
-              >
-                <span className="text-xs font-bold uppercase tracking-wide text-elevio-primary">
-                  {g.eyebrow}
-                </span>
-                <h3 className="mt-2 text-lg font-semibold text-elevio-dark">{g.titlu}</h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-elevio-dark/70">
-                  {g.descriereCard}
-                </p>
-                <span className="mt-4 text-xs text-elevio-dark/45">
-                  Actualizat: {formatDataRo(g.dateModified)}
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <RowLinks
+          as="h3"
+          links={GHIDURI.map((g) => ({
+            href: `/ghid/${g.slug}`,
+            title: g.titlu,
+            text: g.descriereCard,
+            meta: `${g.eyebrow} · Actualizat: ${formatDataRo(g.dateModified)}`,
+          }))}
+        />
       </Section>
 
       <FaqBlock items={FAQ} />

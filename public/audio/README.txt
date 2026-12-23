@@ -1,10 +1,7 @@
-Fișiere audio așteptate în acest folder:
-
-  elevio-demo.mp3
-    Atașat automat la emailul trimis lead-urilor (src/lib/mailer.ts).
-    Fără el, emailul se trimite oricum, doar fără atașament.
+Fișierul audio din acest folder:
 
   agent-call-sample.mp3
-    Redat de playerul din secțiunea "Cât de repede răspunde agentul AI?"
-    de pe homepage (src/components/AudioProof.tsx). Fără el, playerul
-    arată un mesaj de tip "urmează să fie adăugată aici" în loc de buton.
+    Un apel real. Îl redă playerul de pe homepage (src/components/AudioProof.tsx)
+    și e atașat la emailul trimis din formularul de demo (src/lib/mailer.ts).
+    Vocea clientului a fost adusă la același volum cu vocea agentului.
+    Dacă îl schimbi, refă și PEAKS din src/components/AudioPlayer.tsx.

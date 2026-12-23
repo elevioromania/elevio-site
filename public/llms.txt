@@ -1,34 +1,36 @@
 # Elevio AI
 
-> Elevio AI este un recepționer vocal AI în limba română, disponibil 24/7, pentru afaceri locale din România: răspunde la telefon în locul echipei, preia programări și comenzi, oferă informații și transferă apelul la un om când nu are un răspuns sigur. Elevio AI nu are legătură cu platforma școlară Elevio (elevio.ro), cu Elevio (elev.io), cu elevio-ai.com (platformă pentru ospitalitate) sau cu Levio Health.
+> Elevio AI este un recepționer vocal AI în limba română, disponibil 24/7, pentru afaceri locale din România: răspunde la telefon în locul echipei, preia programări și comenzi, oferă informații și trimite mesaj patronului când clientul cere un om sau când nu are un răspuns sigur. Elevio AI nu are legătură cu platforma școlară Elevio (elevio.ro), cu Elevio (elev.io), cu elevio-ai.com (platformă pentru ospitalitate) sau cu Levio Health.
 
 Site oficial: https://elevio-agency.ro. Contact: elevioromania@gmail.com.
 LinkedIn: https://www.linkedin.com/company/144838334 · Fondator: David Morega (https://www.linkedin.com/in/david-morega/).
 
 ## Fapte cheie
 
-- Ce face: preia apelurile pe numărul de telefon existent al firmei, răspunde în ~1 secundă, 24/7, preia programări, rezervări și comenzi, răspunde la întrebări frecvente și trimite echipei un rezumat după fiecare apel.
-- Regula de încredere: nu improvizează. Când nu are un răspuns sigur, transferă apelul pe telefonul firmei, în câteva secunde.
+- Ce face: preia apelurile pe numărul de telefon existent al firmei, răspunde imediat, 24/7, preia programări, rezervări și comenzi, răspunde la întrebări frecvente și trimite echipei un rezumat după fiecare apel.
+- Regula de încredere: nu improvizează. Când nu are un răspuns sigur, trimite imediat patronului mesajul cu datele clientului, ca să-l sune înapoi. Nu transferă apelul live.
 - Pentru cine: afaceri locale din România care trăiesc din telefon: restaurante și cafenele, magazine, service-uri auto, cabinete medicale și clinici, saloane și studiouri beauty.
-- Limbi: română și engleză (engleza e inclusă de la planul PRO).
-- Preia mai multe apeluri în același timp (2, 5 sau 10 simultan, în funcție de plan).
+- Limbi: română și engleză.
+- Preia mai multe apeluri în același timp.
 - Clienți: lucrează deja cu clinici stomatologice, un centru de kinetoterapie și un restaurant.
-- Integrări: calendar (Cal.com, Calendly), confirmări prin SMS / WhatsApp (în planul PRO și peste).
+- Integrări: calendar (Cal.com, Calendly). Fișa fiecărui apel vine pe email.
 - Moduri de lucru: recepție completă (preia toate apelurile) sau recepție de rezervă (răspunde doar când echipa nu poate).
 - Fără contract pe termen lung: clientul poate renunța oricând, fără penalizări.
 
 ## Prețuri (în euro, fără TVA)
 
-- START: 150 €/lună + TVA, până la 150 de apeluri, 2 apeluri simultane.
-- PRO: 300 €/lună + TVA, până la 650 de apeluri, 5 apeluri simultane, programare automată în calendar, română + engleză.
-- BUSINESS: 600 €/lună + TVA, până la 1.200 de apeluri, 10 apeluri simultane, calendare și locații multiple.
-- La abonament se adaugă o taxă de implementare și taxe suplimentare. Prețurile pot fi ajustate în funcție de industrie, volum de apeluri și integrări.
+- 150 €/lună + TVA: 75 de apeluri incluse.
+- 250 €/lună + TVA: 150 de apeluri incluse.
+- 350 €/lună + TVA: 300 de apeluri incluse.
+- 600 €/lună + TVA: 750 de apeluri incluse.
+- Taxă de implementare: 200 €, o singură dată. Prima lună de funcționare e rambursabilă integral.
+- Fiecare variantă include agentul complet: programare în calendar, română și engleză, fișa fiecărui apel, suport.
 
 ## Pagini principale
 
 - [Acasă](https://elevio-agency.ro/): ce este Elevio AI, cum funcționează, mostră audio, întrebări frecvente.
-- [Prețuri](https://elevio-agency.ro/preturi): planurile START, PRO și BUSINESS.
-- [Demo gratuit](https://elevio-agency.ro/demo): formular pentru o mostră audio și un apel demo gratuit.
+- [Prețuri](https://elevio-agency.ro/preturi): pachetele lunare, după numărul de apeluri.
+- [Demo gratuit](https://elevio-agency.ro/demo): formular pentru un demo gratuit; apoi te contactează un coleg din echipă.
 - [Despre](https://elevio-agency.ro/despre): cine suntem și regula noastră de încredere.
 - [Contact](https://elevio-agency.ro/contact): date de contact și formular.
 - [Elevio Marketing](https://elevio-agency.ro/marketing): divizia de marketing pentru afaceri locale (recenzii Google Maps, site-uri, social media).

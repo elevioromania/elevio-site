@@ -1,82 +1,82 @@
 export type PricingTier = {
   id: string;
   name: string;
-  tagline: string;
   price: string;
   period: string;
+  /** Apeluri incluse pe lună. */
+  included: number;
+  /** Până la câte apeluri nu se plătește nimic în plus. */
+  freeUpTo: number;
   calls: string;
-  highlighted: boolean;
+  perDay: string;
+  /** Ce se întâmplă dacă pragul e depășit constant. */
+  over: string;
   badge?: string;
-  launchOffer?: boolean;
-  features: string[];
-  cta: string;
 };
 
-// Single source of truth for pricing — change numbers/copy here only,
-// every page (homepage anchor, /preturi cards) reads from this file.
+// Sursa unică pentru prețuri: aceleași cifre ca în „Elevio · Ofertă de preț”
+// (decembrie 2026). Componentele citesc de aici; textele libere din ghiduri,
+// industrii, FAQ și public/llms.txt se actualizează separat.
 export const PRICING_TIERS: PricingTier[] = [
   {
-    id: "start",
-    name: "START",
-    tagline: "Pentru afaceri locale și cabinete individuale",
+    id: "75",
+    name: "Pachet 75",
     price: "150€",
     period: "/lună + TVA",
-    calls: "Până la 150 apeluri",
-    highlighted: false,
-    features: [
-      "Recepționer vocal AI în română, 24/7",
-      "Preluarea cererilor de programare cu toate detaliile",
-      "Întrebări frecvente și informații esențiale",
-      "Notificare către echipă pentru confirmare",
-      "Rezumat automat după fiecare apel",
-      "2 apeluri simultane",
-      "Suport din partea echipei, 24/7",
-    ],
-    cta: "Programează un demo",
+    included: 75,
+    freeUpTo: 112,
+    calls: "75 de apeluri incluse",
+    perDay: "cam 2-3 pe zi",
+    over: "Trece la 250€",
   },
   {
-    id: "pro",
-    name: "PRO",
-    tagline: "Pentru businessuri cu un volum ridicat de programări",
-    price: "300€",
+    id: "150",
+    name: "Pachet 150",
+    price: "250€",
     period: "/lună + TVA",
-    calls: "Până la 650 apeluri",
-    highlighted: true,
-    badge: "CEL MAI ALES",
-    launchOffer: true,
-    features: [
-      "Tot ce include Start",
-      "Programare automată direct în calendar",
-      "Verifică disponibilitatea în timp real",
-      "Reprogramări și anulări",
-      "Confirmări prin SMS / WhatsApp",
-      "Română + engleză",
-      "5 apeluri simultane",
-      "Dashboard cu apeluri și programări",
-      "Suport din partea echipei, 24/7",
-    ],
-    cta: "Programează un demo",
+    included: 150,
+    freeUpTo: 225,
+    calls: "150 de apeluri incluse",
+    perDay: "cam 5 pe zi",
+    over: "Trece la 350€",
   },
   {
-    id: "business",
-    name: "BUSINESS",
-    tagline: "Pentru clinici, businessuri cu program plin și locații multiple",
+    id: "300",
+    name: "Pachet 300",
+    price: "350€",
+    period: "/lună + TVA",
+    included: 300,
+    freeUpTo: 500,
+    calls: "300 de apeluri incluse",
+    perDay: "cam 10 pe zi",
+    over: "Trece la 600€",
+  },
+  {
+    id: "750",
+    name: "Pachet 750",
     price: "600€",
     period: "/lună + TVA",
-    calls: "Până la 1.200 apeluri",
-    highlighted: false,
-    features: [
-      "Tot ce include Pro",
-      "Calendare multiple și departamente multiple",
-      "Rutare inteligentă în funcție de locație sau solicitare",
-      "Rapoarte lunare și ore de vârf",
-      "Dashboard extins pentru management",
-      "10 apeluri simultane",
-      "Ajustări și optimizări incluse",
-      "Suport din partea echipei, 24/7",
-    ],
-    cta: "Programează un demo",
+    included: 750,
+    freeUpTo: 900,
+    calls: "750 de apeluri incluse",
+    perDay: "cam 25 pe zi",
+    over: "Personalizat",
+    badge: "Cel mai avantajos",
   },
 ];
 
 export const CHEAPEST_TIER = PRICING_TIERS[0];
+
+export const IMPLEMENTATION_FEE = "200€";
+
+/** Incluse în fiecare variantă de preț. */
+export const INCLUDED_FEATURES: { title: string; text: string }[] = [
+  { title: "Configurare personalizată", text: "Programul, serviciile, prețurile și întrebările frecvente ale clienților tăi." },
+  { title: "Programări și rezervări", text: "Verifică locurile libere și programează direct în calendar." },
+  { title: "Fișa fiecărui apel", text: "Primești pe email cine a sunat, ce a cerut și ce s-a stabilit." },
+  { title: "Clienții care cer un om", text: "Elevio revine la tine pe loc, cu fișa clientului." },
+  { title: "Română și engleză", text: "Vorbește natural și preia mai multe apeluri în același timp." },
+  { title: "Control al calității", text: "Fiecare apel e verificat automat, iar agentul e corectat din timp." },
+  { title: "Raport lunar", text: "Apeluri preluate, programări făcute și ce întreabă clienții cel mai des." },
+  { title: "Suport și ajustări", text: "Actualizăm agentul oricând se schimbă ceva la tine." },
+];

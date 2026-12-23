@@ -4,7 +4,7 @@ export const BRAND_NAME = "Elevio AI";
 export const TITLE_TEMPLATE = `%s | ${BRAND_NAME}`;
 export const DEFAULT_TITLE = "Elevio AI · Recepționer vocal AI în română, 24/7";
 export const DEFAULT_DESCRIPTION =
-  "Elevio AI este recepționerul vocal AI care răspunde clienților firmei tale în română, 24/7: preia programări, dă informații și transferă apelurile la un om.";
+  "Elevio AI este recepționerul vocal AI care răspunde clienților firmei tale în română, 24/7: preia programări, dă informații și te anunță când clientul cere un om.";
 
 // Imaginea generată de src/app/opengraph-image.tsx.
 export const OG_IMAGE = {

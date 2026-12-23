@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 const LEGAL_LINKS = [
@@ -12,30 +13,37 @@ function AnpcSalBadge() {
       href="https://anpc.ro/ce-este-sal/"
       target="_blank"
       rel="noopener noreferrer nofollow"
-      aria-label="ANPC: Soluționarea alternativă a litigiilor"
-      className="inline-flex h-[50px] w-[250px] items-center gap-3 rounded-md border border-white/20 bg-white px-3 text-left transition-opacity hover:opacity-90"
+      className="inline-block shrink-0 transition-opacity hover:opacity-85"
     >
-      <span className="rounded bg-[#1d3c88] px-1.5 py-1 text-xs font-extrabold tracking-wide text-white">
-        ANPC
-      </span>
-      <span className="text-[10px] font-bold uppercase leading-tight text-[#1d3c88]">
-        Soluționarea alternativă
-        <br />a litigiilor
-      </span>
+      {/* Pictograma SAL cerută de ANPC, la mărimea ei: 250 x 62. */}
+      <Image
+        src="/images/anpc-sal.webp"
+        alt="ANPC: Soluționarea alternativă a litigiilor"
+        width={250}
+        height={62}
+        unoptimized
+      />
     </a>
   );
 }
 
 export default function LegalFooterLinks({
   hoverClass = "hover:text-elevio-accent",
+  tone = "dark",
 }: {
   hoverClass?: string;
+  /** "light" pe footerul deschis al site-ului; /marketing rămâne pe fundal închis. */
+  tone?: "dark" | "light";
 }) {
   return (
     <div className="flex flex-col items-center gap-4 md:flex-row md:justify-between">
-      <nav className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs text-white/50">
+      <nav 
+        className={`flex flex-wrap justify-center gap-x-5 gap-y-2 ${
+          tone === "light" ? "!gap-y-0 text-[0.9rem] text-elevio-dark/70" : "text-xs text-white/50"
+        }`}
+      >
         {LEGAL_LINKS.map((l) => (
-          <Link key={l.href} href={l.href} className={hoverClass}>
+          <Link key={l.href} href={l.href} className={tone === "light" ? "py-3 hover:text-elevio-primary md:py-1" : hoverClass}>
             {l.label}
           </Link>
         ))}

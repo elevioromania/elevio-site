@@ -2,105 +2,94 @@ import Link from "next/link";
 import Logo from "./Logo";
 import LegalFooterLinks from "./LegalFooterLinks";
 
+const COLUMNS: { title: string; links: [string, string][] }[] = [
+  {
+    title: "Produs",
+    links: [
+      ["/", "Acasă"],
+      ["/preturi", "Prețuri"],
+      ["/demo", "Demo gratuit"],
+    ],
+  },
+  {
+    title: "Soluții",
+    links: [
+      ["/agent-vocal-ai", "Agent vocal AI"],
+      ["/receptioner-virtual", "Recepționer virtual"],
+      ["/robot-telefonic-ai", "Robot telefonic AI"],
+      ["/industrii", "Pe industrii"],
+      ["/ghid", "Ghiduri"],
+    ],
+  },
+  {
+    title: "Companie",
+    links: [
+      ["/despre", "Despre Elevio"],
+      ["/contact", "Contact"],
+    ],
+  },
+];
+
+const COMPANY = [
+  "MOREGA DAVID-IOAN PFA",
+  "CUI 55912349",
+  "Nr. ORC F2026052379006",
+  "Șos. Iancului nr. 9, Sector 2, București",
+];
+
 export default function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-elevio-dark text-white">
-      <div className="container-elevio grid gap-10 py-14 md:grid-cols-5">
-        <div className="md:col-span-2">
-          <Logo />
-          <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/60">
-            Rezervări preluate non-stop, inclusiv vineri seara, când tot
-            personalul e în tură. Numărul de persoane, ora și numele, notate
-            exact.
-          </p>
-        </div>
-
-        <div>
-          <h3 className="text-sm font-semibold text-white">Produs</h3>
-          <ul className="mt-4 space-y-3 text-sm text-white/60">
-            <li>
-              <Link href="/" className="hover:text-elevio-accent">
-                Acasă
-              </Link>
-            </li>
-            <li>
-              <Link href="/preturi" className="hover:text-elevio-accent">
-                Prețuri
-              </Link>
-            </li>
-            <li>
-              <Link href="/demo" className="hover:text-elevio-accent">
-                Demo gratuit
-              </Link>
-            </li>
-          </ul>
-        </div>
-
-        <div>
-          <h3 className="text-sm font-semibold text-white">Soluții</h3>
-          <ul className="mt-4 space-y-3 text-sm text-white/60">
-            {[
-              ["/agent-vocal-ai", "Agent vocal AI"],
-              ["/receptioner-virtual", "Recepționer virtual"],
-              ["/robot-telefonic-ai", "Robot telefonic AI"],
-              ["/industrii", "Pe industrii"],
-              ["/ghid", "Ghiduri"],
-            ].map(([href, label]) => (
-              <li key={href}>
-                <Link href={href} className="hover:text-elevio-accent">
-                  {label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div>
-          <h3 className="text-sm font-semibold text-white">Companie</h3>
-          <ul className="mt-4 space-y-3 text-sm text-white/60">
-            <li>
-              <Link href="/despre" className="hover:text-elevio-accent">
-                Despre Elevio
-              </Link>
-            </li>
-            <li>
-              <Link href="/contact" className="hover:text-elevio-accent">
-                Contact
-              </Link>
-            </li>
-            <li>
-              <a
-                href="mailto:elevioromania@gmail.com"
-                className="hover:text-elevio-accent"
-              >
-                elevioromania@gmail.com
-              </a>
-            </li>
-          </ul>
-        </div>
-      </div>
-
-      <div className="border-t border-white/10">
-        <div className="container-elevio py-6">
-          <LegalFooterLinks />
-          <p className="mt-4 text-xs text-white/50">
-            Citești ghidurile noastre?{" "}
-            <a
-              href="https://google.com/preferences/source?q=elevio-agency.ro"
-              target="_blank"
-              rel="noopener"
-              className="underline hover:text-elevio-accent"
-            >
-              Adaugă Elevio AI ca sursă preferată pe Google
+    <footer className="glow glow-bottom overflow-hidden text-[0.975rem]">
+      <div className="container-elevio">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-8 py-12 md:grid-cols-[1.8fr_1fr_1fr_1fr] md:gap-y-10 md:py-20">
+          <div className="col-span-2 md:col-span-1">
+            <Logo />
+            <p className="t-muted mt-2 max-w-xs">Recepționerul vocal AI care răspunde clienților tăi în română, 24/7.</p>
+            <a href="mailto:elevioromania@gmail.com" className="t-link mt-1 inline-block py-2.5">
+              elevioromania@gmail.com
             </a>
-          </p>
+          </div>
+          {COLUMNS.map((col) => (
+            <div key={col.title} className={col.title === "Soluții" ? "row-span-2 md:row-span-1" : ""}>
+              <h3 className="font-semibold">{col.title}</h3>
+              <ul className="mt-1.5 md:mt-3">
+                {col.links.map(([href, label]) => (
+                  <li key={href}>
+                    <Link href={href} className="t-muted block py-2.5 md:inline-block md:py-1.5 transition-colors hover:text-elevio-primary">
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
-      </div>
 
-      <div className="border-t border-white/10">
-        <div className="container-elevio flex flex-col items-center justify-between gap-2 py-6 text-xs text-white/40 md:flex-row">
-          <p>© {new Date().getFullYear()} Elevio AI. Toate drepturile rezervate.</p>
-          <p>Făcut cu grijă, în România.</p>
+        <div className="border-t border-elevio-dark/10 pb-[max(2rem,env(safe-area-inset-bottom))] pt-5 md:pt-8">
+          <LegalFooterLinks tone="light" />
+          <div className="t-muted mt-6 flex flex-col gap-2 text-center text-[0.9rem] md:flex-row md:justify-between md:text-left">
+            <p>© {new Date().getFullYear()} Elevio AI. Toate drepturile rezervate. Făcut cu grijă, în România.</p>
+            <p>
+              Citești ghidurile noastre?{" "}
+              <a
+                href="https://google.com/preferences/source?q=elevio-agency.ro"
+                target="_blank"
+                rel="noopener"
+                className="underline underline-offset-4 hover:text-elevio-primary"
+              >
+                Adaugă Elevio AI ca sursă preferată pe Google
+              </a>
+            </p>
+          </div>
+          {/* Datele firmei, cerute de Legea 365/2002. Discret, dar pe fiecare pagină. */}
+          <p className="t-muted mt-5 flex flex-wrap justify-center gap-x-4 text-[0.8rem] leading-relaxed md:justify-start md:gap-x-0">
+            {COMPANY.map((d, i) => (
+              <span key={d} className="whitespace-nowrap">
+                {i > 0 && <span className="max-md:hidden">&nbsp;·&nbsp;</span>}
+                {d}
+              </span>
+            ))}
+          </p>
         </div>
       </div>
     </footer>

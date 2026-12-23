@@ -7,8 +7,10 @@ import Breadcrumbs from "@/components/industrii/Breadcrumbs";
 import CtaIndustrie from "@/components/industrii/CtaIndustrie";
 import FaqIndustrie from "@/components/industrii/FaqIndustrie";
 import ScenariuApel from "@/components/industrii/ScenariuApel";
+import RowLinks from "@/components/landing/RowLinks";
 import JsonLd, { SITE_URL, breadcrumbLd } from "@/components/industrii/JsonLd";
 import { pageMetadata } from "@/lib/seo/metadata";
+import { tie, tieTalk } from "@/lib/tie";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -45,7 +47,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 const DE_BAZA = [
   "Pe numărul tău existent",
-  "Voce naturală, în română",
+  "Voce naturală, în română și engleză",
   "Transcript + rezumat la fiecare apel",
   "Configurare în câteva zile, fără contract pe termen lung",
 ];
@@ -86,7 +88,7 @@ export default async function IndustriePage({ params }: Props) {
       description: ind.descriere,
       url: `${SITE_URL}${cale}`,
       areaServed: "RO",
-      availableLanguage: "ro",
+      availableLanguage: ["ro", "en"],
       provider: {
         "@type": "Organization",
         name: "Elevio AI",
@@ -112,8 +114,8 @@ export default async function IndustriePage({ params }: Props) {
       <JsonLd data={jsonLd} />
 
       {/* H1 + intro */}
-      <section className="border-b border-elevio-border/70 bg-white/50">
-        <div className="container-elevio py-12 md:py-16">
+      <section className="glow glow-top -mt-[var(--nav)] pt-[var(--nav)]">
+        <div className="container-elevio pb-14 pt-8 sm:pb-20 sm:pt-12">
           <Breadcrumbs
             items={[
               { nume: "Acasă", cale: "/" },
@@ -121,62 +123,62 @@ export default async function IndustriePage({ params }: Props) {
               { nume: ind.nume },
             ]}
           />
-          <div className="mt-8 max-w-3xl">
-            <span className="text-xs font-bold uppercase tracking-wide text-elevio-primary">
+          <div className="mt-10 max-w-4xl">
+            <span className="font-semibold text-elevio-primary">
               {ind.categorie} · Elevio AI
             </span>
-            <h1 className="mt-3 text-balance text-4xl font-extrabold tracking-tight text-elevio-dark sm:text-5xl">
-              {ind.h1}
+            <h1 className="mt-2 text-balance text-[clamp(2.35rem,5.2vw,4.25rem)] font-[560] leading-[1.04] tracking-[-0.042em]">
+              {tie(ind.h1)}
             </h1>
-            <p className="mt-5 text-lg leading-relaxed text-elevio-dark/75">
-              {ind.intro}
+            <p className="t-lead mt-6 max-w-2xl">
+              {tieTalk(ind.intro)}
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link
                 href={`/demo?tip=${ind.tipDemo}`}
-                className="rounded-full bg-elevio-primary px-7 py-3.5 text-center text-sm font-semibold text-white shadow-lg shadow-elevio-primary/25 transition-colors hover:bg-elevio-dark"
+                className="btn btn-primary"
               >
                 Cere un demo gratuit
               </Link>
               <Link
                 href="/preturi"
-                className="rounded-full border border-elevio-border bg-white px-7 py-3.5 text-center text-sm font-semibold text-elevio-dark transition-colors hover:bg-elevio-secondary/50"
+                className="btn btn-quiet"
               >
                 De la 150€/lună + TVA
               </Link>
             </div>
-            <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium uppercase tracking-wide text-elevio-dark/45">
+            <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 t-muted text-[0.95rem]">
               <li>24/7</li>
-              <li>În română</li>
+              <li>În română și engleză</li>
               <li>Pe numărul tău</li>
-              <li>Transfer în câteva secunde</li>
+              <li>Mesaj imediat când clientul cere un om</li>
             </ul>
           </div>
         </div>
       </section>
 
       {/* De ce sună clienții */}
-      <section className="py-16 md:py-20">
+      <section className="py-16 sm:py-24">
         <div className="container-elevio">
           <div className="max-w-2xl">
-            <span className="text-xs font-bold uppercase tracking-wide text-elevio-primary">
+            <span className="font-semibold text-elevio-primary">
               {ind.nume}
             </span>
-            <h2 className="mt-3 text-balance text-3xl font-extrabold tracking-tight text-elevio-dark">
+            <h2 className="t-section mt-2">
               De ce sună clienții
             </h2>
           </div>
-          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid gap-10 md:grid-cols-2 lg:grid-cols-3">
             {ind.deCeSunaClientii.map((m) => (
               <div
                 key={m.titlu}
-                className="rounded-2xl border border-elevio-border bg-white p-6 shadow-sm"
+                className="border-t border-elevio-dark/15 pt-5"
               >
-                <h3 className="text-base font-semibold text-elevio-dark">
+                <h3 className="t-card">
                   {m.titlu}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-elevio-dark/70">
-                  {m.text}
+                <p className="t-muted mt-2.5">
+                  {tieTalk(m.text)}
                 </p>
               </div>
             ))}
@@ -185,27 +187,27 @@ export default async function IndustriePage({ params }: Props) {
       </section>
 
       {/* Scenariul de conversație */}
-      <section className="border-y border-elevio-border/70 bg-white/50 py-16 md:py-20">
+      <section className="bg-(--site-surface) py-16 sm:py-24">
         <div className="container-elevio grid items-start gap-12 lg:grid-cols-2">
           <div>
-            <span className="text-xs font-bold uppercase tracking-wide text-elevio-primary">
+            <span className="font-semibold text-elevio-primary">
               Exemplu de apel
             </span>
-            <h2 className="mt-3 text-balance text-3xl font-extrabold tracking-tight text-elevio-dark">
-              Cum arată un apel preluat de Elevio AI
+            <h2 className="t-section mt-2">
+              Cum arată un apel preluat de Elevio&nbsp;AI
             </h2>
-            <p className="mt-4 leading-relaxed text-elevio-dark/70">
+            <p className="t-lead mt-5">
               {ind.scenariu.context}
             </p>
-            <div className="mt-6 rounded-2xl border border-elevio-border bg-white p-5 shadow-sm">
-              <h3 className="text-sm font-semibold text-elevio-dark">
+            <div className="mt-8 border-t border-elevio-dark/15 pt-6">
+              <h3 className="t-card">
                 După apel
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-elevio-dark/70">
-                {ind.scenariu.dupaApel}
+              <p className="t-muted mt-2.5">
+                {tieTalk(ind.scenariu.dupaApel)}
               </p>
             </div>
-            <p className="mt-4 text-xs leading-relaxed text-elevio-dark/50">
+            <p className="t-muted mt-6 max-w-3xl text-[0.95rem]">
               Conversația e un exemplu. Numele, adresele și prețurile sunt
               ilustrative: Elevio AI răspunde doar din informațiile și regulile
               pe care le stabilești tu la configurare.
@@ -216,43 +218,37 @@ export default async function IndustriePage({ params }: Props) {
       </section>
 
       {/* Ce face Elevio AI */}
-      <section className="py-16 md:py-20">
+      <section className="py-16 sm:py-24">
         <div className="container-elevio grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:items-start">
           <div>
-            <h2 className="text-balance text-3xl font-extrabold tracking-tight text-elevio-dark">
-              Ce face Elevio AI pentru {ind.pentru}
+            <h2 className="t-section">
+              Ce face Elevio&nbsp;AI pentru {ind.pentru}
             </h2>
-            <ul className="mt-8 space-y-4">
+            <ul className="mt-8 border-b border-elevio-dark/12">
               {ind.ceFaceElevio.map((text) => (
                 <li
                   key={text}
-                  className="flex gap-3 leading-relaxed text-elevio-dark/80"
+                  className="border-t border-elevio-dark/12 py-4"
                 >
-                  <span
-                    className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-elevio-secondary text-xs font-bold text-elevio-primary"
-                    aria-hidden="true"
-                  >
-                    ✓
-                  </span>
-                  <span>{text}</span>
+                  <span>{tieTalk(text)}</span>
                 </li>
               ))}
             </ul>
           </div>
-          <aside className="rounded-2xl border border-elevio-border bg-elevio-secondary/30 p-6">
-            <h3 className="text-sm font-bold uppercase tracking-wide text-elevio-dark/60">
+          <aside className="surface p-7 sm:p-8">
+            <h3 className="t-card">
               Valabil în orice domeniu
             </h3>
-            <ul className="mt-4 space-y-2 text-sm text-elevio-dark/80">
+            <ul className="mt-4 list-disc space-y-2.5 pl-5 marker:text-elevio-primary">
               {DE_BAZA.map((t) => (
-                <li key={t}>• {t}</li>
+                <li key={t}>{tie(t)}</li>
               ))}
             </ul>
-            <p className="mt-5 text-sm text-elevio-dark/70">
-              Ce intră în fiecare plan (calendar, SMS, număr de apeluri) vezi pe{" "}
+            <p className="t-muted mt-6">
+              Câte apeluri intră în fiecare pachet vezi pe{" "}
               <Link
                 href="/preturi"
-                className="font-semibold text-elevio-primary underline-offset-2 hover:underline"
+                className="t-link"
               >
                 pagina de prețuri
               </Link>
@@ -263,30 +259,30 @@ export default async function IndustriePage({ params }: Props) {
       </section>
 
       {/* Exemplul de calcul */}
-      <section className="pb-16 md:pb-20">
+      <section className="pb-16 sm:pb-24">
         <div className="container-elevio">
-          <div className="mx-auto max-w-3xl rounded-3xl border border-elevio-border bg-white p-6 shadow-sm sm:p-10">
-            <span className="inline-block rounded-full bg-elevio-accent/15 px-3 py-1 text-xs font-bold uppercase tracking-wide text-elevio-dark/70">
+          <div className="rounded-[1.75rem] bg-elevio-secondary p-7 sm:p-14">
+            <span className="font-semibold text-elevio-primary">
               Exemplu ilustrativ
             </span>
-            <h2 className="mt-4 text-balance text-2xl font-extrabold tracking-tight text-elevio-dark sm:text-3xl">
+            <h2 className="t-section mt-2">
               Cât te pot costa apelurile ratate
             </h2>
-            <ul className="mt-6 space-y-2 text-sm leading-relaxed text-elevio-dark/75">
+            <ul className="mt-6 max-w-3xl list-disc space-y-2 pl-5 marker:text-elevio-primary">
               {ind.exempluCalcul.ipoteze.map((t) => (
-                <li key={t}>• {t}</li>
+                <li key={t}>{tie(t)}</li>
               ))}
             </ul>
-            <p className="mt-6 rounded-2xl bg-elevio-secondary/40 p-4 font-semibold leading-relaxed text-elevio-dark">
-              {ind.exempluCalcul.rezultat}
+            <p className="mt-8 max-w-4xl text-[clamp(1.35rem,2.4vw,1.9rem)] font-semibold leading-snug tracking-[-0.025em]">
+              {tie(ind.exempluCalcul.rezultat)}
             </p>
-            <p className="mt-4 text-xs leading-relaxed text-elevio-dark/50">
+            <p className="t-muted mt-6 max-w-3xl text-[0.95rem]">
               Cifrele de mai sus sunt un exemplu, nu o medie a pieței și nici o
               promisiune. Pune în calcul numerele tale. Planurile Elevio AI
               pornesc de la 150€/lună + TVA:{" "}
               <Link
                 href="/preturi"
-                className="font-semibold text-elevio-primary hover:underline"
+                className="t-link"
               >
                 vezi prețurile
               </Link>
@@ -297,80 +293,64 @@ export default async function IndustriePage({ params }: Props) {
       </section>
 
       {/* FAQ */}
-      <section className="pb-16 md:pb-20">
-        <div className="container-elevio">
-          <h2 className="mx-auto mb-10 max-w-2xl text-balance text-center text-3xl font-extrabold tracking-tight text-elevio-dark">
-            Întrebări frecvente despre Elevio AI pentru {ind.pentru}
+      <section className="pb-16 sm:pb-24">
+        <div className="container-elevio grid gap-x-16 gap-y-8 lg:grid-cols-[1fr_1.5fr]">
+          <h2 className="t-section">
+            Întrebări frecvente despre Elevio&nbsp;AI pentru {ind.pentru}
           </h2>
           <FaqIndustrie items={ind.faq} />
         </div>
       </section>
 
       {/* Industrii înrudite */}
-      <section className="pb-20">
+      <section className="pb-16 sm:pb-24">
         <div className="container-elevio">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-            <h2 className="text-2xl font-extrabold tracking-tight text-elevio-dark">
+            <h2 className="t-section">
               Domenii înrudite
             </h2>
             <Link
               href="/industrii"
-              className="text-sm font-semibold text-elevio-primary hover:text-elevio-dark"
+              className="t-link py-2.5"
             >
               Toate industriile →
             </Link>
           </div>
-          <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {inrudite.map((r) => (
-              <li key={r.slug}>
-                <Link
-                  href={`/industrii/${r.slug}`}
-                  className="group flex h-full flex-col rounded-2xl border border-elevio-border bg-white p-5 shadow-sm transition-shadow duration-300 hover:shadow-md"
-                >
-                  <span className="text-base font-semibold text-elevio-dark">
-                    {r.nume}
-                  </span>
-                  <span className="mt-1 flex-1 text-sm text-elevio-dark/65">
-                    {r.scurt}
-                  </span>
-                  <span className="mt-3 text-sm font-semibold text-elevio-primary group-hover:text-elevio-dark">
-                    Vezi pagina →
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <div className="mt-8">
+            <RowLinks
+              links={inrudite.map((r) => ({
+                href: `/industrii/${r.slug}`,
+                title: r.nume,
+                text: r.scurt,
+                cta: "Vezi pagina →",
+              }))}
+            />
+          </div>
         </div>
       </section>
 
       {/* Ghiduri utile */}
-      <section className="pb-20">
+      <section className="pb-16 sm:pb-24">
         <div className="container-elevio">
-          <h2 className="text-2xl font-extrabold tracking-tight text-elevio-dark">
+          <h2 className="t-section">
             Ghiduri utile
           </h2>
-          <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {ghiduri.map((g) => (
-              <li key={g.slug}>
-                <Link
-                  href={`/ghid/${g.slug}`}
-                  className="group flex h-full flex-col rounded-2xl border border-elevio-border bg-white p-5 shadow-sm transition-shadow duration-300 hover:shadow-md"
-                >
-                  <span className="text-base font-semibold text-elevio-dark">{g.titlu}</span>
-                  <span className="mt-1 flex-1 text-sm text-elevio-dark/65">{g.descriereCard}</span>
-                  <span className="mt-3 text-sm font-semibold text-elevio-primary group-hover:text-elevio-dark">
-                    Citește ghidul →
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <div className="mt-8">
+            <RowLinks
+              links={ghiduri.map((g) => ({
+                href: `/ghid/${g.slug}`,
+                title: g.titlu,
+                text: g.descriereCard,
+                cta: "Citește ghidul →",
+              }))}
+            />
+          </div>
         </div>
       </section>
 
       <CtaIndustrie
         titlu={`Ascultă cum ar răspunde Elevio AI pentru ${ind.pentru}`}
-        text="Cere un demo gratuit și primești pe email o mostră audio pe domeniul tău. Fără obligații."
+        text="Cere un demo gratuit și primești pe email o mostră audio. Fără obligații."
         tipDemo={ind.tipDemo}
       />
     </>

@@ -3,26 +3,28 @@ import RichText from "./RichText";
 import type { Bloc, SectiuneGhid } from "./types";
 
 const NOTA_STIL: Record<"info" | "exemplu" | "atentie", { box: string; label: string }> = {
-  info: { box: "border-elevio-border bg-elevio-secondary/40", label: "De reținut" },
-  exemplu: { box: "border-amber-200 bg-amber-50", label: "Exemplu ilustrativ" },
-  atentie: { box: "border-rose-200 bg-rose-50", label: "Atenție" },
+  info: { box: "bg-elevio-secondary", label: "De reținut" },
+  exemplu: { box: "bg-(--site-surface)", label: "Exemplu ilustrativ" },
+  atentie: { box: "bg-[#d9ebfd]", label: "Atenție" },
 };
+
+const PROZA = "text-lg leading-[1.62] text-elevio-dark/85";
 
 function BlocView({ bloc }: { bloc: Bloc }) {
   switch (bloc.tip) {
     case "p":
       return (
-        <p className="leading-relaxed text-elevio-dark/75">
+        <p className={PROZA}>
           <RichText text={bloc.text} />
         </p>
       );
     case "h3":
-      return <h3 className="pt-2 text-xl font-bold text-elevio-dark">{bloc.text}</h3>;
+      return <h3 className="pt-5 text-[1.35rem] font-semibold leading-tight tracking-[-0.022em]">{bloc.text}</h3>;
     case "lista": {
       const Tag = bloc.numerotata ? "ol" : "ul";
       return (
         <Tag
-          className={`space-y-2 pl-5 leading-relaxed text-elevio-dark/75 marker:text-elevio-primary ${
+          className={`space-y-2.5 pl-6 ${PROZA} marker:text-elevio-primary ${
             bloc.numerotata ? "list-decimal" : "list-disc"
           }`}
         >
@@ -36,10 +38,10 @@ function BlocView({ bloc }: { bloc: Bloc }) {
     }
     case "tabel":
       return (
-        <figure className="space-y-3">
+        <figure className="space-y-3 py-3 lg:-mx-20">
           <CompareTable head={bloc.cap} rows={bloc.randuri} caption={bloc.legenda} />
           {bloc.nota && (
-            <figcaption className="text-xs leading-relaxed text-elevio-dark/55">
+            <figcaption className="t-muted text-[0.95rem] lg:px-20">
               <RichText text={bloc.nota} />
             </figcaption>
           )}
@@ -48,11 +50,11 @@ function BlocView({ bloc }: { bloc: Bloc }) {
     case "nota": {
       const stil = NOTA_STIL[bloc.ton];
       return (
-        <aside className={`rounded-2xl border p-5 ${stil.box}`}>
-          <p className="text-xs font-bold uppercase tracking-wide text-elevio-dark/60">
+        <aside className={`rounded-[1.5rem] p-6 sm:p-7 ${stil.box}`}>
+          <p className="font-semibold">
             {bloc.titlu ?? stil.label}
           </p>
-          <p className="mt-2 text-sm leading-relaxed text-elevio-dark/80">
+          <p className="mt-1.5 text-elevio-dark/85">
             <RichText text={bloc.text} />
           </p>
         </aside>
@@ -64,23 +66,23 @@ function BlocView({ bloc }: { bloc: Bloc }) {
 /** Conținutul unui ghid: cuprins + secțiuni cu H2. */
 export default function GuideBody({ sectiuni }: { sectiuni: SectiuneGhid[] }) {
   return (
-    <div className="container-elevio py-14">
-      <div className="mx-auto max-w-3xl">
+    <div className="container-elevio pb-10 pt-2">
+      <div className="mx-auto max-w-[68ch]">
         <nav
           aria-label="Cuprins"
-          className="rounded-2xl border border-elevio-border bg-white p-6 shadow-sm"
+          className="surface p-6 sm:p-8"
         >
-          <p className="text-xs font-bold uppercase tracking-wide text-elevio-primary">Cuprins</p>
-          <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-sm text-elevio-dark/75 marker:text-elevio-dark/40">
+          <p className="font-semibold">Cuprins</p>
+          <ol className="mt-2 list-decimal pl-6 text-base leading-snug marker:text-(--site-muted)">
             {sectiuni.map((s) => (
               <li key={s.id}>
-                <a href={`#${s.id}`} className="hover:text-elevio-primary hover:underline">
+                <a href={`#${s.id}`} className="block py-[0.72rem] hover:text-elevio-primary hover:underline sm:py-1">
                   {s.titlu}
                 </a>
               </li>
             ))}
             <li>
-              <a href="#intrebari-frecvente" className="hover:text-elevio-primary hover:underline">
+              <a href="#intrebari-frecvente" className="block py-[0.72rem] hover:text-elevio-primary hover:underline sm:py-1">
                 Întrebări frecvente
               </a>
             </li>
@@ -88,8 +90,8 @@ export default function GuideBody({ sectiuni }: { sectiuni: SectiuneGhid[] }) {
         </nav>
 
         {sectiuni.map((s) => (
-          <section key={s.id} id={s.id} className="scroll-mt-24 pt-12">
-            <h2 className="text-balance text-2xl font-extrabold tracking-tight text-elevio-dark sm:text-3xl">
+          <section key={s.id} id={s.id} className="scroll-mt-10 pt-16">
+            <h2 className="text-balance text-[1.75rem] font-semibold leading-[1.12] tracking-[-0.032em] sm:text-[2.25rem]">
               {s.titlu}
             </h2>
             <div className="mt-5 space-y-5">

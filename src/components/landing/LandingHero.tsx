@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import Breadcrumbs from "./Breadcrumbs";
 import type { Crumb } from "./types";
+import { Words } from "../Words";
 
 /**
  * Hero-ul paginilor noi: breadcrumbs, singurul H1 al paginii și răspunsul
@@ -26,48 +27,32 @@ export default function LandingHero({
   aside?: ReactNode;
 }) {
   return (
-    <section className="border-b border-elevio-border/70 bg-white/50">
+    <section className="glow glow-top -mt-[var(--nav)] pt-[var(--nav)]">
       <div
-        className={`container-elevio py-14 sm:py-16 ${
-          aside ? "grid gap-12 lg:grid-cols-[1.25fr_1fr] lg:items-center" : ""
+        className={`container-elevio pb-14 pt-8 sm:pb-20 sm:pt-12 ${
+          aside ? "grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:items-center" : ""
         }`}
       >
-        <div className={aside ? "" : "mx-auto max-w-3xl text-center"}>
-          <div className={aside ? "[&_ol]:justify-start" : ""}>
+        <div className={aside ? "" : "mx-auto max-w-[56rem] sm:text-center"}>
+          <div className={aside ? "" : "sm:[&_ol]:justify-center"}>
             <Breadcrumbs crumbs={crumbs} />
           </div>
-          <span className="mt-6 inline-block text-xs font-bold uppercase tracking-wide text-elevio-primary">
-            {eyebrow}
-          </span>
-          <h1 className="mt-3 text-balance text-4xl font-extrabold tracking-tight text-elevio-dark sm:text-5xl">
-            {title}
+          <p className="mt-10 font-semibold text-elevio-primary">{eyebrow}</p>
+          <h1 className="mt-2 text-balance text-[clamp(2.35rem,5.2vw,4.25rem)] font-[560] leading-[1.04] tracking-[-0.042em]">
+            <Words text={title} />
           </h1>
-          <div
-            className={`mt-5 space-y-3 text-lg leading-relaxed text-elevio-dark/75 ${
-              aside ? "max-w-2xl" : "mx-auto max-w-2xl"
-            }`}
-          >
+          <div className={`t-lead mt-6 space-y-3 ${aside ? "max-w-xl" : "mx-auto max-w-2xl"}`}>
             {lead}
           </div>
-          {meta && (
-            <p className="mt-4 text-xs font-medium text-elevio-dark/50">{meta}</p>
-          )}
+          {meta && <p className="t-muted mt-4 text-[0.95rem]">{meta}</p>}
           <div
-            className={`mt-8 flex flex-wrap items-center gap-4 ${
-              aside ? "" : "justify-center"
-            }`}
+            className={`mt-8 flex flex-wrap items-center gap-x-6 gap-y-4 ${aside ? "" : "sm:justify-center"}`}
           >
-            <Link
-              href="/demo"
-              className="rounded-full bg-elevio-primary px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-elevio-primary/25 transition-colors hover:bg-elevio-dark"
-            >
+            <Link href="/demo" className="btn btn-primary">
               Programează un demo gratuit
             </Link>
             {secondary && (
-              <Link
-                href={secondary.href}
-                className="text-sm font-semibold text-elevio-primary hover:text-elevio-dark"
-              >
+              <Link href={secondary.href} className="t-link py-2.5">
                 {secondary.label} →
               </Link>
             )}

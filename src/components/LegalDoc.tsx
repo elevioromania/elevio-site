@@ -20,9 +20,9 @@ export function LegalDoc({
     <>
       <JsonLd data={breadcrumbJsonLd([{ name: title, path }])} />
       <PageIntro eyebrow="Informații legale" title={title} text={`Ultima actualizare: ${updated}`} />
-      <section className="py-16">
+      <section className="pb-24 pt-12 sm:pt-16">
         <div className="container-elevio">
-          <div className="mx-auto max-w-3xl space-y-4 leading-relaxed text-elevio-dark/75 [&_a]:font-medium [&_a]:text-elevio-primary [&_a]:underline [&_a]:underline-offset-2 [&_li]:ml-5 [&_li]:list-disc [&_strong]:text-elevio-dark [&_ul]:space-y-2">
+          <div className="mx-auto max-w-[68ch] space-y-4 leading-[1.65] text-elevio-dark/80 [&_a]:font-medium [&_a]:text-elevio-primary [&_a]:underline [&_a]:underline-offset-2 [&_li]:ml-5 [&_li]:list-disc [&_strong]:font-semibold [&_strong]:text-elevio-dark [&_ul]:space-y-2">
             {children}
           </div>
         </div>
@@ -32,5 +32,5 @@ export function LegalDoc({
 }
 
 export function LegalHeading({ children }: { children: React.ReactNode }) {
-  return <h2 className="pt-6 text-xl font-bold text-elevio-dark">{children}</h2>;
+  return <h2 className="text-balance pt-8 text-[1.6rem] font-semibold leading-tight tracking-[-0.025em] text-elevio-dark">{children}</h2>;
 }

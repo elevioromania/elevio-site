@@ -1,3 +1,4 @@
+import { tie } from "@/lib/tie";
 import JsonLd from "./JsonLd";
 import RichText from "./RichText";
 import { faqPageSchema } from "./schema";
@@ -17,27 +18,29 @@ export default function FaqBlock({
   id?: string;
 }) {
   return (
-    <section id={id} className="scroll-mt-24 py-16 sm:py-20">
+    <section id={id} className="scroll-mt-20 py-16 sm:py-24">
       <JsonLd data={faqPageSchema(items)} />
-      <div className="container-elevio">
-        <div className="mx-auto mb-10 max-w-2xl text-center">
-          <h2 className="text-balance text-3xl font-extrabold tracking-tight text-elevio-dark">
-            {title}
-          </h2>
-        </div>
-        <div className="mx-auto max-w-2xl divide-y divide-elevio-border rounded-2xl border border-elevio-border bg-white shadow-sm">
+      <div className="container-elevio grid gap-x-16 gap-y-8 lg:grid-cols-[1fr_1.9fr]">
+        <h2 className="t-section">{title}</h2>
+        <div className="border-b border-elevio-dark/12">
           {items.map((item, i) => (
-            <details key={item.q} className="group" open={i === 0}>
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 text-left [&::-webkit-details-marker]:hidden">
-                <h3 className="text-sm font-semibold text-elevio-dark">{item.q}</h3>
-                <span
+            <details key={item.q} className="group border-t border-elevio-dark/12" open={i === 0}>
+              <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-5 text-left sm:py-6 [&::-webkit-details-marker]:hidden">
+                <h3 className="text-balance text-lg font-semibold leading-snug tracking-[-0.018em] sm:text-xl">{tie(item.q)}</h3>
+                <svg
+                  viewBox="0 0 24 24"
+                  className="mt-0.5 h-6 w-6 shrink-0 text-elevio-primary transition-transform duration-200 group-open:rotate-180"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
                   aria-hidden="true"
-                  className="shrink-0 text-xl text-elevio-primary transition-transform group-open:rotate-45"
                 >
-                  +
-                </span>
+                  <path d="M6 9.5l6 6 6-6" />
+                </svg>
               </summary>
-              <p className="px-6 pb-5 text-sm leading-relaxed text-elevio-dark/70">
+              <p className="t-muted max-w-[62ch] pb-7">
                 <RichText text={item.a} />
               </p>
             </details>

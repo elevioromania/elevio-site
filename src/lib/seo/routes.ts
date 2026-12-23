@@ -25,21 +25,21 @@ export type PublicRoute = {
 export const SITE_URL = "https://elevio-agency.ro";
 
 export const PUBLIC_ROUTES: PublicRoute[] = [
-  { path: "/", changeFrequency: "weekly", priority: 1, lastModified: "2026-11-09" },
-  { path: "/preturi", changeFrequency: "monthly", priority: 0.9, lastModified: "2026-11-09" },
-  { path: "/demo", changeFrequency: "monthly", priority: 0.9, lastModified: "2026-11-09" },
+  { path: "/", changeFrequency: "weekly", priority: 1, lastModified: "2026-12-23" },
+  { path: "/preturi", changeFrequency: "monthly", priority: 0.9, lastModified: "2026-12-23" },
+  { path: "/demo", changeFrequency: "monthly", priority: 0.9, lastModified: "2026-12-23" },
   { path: "/marketing", changeFrequency: "monthly", priority: 0.8, lastModified: "2026-11-09" },
-  { path: "/despre", changeFrequency: "yearly", priority: 0.6, lastModified: "2026-11-09" },
-  { path: "/contact", changeFrequency: "yearly", priority: 0.6, lastModified: "2026-11-09" },
-  { path: "/confidentialitate", changeFrequency: "yearly", priority: 0.3, lastModified: "2026-11-09" },
+  { path: "/despre", changeFrequency: "yearly", priority: 0.6, lastModified: "2026-12-23" },
+  { path: "/contact", changeFrequency: "yearly", priority: 0.6, lastModified: "2026-12-23" },
+  { path: "/confidentialitate", changeFrequency: "yearly", priority: 0.3, lastModified: "2026-12-23" },
   { path: "/cookies", changeFrequency: "yearly", priority: 0.3, lastModified: "2026-11-09" },
-  { path: "/termeni", changeFrequency: "yearly", priority: 0.3, lastModified: "2026-11-09" },
+  { path: "/termeni", changeFrequency: "yearly", priority: 0.3, lastModified: "2026-12-23" },
   // Pagini SEO principale (noiembrie 2026)
-  { path: "/agent-vocal-ai", changeFrequency: "monthly", priority: 0.9, lastModified: "2026-11-09" },
-  { path: "/receptioner-virtual", changeFrequency: "monthly", priority: 0.9, lastModified: "2026-11-09" },
-  { path: "/robot-telefonic-ai", changeFrequency: "monthly", priority: 0.9, lastModified: "2026-11-09" },
-  { path: "/ghid", changeFrequency: "weekly", priority: 0.7, lastModified: "2026-11-09" },
-  { path: "/industrii", changeFrequency: "monthly", priority: 0.8, lastModified: "2026-11-09" },
+  { path: "/agent-vocal-ai", changeFrequency: "monthly", priority: 0.9, lastModified: "2026-12-23" },
+  { path: "/receptioner-virtual", changeFrequency: "monthly", priority: 0.9, lastModified: "2026-12-23" },
+  { path: "/robot-telefonic-ai", changeFrequency: "monthly", priority: 0.9, lastModified: "2026-12-23" },
+  { path: "/ghid", changeFrequency: "weekly", priority: 0.7, lastModified: "2026-12-23" },
+  { path: "/industrii", changeFrequency: "monthly", priority: 0.8, lastModified: "2026-12-23" },
   // Ghidurile și paginile pe industrii se adaugă automat din src/lib/ghiduri.ts
   // și src/lib/industrii.ts (vezi sitemap.ts).
 ];
